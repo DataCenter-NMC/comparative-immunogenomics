@@ -54,7 +54,7 @@ Pre-DE audit (`$SCRATCH_ROOT/intermediates/v2/m0/gse137143_pre_de_audit.json`) e
    - `instrument_model` is invariant (`Illumina NovaSeq 6000` in `427/427` GSMs); `gender` is 100% complete (`0` NA). `age_at_exam` is missing only in 2 HC donors (`13311d`, `22012b`) and 1 RR donor (`78617a`).
    - **Primary model:** `~ 0 + group + gender` (retains 100% of eligible controls and RR donors).
    - **Complete-case age-adjusted sensitivity model:** `~ 0 + group + gender + age_z` (mirrors Kim et al. 2021 age adjustment on non-missing donors).
-   - **DE & Pathway Inference:** Run `edgeR::glmQLFit`/`glmQLFTest` (TMM + `filterByExpr(group=group)`) alongside `limma::voom` + `eBayes(robust=TRUE)`, `limma::camera` (inter-gene correlation-aware competitive gene-set test on the V1 21-pathway panel), and seeded `fgseaMultilevel` (`nPermSimple=10000`, `eps=0`). Significance threshold: `BH FDR < 0.05`.
+   - **DE & Pathway Inference:** Run `edgeR::glmQLFit`/`glmQLFTest` (TMM + `filterByExpr(group=group)`) alongside `limma::voom` + `eBayes(robust=TRUE)`, `limma::camera` (inter-gene correlation-aware competitive gene-set test on the exact V1 `70`-pathway panel: `50` MSigDB Hallmark + `20` immune Reactome pathways from `get_fgsea_immune_pathways()` in `R/common/genesets.R`, plus `REACTOME_NEDDYLATION` for Kim et al. neddylation evaluation), and seeded `fgseaMultilevel` (`nPermSimple=10000`, `eps=0`). Significance threshold: `BH FDR < 0.05`.
 
 ---
 
@@ -83,7 +83,7 @@ Pre-DE audit (`$SCRATCH_ROOT/intermediates/v2/m0/gse137143_pre_de_audit.json`) e
 ## 5. Donor-Level GSVA Protocol (V2-M4)
 
 1. **Per-Matrix Normalization:** Independently per `(dataset, compartment / cluster)` raw count matrix (with `>= 30` cells/pseudobulk for scRNA-seq), apply `edgeR::DGEList` -> `filterByExpr(group=group)` -> `calcNormFactors(method="TMM")` -> `edgeR::cpm(y, log=TRUE, prior.count=1)`.
-2. **Pinned GSVA Call (`GSVA 2.0.0`):** `GSVA::gsva(GSVA::gsvaParam(exprData=logcpm_mat, geneSets=v1_21_panel, minSize=10, maxSize=500, kcdf="Gaussian", maxDiff=TRUE))`. Sets with `< 10` expressed genes in a sparse compartment are flagged `NOT_TESTED_BELOW_MINSIZE`.
+2. **Pinned GSVA Call (`GSVA 2.0.0`):** `GSVA::gsva(GSVA::gsvaParam(exprData=logcpm_mat, geneSets=v1_70_panel_plus_neddylation, minSize=10, maxSize=500, kcdf="Gaussian", maxDiff=TRUE))`, using the exact V1 `70`-pathway panel (`50` MSigDB Hallmark + `20` immune Reactome pathways from `get_fgsea_immune_pathways()` in `R/common/genesets.R`) plus `REACTOME_NEDDYLATION` (`msigdbr 26.1.1`) for neddylation evaluation. Sets with `< 10` expressed genes in a sparse compartment are flagged `NOT_TESTED_BELOW_MINSIZE`.
 3. **Inference & Cross-Platform Rule:** Test donor-level scores via `fit_standardized_donor_lm()` (`scale(score) ~ group + covariates`, reporting standardized `beta`, `SE`, `95% CI`, `p_value`, `fdr`). Never pool or compare raw GSVA scores across scRNA-seq and bulk RNA-seq; compare only standardized within-cohort effect sizes and directional concordance.
 
 ---
@@ -99,12 +99,12 @@ Pre-DE audit (`$SCRATCH_ROOT/intermediates/v2/m0/gse137143_pre_de_audit.json`) e
 
 ## 7. Prespecified Hierarchical Candidate Replication & Meta-Synthesis (V2-M6)
 
-1. **Cross-Cohort MS Replication (`GSE144744 MS2 vs HI2` -> `GSE137143 RR vs HC`):**
-   - Paired compartments: `CD4+ T cells` <-> `GSE144744 CD4 T` (+ eligible CD4 fine clusters), `CD8+ T cells` <-> `GSE144744 CD8 T` (+ eligible CD8 fine clusters), `CD14+ monocytes` <-> `GSE144744 CD14/Mono` (+ eligible monocyte clusters).
-   - **Primary Candidate Tier (`PRIMARY_FDR05`):** Extract all genes reaching `BH FDR < 0.05` in the `GSE144744` compartment and apply BH FDR across that candidate set in the matched `GSE137143` compartment.
-   - **Prespecified Exploratory Fallback (`EXPLORATORY_TOP50`):** Triggered **only** when `< 10` candidates achieve `FDR < 0.05` in the `GSE144744` compartment. Select up to `N = 50` top `GSE144744` genes with `PValue < 0.05` **symmetrically across positive and negative `logFC`** (up to `25` up-regulated and up to `25` down-regulated ranked by `PValue`), and apply BH FDR across the `<= 50` tested candidates in `GSE137143`. Results must carry explicit `candidate_tier` (`PRIMARY_FDR05` vs `EXPLORATORY_TOP50`) in all tables, figures, and reports.
+1. **Bidirectional Cross-Cohort MS Replication (`GSE144744 MS2 vs HI2` <-> `GSE137143 RR vs HC`):**
+   - Paired compartments: `CD4+ T cells` <-> `GSE144744 CD4 T` (+ eligible CD4 fine clusters), `CD8+ T cells` <-> `GSE144744 CD8 T` (+ eligible CD8 fine clusters), `CD14+ monocytes` <-> `GSE144744 CD14/Mono` (+ eligible monocyte clusters). Execute bidirectional candidate replication in both directions (`GSE144744 -> GSE137143` and `GSE137143 -> GSE144744`), including explicit targeted evaluation of `ARHGEF25` across cohorts and methods.
+   - **Primary Candidate Tier (`PRIMARY_FDR05`):** Extract all genes reaching `BH FDR < 0.05` in the discovery cohort compartment and apply BH FDR across that candidate set in the matched target cohort compartment.
+   - **Prespecified Exploratory Fallback (`EXPLORATORY_TOP50`):** Triggered **only** when `< 10` candidates achieve `FDR < 0.05` in the discovery compartment. Select up to `N = 50` top discovery genes with `PValue < 0.05` **symmetrically across positive and negative `logFC`** (up to `25` up-regulated and up to `25` down-regulated ranked by `PValue`), and apply BH FDR across the `<= 50` tested candidates in the target compartment. Results must carry explicit `candidate_tier` (`PRIMARY_FDR05` vs `EXPLORATORY_TOP50`) in all tables, figures, and reports.
 2. **Cross-Disease Synthesis (`E-MTAB-10026` + `GSE144744` + `GSE137143`):**
-   - Classify genes/pathways/regulons via the 5-tier directional concordance taxonomy (`Shared_Concordant_Up`, `Shared_Concordant_Down`, `Discordant_COVID_vs_MS`, `COVID_Specific`, `MS_Specific`), signed Stouffer/Fisher meta-statistics on within-cohort `logFC` / standardized betas, and Leave-One-Dataset-Out (`LODO`) robustness without cross-platform count pooling.
+   - Classify genes/pathways/regulons strictly using the R8 5-tier evidence hierarchy (`Tier_1_Independently_Corroborated`, `Tier_2_Donor_Level_Complementary`, `Tier_3_Method_Dependent`, `Tier_4_Preliminary`, `Tier_5_Unsupported_Inconclusive`), signed Stouffer/Fisher meta-statistics on within-cohort `logFC` / standardized betas, and Leave-One-Dataset-Out (`LODO`) robustness without cross-platform count pooling. Single-cohort signals must **never** be labeled `COVID_Specific` or `MS_Specific` (a signal observed in only one disease cohort without cross-disease statistical non-replication/interaction remains preliminary/single-cohort unless corroborated).
 
 ---
 
