@@ -52,11 +52,70 @@
 
 ---
 
-## Key Architecture & Storage Principles
+## Why This Study Exists
 
-- **Lean Git Repository (`/dartfs-hpc/rc/home/c/f008hzc/projects/comparative-immunogenomics`)**: Tracks source scripts (`python/`, `R/`, `slurm/`), `PROTOCOL.md`, environment lockfiles (`pyproject.toml`, `uv.lock`, `envs/environment.yml`, `envs/environment.explicit.txt`, `envs/renv.lock`), compact summary tables (`results/*.tsv`), publication figures (`figures/`), Quarto scientific report (`report/`), Slurm resource logs (`logs/execution_summary.tsv`), `AUDIT.md`, and automated tests (`tests/`). Zero raw matrices, `.h5ad`, `.rds`, `.gz`, or package caches are tracked.
-- **Scratch Storage (`/dartfs-hpc/scratch/f008hzc/comparative-immunogenomics`)**: Stores raw datasets (`data/`), sparse intermediates (`intermediates/{m0,m1,m2,m3b,m3c,m3d,m4}/`), the isolated `uv` Python environment (`envs/py-uv`), the isolated Conda R/Bioconductor/Seurat/UCell/MetaNeighbor/Quarto environment (`envs/comp-immuno`), and all caches (`cache/{uv,conda_pkgs,conda_envs,renv,pip,bioconductor,xdg,tmp}/`).
-- **Slurm Compute (`discovery8`, account `free`, partition `standard`)**: All substantial compute jobs run via Slurm sourcing `slurm/submit_common.sh` (8 CPUs, 64 GB RAM, 6h walltime, no GPU) and logging metrics to `logs/execution_summary.tsv`.
+Circulating human blood is the one accessible window into two opposite poles of immune dysregulation: an **acute systemic viral storm** (symptomatic COVID-19) and a **chronic, organ-targeted autoimmune disorder** (treatment-naive relapsing-remitting Multiple Sclerosis). Both leave molecular footprints in peripheral blood mononuclear cells—yet asking how much of that response is shared versus fundamentally opposed turns out to be far harder than placing two UMAPs side by side.
+
+Most comparative single-cell studies reach for shortcuts that look seamless on a figure and quietly break statistical validity underneath. They merge cohorts through batch-correction algorithms and run differential expression on transformed or imputed values. They treat tens of thousands of cells from one patient—or technical 10x sequencing lanes—as independent biological replicates. They compare an underpowered 22-donor cohort against a 104-donor cohort and label the power gap *"disease-specific biology."* Or they project cells across studies and read uncalibrated similarity scores as evidence of novel disease states.
+
+**We stripped away every shortcut.**
+
+1. **Touch nothing in the counts.** Raw integer UMI matrices remain untouched, audited via chunked sparse verification to exact `diff = 0` sum conservation before a single statistical model fits.
+2. **Freeze the rules before looking at the answer.** The full analysis protocol ([`PROTOCOL.md`](PROTOCOL.md))—cohort exclusions, covariate formulas, gene-set versions, and classification taxonomy—was committed to Git strictly before any differential expression script or result existed.
+3. **Honor biological donors as the unit of inference.** Never individual cells, never 10x technical lanes, and never unrelated batch-paired controls.
+4. **Separate cross-cohort auditing from primary inference.** Bidirectional Seurat v5 reference mapping (**M3B**), single-cell `UCell` scoring (**M3C**), and `MetaNeighbor` replicability (**M3D**) evaluate cellular comparability across studies—with query labels strictly blindfolded—without ever contaminating raw-count differential expression.
+
+Through that disciplined lens, the separation is unmistakable. Across two independent laboratories, 10x chemistries, and clinical syndromes, the six canonical circulating immune lineages remain remarkably conserved (`0.907–1.000` `MetaNeighbor` AUROCs; `93.5%–94.7%` zero-leakage bidirectional transfer). Yet the transcriptional programs written onto that conserved cellular scaffold diverge in opposite directions: acute COVID-19 drives a pan-lineage interferon, oxidative phosphorylation, and antigen cross-presentation surge (`17` pathways in statistically supported opposition), whereas treatment-naive female RRMS presents a quiet, focal peripheral profile—converging with COVID-19 only along cell-cycle/proliferation axes (`HALLMARK_E2F_TARGETS`).
+
+*One conserved immune architecture. Two sharply divergent peripheral programs. And an end-to-end auditable blueprint for comparative single-cell immunogenomics.*
+
+---
+
+## Study Architecture & Compute Design
+
+```mermaid
+flowchart LR
+    M0["M0 · Provenance & Count Integrity<br/>1.15M raw cells · diff = 0 · 192 ADT excised"]
+    M1["M1 · Whole-PBMC Pseudobulk<br/>edgeR QL · common fgsea · 10 singscores"]
+    M2["M2 · Cell-Type Resolution<br/>6 pops + Other_PBMC · CLR · lineage DE"]
+    M3B["M3B · Seurat v5 Mapping<br/>Bidirectional · labels withheld"]
+    M3C["M3C · Single-Cell UCell<br/>6 axes · donor-aggregated tests"]
+    M3D["M3D · MetaNeighbor<br/>2,838 HVGs · AUROC replicability"]
+    M4["M4 · Cross-Disease & Robustness<br/>4-way taxonomy · LODO · S1–S4"]
+    M5["M5 · Figures, Report & Audit<br/>Figs 1–5 + 7 Supp · Quarto HTML/PDF"]
+
+    M0 --> M1
+    M0 --> M2
+    M2 --> M3B
+    M2 --> M3C
+    M2 --> M3D
+    M1 --> M4
+    M2 --> M4
+    M3C --> M4
+    M3B --> M5
+    M3D --> M5
+    M4 --> M5
+
+    classDef data fill:#f4f6f9,stroke:#1f2937,stroke-width:1.4px,color:#111827
+    classDef infer fill:#eef3f9,stroke:#2b4c7e,stroke-width:1.4px,color:#111827
+    classDef xcohort fill:#f3eff8,stroke:#6b3fa0,stroke-width:1.4px,color:#111827
+    classDef robust fill:#f9eff0,stroke:#9b2c2c,stroke-width:1.4px,color:#111827
+    classDef report fill:#edf5f0,stroke:#2f6f4e,stroke-width:1.4px,color:#111827
+
+    class M0 data
+    class M1,M2 infer
+    class M3B,M3C,M3D xcohort
+    class M4 robust
+    class M5 report
+```
+
+### Infrastructure & Separation of Concerns
+
+| Tier | Location | Scope & Storage Discipline |
+|---|---|---|
+| **Lean Git Repository** | `/dartfs-hpc/rc/home/c/f008hzc/projects/comparative-immunogenomics` | Tracks source code (`python/`, `R/`, `slurm/`), frozen [`PROTOCOL.md`](PROTOCOL.md), lockfiles (`pyproject.toml`, `uv.lock`, `envs/environment.yml`, `envs/environment.explicit.txt`, `envs/renv.lock`), compact `results/*.tsv`, vector/raster figures (`figures/`), Quarto report (`report/`), [`logs/execution_summary.tsv`](logs/execution_summary.tsv), [`AUDIT.md`](AUDIT.md), and `tests/`. **Zero** raw matrices, `.h5ad`, `.rds`, `.mtx`, `.gz`, or files `>25 MB` tracked. |
+| **Isolated Scratch Tier** | `/dartfs-hpc/scratch/f008hzc/comparative-immunogenomics` | Stores SHA-256–verified raw archives (`data/`), sparse milestone intermediates (`intermediates/{m0,m1,m2,m3b,m3c,m3d,m4}/`), isolated Python `uv` environment (`envs/py-uv`), Conda R/Bioconductor/Seurat/Quarto environment (`envs/comp-immuno`), and all caches (`cache/{uv,conda_pkgs,conda_envs,renv,pip,bioconductor,xdg,tmp}/`). |
+| **Slurm HPC Compute** | Dartmouth `discovery8` (`account = free`, `partition = standard`) | All substantial jobs run via Slurm sourcing [`slurm/submit_common.sh`](slurm/submit_common.sh) (`8` CPUs, `64 GB` RAM, `6h` walltime, zero GPU) with automated resource accounting appended to [`logs/execution_summary.tsv`](logs/execution_summary.tsv). Login nodes run only lightweight edits, Git, `sbatch`, and unit tests. |
 
 ## Hierarchical Figure & Report Layout
 
