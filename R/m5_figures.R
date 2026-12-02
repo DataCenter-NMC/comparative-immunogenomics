@@ -1037,7 +1037,7 @@ ps4b <- ggplot(other_conf, aes(x = predicted_cell_type, y = row_prop, fill = dir
   theme(axis.text.x = element_text(angle = 30, hjust = 1), legend.position = "bottom")
 
 ho_p <- copy(m3b_heldout)
-ho_p[, label := sprintf("%s (thr=%.1f)", ifelse(direction == "covid_ref_to_ms", "COVID CTRL", "MS HI2"), rejection_threshold)]
+ho_p[, label := sprintf("%s\n(thr=%.1f)", ifelse(direction == "covid_ref_to_ms", "COVID CTRL", "MS HI2"), rejection_threshold)]
 ps4c <- ggplot(ho_p, aes(x = label, y = overall_agreement_accepted)) +
   geom_col(fill = "#334155", width = 0.55) +
   geom_text(aes(label = sprintf("Agr=%.3f\nCov=%.3f", overall_agreement_accepted, coverage_rate)), vjust = -0.25, size = 2.6) +
@@ -1046,7 +1046,8 @@ ps4c <- ggplot(ho_p, aes(x = label, y = overall_agreement_accepted)) +
     title = "C. Held-Out Reference Donor Benchmark",
     x = NULL, y = "Accepted Agreement"
   ) +
-  theme_pub(9)
+  theme_pub(9) +
+  theme(axis.text.x = element_text(angle = 20, hjust = 1))
 
 supp_m3b <- (ps4a | ps4b | ps4c) +
   plot_layout(widths = c(1.1, 1.1, 0.8)) +
@@ -1058,7 +1059,10 @@ uc_t <- copy(m3c_tests)
 uc_t[, ds_lbl := fifelse(dataset == "COVID19_EMTAB10026", "COVID-19 (81 vs 23)", "MS Primary (11 vs 11)")]
 uc_t[, cell_type := factor(cell_type, levels = rev(c("All_PBMC", cell_levels[1:6])))]
 uc_t[, sig_lbl := gsub("_", " ", signature_name)]
-uc_t[, star := fifelse(wilcox_fdr < 0.001, "***", fifelse(wilcox_fdr < 0.01, "**", fifelse(wilcox_fdr < 0.05, "*", "")))]
+uc_t[, star := fifelse(
+  is.na(wilcox_fdr), "",
+  fifelse(wilcox_fdr < 0.001, "***", fifelse(wilcox_fdr < 0.01, "**", fifelse(wilcox_fdr < 0.05, "*", "")))
+)]
 
 supp_uc_p <- ggplot(uc_t, aes(x = sig_lbl, y = cell_type, fill = diff_median)) +
   geom_tile(color = "white", linewidth = 0.3) +
