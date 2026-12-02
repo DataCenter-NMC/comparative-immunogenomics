@@ -1,1 +1,6 @@
 job_id	milestone	dataset	script	partition	cpus	req_mem_gb	max_rss_gb	elapsed	wall_seconds	exit_code	state	timestamp_utc
+11274732	M0	BOTH	m0_uv_sync.sbatch	standard	4	16.00	0.314	00:02:07	126	0	COMPLETED	2026-12-02T04:57:47Z
+11274582	M0	BOTH	m0_env_and_download.sbatch	standard	8	64.00	2.809	01:54:05	6845	0	COMPLETED	2026-12-02T06:14:12Z
+11275218	M0	BOTH	m0_verify.sbatch	standard	8	64.00	13.075	00:05:13	313	0	COMPLETED	2026-12-02T06:29:58Z
+11275249	M0	BOTH	m0_verify.sbatch	standard	8	64.00	8.035	00:02:41	161	0	COMPLETED	2026-12-02T06:36:58Z
+11275271	M0	BOTH	m0_verify.sbatch	standard	8	64.00	11.349	00:02:35	155	0	COMPLETED	2026-12-02T06:40:56Z

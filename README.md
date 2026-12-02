@@ -5,8 +5,9 @@ Comparative analysis of human peripheral blood mononuclear cell (PBMC) single-ce
 ## Key Design & Storage Principles
 
 - **Lean Git Repository (`/dartfs-hpc/rc/home/c/f008hzc/projects/comparative-immunogenomics`)**: Tracks code, `PROTOCOL.md`, environment lockfiles (`envs/`), compact summary TSVs (`results/*.tsv`), publication figures (`figures/`), Quarto report (`report/`), execution logs (`logs/execution_summary.tsv`), and automated tests (`tests/`). No raw matrices, `.h5ad`, `.rds`, `.gz`, or package caches are committed.
-- **Scratch Storage (`/dartfs-hpc/scratch/f008hzc/comparative-immunogenomics`)**: Stores all raw datasets (`data/`), sparse intermediates (`intermediates/`), the isolated Conda + R environment (`envs/comp-immuno`), and all Conda/renv/pip/Bioconductor/XDG/tmp caches (`cache/`).
+- **Scratch Storage (`/dartfs-hpc/scratch/f008hzc/comparative-immunogenomics`)**: Stores all raw datasets (`data/`), sparse intermediates (`intermediates/`), the isolated `uv` Python environment (`envs/py-uv`), the isolated Conda R/Quarto environment (`envs/comp-immuno`), and all `uv`/Conda/renv/pip/Bioconductor/XDG/tmp caches (`cache/`).
 - **Slurm Compute (`discovery8`, account `free`, partition `standard`)**: All environment builds, dataset downloads, matrix integrity verification, pseudobulk DE, pathway enrichment, reference mapping, `UCell` scoring, and figure/report rendering run via Slurm using `slurm/submit_common.sh`.
+- **Figure Organization**: Main publication figures are organized under `figures/main/fig1_*..fig5_*` and supplementary/diagnostic figures under `figures/supplementary/<topic>/`.
 
 ## Cohorts & Analytical Workflow
 
@@ -20,7 +21,8 @@ Comparative analysis of human peripheral blood mononuclear cell (PBMC) single-ce
 ## Quick Commands
 
 ```bash
-make m0_env_download   # Submit M0 Slurm env build + data download
+make m0_env_download   # Submit M0 Slurm R/Quarto Conda env build + data download
+make m0_uv_sync        # Submit M0 Slurm uv Python env lock & sync on scratch
 make m0_verify         # Submit M0 Slurm integrity & cohort verification
 make m1                # Submit M1 COVID + MS parallel DE + barrier fgsea
 make m2                # Submit M2 COVID + MS parallel sc prep/DE + barrier fgsea

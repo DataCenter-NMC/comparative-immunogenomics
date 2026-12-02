@@ -1,0 +1,13 @@
+dataset	check_name	status	observed_value	expected_value	details
+COVID19_EMTAB10026	barcode_obs_correspondence	PASS	647366/647366	647366/647366	Unique cell barcodes in obs index matching matrix row count
+COVID19_EMTAB10026	raw_var_vs_var_alignment	PASS	24929/24929	24929/24929	raw_var features=24929, processed var features=24929
+COVID19_EMTAB10026	rna_only_feature_filter	PASS	RNA=24737, ADT_excluded=192	Gene Expression only, zero ADT retained	Filtered column feature_types == 'Gene Expression'
+COVID19_EMTAB10026	raw_umi_nonnegative_integers	PASS	min=1.0, max=47487.0, max_frac=0.0, nonfinite=0, neg=0	min>=0, max_frac==0, nonfinite==0, neg==0	Checked /layers/raw across 647366 cells, nnz=856243643
+COVID19_EMTAB10026	hgnc_duplicate_sum_conservation	PASS	diff=0, unique_hgnc=24737, dup_feats=0, unmapped_umi_frac=0.000000e+00	diff==0	Mapped RNA features=24737/24737; unmapped features=0
+COVID19_EMTAB10026	obs_vs_sdrf_sample_correspondence	PASS	141/143	143/143	SDRF sample columns checked: ['Source Name', 'Comment[sample barcode offset]', 'Comment[sample barcode read]', 'Comment[sample barcode size]', 'Assay Name']
+COVID19_EMTAB10026	one_sample_per_donor_rule	PASS	donors=104, selected_samples=104, total_qual_samples=114	n_unique_donors == n_unique_selected_samples	Tie-break: earliest Collection_Day (day_num asc), max n_cells_qualifying, lexicographical sample_id
+MS_GSE144744	raw_umi_nonnegative_integers	PASS	min=1.0, max=4455.0, max_frac=0.0, nonfinite=0, neg=0	min>=0, max_frac==0, nonfinite==0, neg==0	Checked RNA_counts/matrix.mtx across 497705 cells x 15354 RNA features, nnz=529680471
+MS_GSE144744	rna_gene_alignment_with_matrix	PASS	n_genes=15354, cols=2	n_genes==15354 (>15000 RNA features)	Verified genes.tsv alignment with matrix columns (RNA-only archive)
+MS_GSE144744	hgnc_duplicate_sum_conservation	PASS	max_cell_diff=0, unique_hgnc=15354, dup_feats=0, unmapped_umi_frac=0.000000e+00	max_cell_diff==0	Mapped features=15354/15354; unmapped=0
+MS_GSE144744	barcode_metadata_correspondence	PASS	matched=497705/497705, max_nCount_RNA_diff=0	matched=497705/497705, max_nCount_RNA_diff==0	Verified exact 1:1 match of cell_names to barcodes.tsv and exact raw UMI sum equality with nCount_RNA
+MS_GSE144744	technical_lane_structure	PASS	total_10x_rows=204, unique_samples=71, multi_lane_samples=53	Technical sample_10X lanes mapped cleanly to biological (donor, sample)	Confirmed sample_10X technical lanes sharing donor/sample/group must be summed, never treated as independent donors

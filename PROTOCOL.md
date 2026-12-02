@@ -122,13 +122,44 @@
 - Optional and nonblocking. If `MetaNeighbor` installs cleanly, run `MetaNeighborUS(..., fast_version = TRUE)` on balanced representative subsets across the 6 major populations (`study_id` = dataset) to produce an AUROC cross-cohort similarity matrix (`results/m3d_metaneighbor_auroc.tsv`). Do NOT add Harmony, RPCA joint integration, or scVI. If infeasible or blocked, record `status = "deferred"` explicitly without blocking M3B/M3C/M4/M5.
 
 ### A4. Updated Figures & Scientific Reporting (R10)
-- Generate **Figure 5: Cross-Cohort Immune Cell Annotation Transfer and Cellular Signature Heterogeneity** alongside Figures 1–4 in PDF, SVG, and 300-DPI PNG, update `report/report.qmd` (HTML + PDF), `README.md`, `AUDIT.md`, and environment lockfiles.
+- Generate **Figure 5: Cross-Cohort Immune Cell Annotation Transfer and Cellular Signature Heterogeneity** alongside Figures 1–4 in PDF, SVG, and 300-DPI PNG (`figures/main/fig1_*..fig5_*`, with supplementary diagnostics under `figures/supplementary/<topic>/`), update `report/report.qmd` (HTML + PDF), `README.md`, `AUDIT.md`, and environment lockfiles (`pyproject.toml`, `uv.lock`, `envs/environment.yml`, `envs/environment.explicit.txt`, `envs/renv.lock`).
 
 ---
 
-## Part III. M0b Pre-DE Verification Refinement (Pending M0 Execution)
-*To be populated after `m0_verify_covid.py` and `m0_verify_ms.py` complete on Slurm and committed in `M0b` prior to any M1 differential expression work:*
-- Exact verified COVID-19 (`E-MTAB-10026`) and MS (`GSE144744`) metadata column names and cohort filters.
-- Exact deterministic 1-sample-per-donor tie-break rule for `E-MTAB-10026`.
-- Exact biological pairing verification findings for `match` / `batch_pair` / `exp_name` / `HASH` in `GSE144744`.
-- Exact native-to-HGNC feature mapping counts, duplicate-symbol summation totals, and unmapped UMI fractions.
+## Part III. M0b Pre-DE Verification Refinement (Frozen 2026-12-02T06:43:00Z, Prior to M1 DE)
+
+### 1. Verified COVID-19 (`E-MTAB-10026`) Schema, Raw Layer & Selection Rule
+- **Raw Expression Layer & RNA-Only Filter**: Raw nonnegative finite integer UMI counts (`min = 1`, `max = 47,487`, `nnz = 856,243,643` across `647,366` cells) reside in **`/layers/raw`** (whereas `/X` holds log-normalized floats). `var` (`24,929` features) and `feature_types` split cleanly into `24,737` `Gene Expression` RNA features and `192` `Antibody Capture` ADT features; all `192` ADT features are strictly excluded.
+- **Verified `obs` Metadata Columns**:
+  - Sample ID: `sample_id` (`143` unique; `141/143` matched directly to `E-MTAB-10026.sdrf.txt` `Source Name` / `Assay Name`).
+  - Donor ID: `patient_id` (`130` unique donors).
+  - Disease & Severity Status: `Status` (`Covid`, `Healthy`, `Non_covid`, `LPS`) and `Status_on_day_collection_summary` (`Mild`, `Moderate`, `Severe`, `Critical`, `Asymptomatic`, `Healthy`, `Non_covid`, `LPS_90mins`, `LPS_10hours`).
+  - Longitudinal & Covariate Columns: `Collection_Day` (`D0`, `D7`, `D9`, `D12`, `D13`, `D28`), `Resample` (`Initial`, `Resample`), `Sex` (`Female`, `Male`), `Age_interval` (`(20, 29]`..`(90, 99]`), `Site` (`Cambridge`, `Ncl`, `Sanger`), `Smoker`, `Swab_result`, `time_after_LPS`.
+  - Author Cell Annotations: `full_clustering` (51 fine clusters, mapped deterministically in `python/common/cell_types.py`; `Platelets`, `RBC`, `HSC_erythroid`, and `B_malignant` mapped to `Excluded_NonPBMC`).
+- **Deterministic 1-Sample-Per-Donor Tie-Break Rule**:
+  - Qualifying cases (`COVID`): `Status == "Covid"` or `Status_on_day_collection_summary %in% {"Mild", "Moderate", "Severe", "Critical"}`, excluding `Asymptomatic`, `Non_covid`, and `LPS*`.
+  - Qualifying controls (`CTRL`): `Status_on_day_collection_summary == "Healthy"` and not `LPS`.
+  - Across `114` qualifying samples from `104` unique donors (`10` donors with longitudinal resamples), select **1 biological sample per donor** by: (1) earliest numeric `Collection_Day` (`D0` < `D7` < ...), (2) largest `n_cells_qualifying`, (3) lexicographically smallest `sample_id`.
+  - **Final Verified COVID-19 Primary Cohort**: **`81` acute symptomatic `COVID` donors** (`81` samples; `476,008` raw cells; `459,799` qualifying PBMC cells; `38F / 43M`; `Mild=23, Moderate=30, Severe=13, Critical=15`; median age midpoint `54.5`, IQR `30.0`) vs. **`23` unstimulated `CTRL` donors** (`23` samples; `95,754` raw cells; `94,008` qualifying PBMC cells; `12F / 11M`; median age midpoint `44.5`, IQR `20.0`).
+  - **Covariate Overlap Finding (`Site`)**: `Cambridge` (`28 COVID / 11 CTRL`) and `Ncl` (`42 COVID / 12 CTRL`) include both cases and controls, whereas **`Sanger` (`11 COVID / 0 CTRL`) has zero controls**. Including `Site` in `~ 0 + group + Site + Sex + Age_interval` remains full-rank (`Sanger` absorbed by `SiteSanger`; contrast estimated from `Cambridge` + `Ncl`) and will be explicitly audited alongside unadjusted/sensitivity models.
+
+### 2. Verified MS (`GSE144744`) Schema, Lane Structure & Biological Pairing Finding
+- **Raw Archive & Integrity**: `GSE144744_RNA_counts.tar.gz` extracts a single unified sparse 10x matrix (`RNA_counts/{matrix.mtx, barcodes.tsv, genes.tsv}`) with `497,705` cells x `15,354` RNA features (`nnz = 529,680,471`; exact nonnegative integers `min = 1`, `max = 4,455`, `max_frac = 0.0`). All `497,705` `cell_names` (`{sample_10X}-{barcode}`) match `barcodes.tsv` `1:1` with `max(|nCount_RNA - rowSum|) == 0`.
+- **Verified Metadata Columns**:
+  - Sample/lane table (`GSE144744_metadata_per_sample.csv.gz`, `204` rows): `donor`, `sample`, `sample_10X`, `HASH`, `match`, `batch_pair`, `group`, `cohort`, `V_10X`, `exp_name`, `age_sampling`, `sex`, `EDSS`, `prev_treatments`, `natalizumab_treatment`, `molecule`. (`sample_date` and `birth_year` are stripped from clean intermediates and never committed.)
+  - Cell table (`GSE144744_metadata_per_cell.csv.gz`, `497,705` cells): `basictype` (`t_cells`, `monocytes`, `nk_cells`, `b_cells`, `cdc`, `pdc`, `plasma_cells`, `platelets`) and `cluster_names` (`T01..T11`, `M01..M07`, `NK01..NK02`, `B01`, `CDC01`, `PDC01`, `PLC01`, `PT01`), mapped deterministically via data-verified canonical marker profiles (`CD4` vs `CD8A/CD8B` for `T01..T11`; `CD14/LYZ` vs `FCGR3A` for `M01..M07`; `PT01` excluded).
+- **Technical Lane Aggregation**: Multiple `sample_10X` lanes sharing identical `(donor, sample, group)` (e.g., `HH-OX-15_1`/`_2`, `HH-OX-16_1`/`_2`, `HH-OX-19_1`/`_2`, `HH-OX-20_1`/`_2` across V2+hashed vs. V3+unhashed runs; `204` rows collapsing to `71` unique biological samples across the full archive) are summed per donor before any modeling.
+- **Exact Biological Pairing Verification (`match` / `batch_pair` / `exp_name` / `HASH`)**:
+  - In `MS2` vs. `HI2`, `0` donors appear in both groups (`ms2_hi2_within_donor_overlap = []`). `match` and `batch_pair` link **two distinct, unrelated individuals** (one `MS2` case paired with one age- and sex-matched `HI2` control co-processed within the same `exp_name` batch, e.g., `HH-OX-19` & `HH-OX-20` in `HE-MK-007`), whereas true within-donor longitudinal pairing exists only between excluded `MS1` and `MS1_nat` (`9` shared donors).
+  - **Protocol Decision**: `true_biological_pairing = FALSE` for `MS2` vs. `HI2` (and `MS1+MS2` vs. `HI1+HI2`). Do NOT fit a within-donor paired model treating `batch_pair` as repeated biological measurements; instead adjust primary `MS2` vs. `HI2` for identifiable demographic/technical covariates (`age_sampling` and `exp_name` or `V_10X` verified for full rank and positive residual df, strictly **excluding `sex`** in female-only `MS2` vs. `HI2`).
+- **Final Verified MS Cohort Counts**:
+  - **Primary (`RRMS_HI`: `MS2` vs. `HI2`)**: `11` treatment-naive female `MS2` donors (`13` lanes; `62,571` raw / `62,526` qualifying cells; median age `31.0`, IQR `4.5`) vs. `11` female `HI2` controls (`13` lanes; `60,304` raw / `60,280` qualifying cells; median age `32.0`, IQR `6.5`).
+  - **Secondary Sensitivity (`MS1+MS2` vs. `HI1+HI2`)**: `20` RRMS donors (`9` previously treated `MS1` [`4F/5M`, `32,539` qualifying cells] + `11` naive `MS2`) vs. `21` healthy controls (`10` `HI1` [`5F/5M`, `38,945` qualifying cells] + `11` `HI2`).
+  - **Excluded**: `PPMS` (`10` donors), `HI3` (`10` donors), and `MS1_nat` (`10` donors).
+
+### 3. Verified Feature Mapping, HGNC Aggregation & Prespecified Shared Gene Sets
+- **COVID-19 Feature Mapping**: `24,737` `Gene Expression` RNA features map `1:1` to `24,737` unique canonical HGNC symbols (`dup_feats = 0`, `unmapped_umi_frac = 0.0`, exact `int64` sum conservation `diff = 0`).
+- **MS Feature Mapping**: `15,354` RNA features in `genes.tsv` map `1:1` to `15,354` unique canonical HGNC symbols (`dup_feats = 0`, `unmapped_umi_frac = 0.0`, `max_cell_diff = 0`).
+- **Locked Gene-Set Version (`msigdbr_26.1.1`)**:
+  - Shared `Antigen_Presentation` (`n = 221` unique symbols; `REACTOME_ANTIGEN_PROCESSING_CROSS_PRESENTATION` $\cup$ `REACTOME_MHC_CLASS_II_ANTIGEN_PRESENTATION`) and `Cytotoxicity` (`n = 9`: `PRF1, GZMA, GZMB, GZMH, GZMK, GNLY, NKG7, FASLG, CTSW`) are identical across `singscore` (M1) and `UCell` (M3C).
+  - Remaining M3C sets: `Type_I_IFN` (`n = 97`), `Type_II_IFN` (`n = 200`), `Inflammatory` (`n = 200`), `Immune_Regulatory` (`n = 11`: `CTLA4, PDCD1, LAG3, TIGIT, HAVCR2, BTLA, FOXP3, IL10, TGFB1, CD274, IDO1`).

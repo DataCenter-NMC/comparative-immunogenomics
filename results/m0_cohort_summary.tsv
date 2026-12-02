@@ -1,0 +1,11 @@
+dataset	cohort_arm	group_label	n_donors	n_samples	n_10x_lanes	n_cells_raw	n_cells_qualifying	n_female	n_male	age_median	age_iqr	treatment_status	included_in_primary	exclusion_reason
+COVID19_EMTAB10026	Symptomatic_Acute_COVID19	COVID	81	81	81	476008	459799	38	43	54.5	30.0	Acute_COVID_hospitalized_or_outpatient	TRUE	NONE
+COVID19_EMTAB10026	Unstimulated_Healthy_Control	CTRL	23	23	23	95754	94008	12	11	44.5	20.0	Healthy_unstimulated	TRUE	NONE
+COVID19_EMTAB10026	Excluded_NonCOVID_LPS_Asymptomatic_RepeatSamples	EXCLUDED	36	39	39	75604	0	16	20	44.5	22.5	LPS_NonCOVID_Asymptomatic_or_Repeat_Draw	FALSE	Excluded per R1 (non-COVID, LPS stimulation, asymptomatic, or non-primary repeat sample)
+MS_GSE144744	MS2_RRMS_TreatmentNaive_Female_Primary	MS2	11	11	13	62571	62526	11	0	31.0	4.5	Treatment-naive female RRMS	TRUE	NONE
+MS_GSE144744	HI2_HealthyControl_Female_Primary	HI2	11	11	13	60304	60280	11	0	32.0	6.5	Healthy female control (matched to MS2)	TRUE	NONE
+MS_GSE144744	MS1_RRMS_PreviouslyTreated_Secondary	MS1	9	9	18	32596	32539	4	5	36.0	9.0	Previously treated RRMS	FALSE	Previously treated (sensitivity MS1+MS2 only)
+MS_GSE144744	HI1_HealthyControl_Secondary	HI1	10	10	20	38996	38945	5	5	35.0	4.8	Healthy control (paired to MS1)	FALSE	Paired cohort arm for MS1 (sensitivity MS1+MS2 only)
+MS_GSE144744	PPMS_Excluded	PPMS	10	10	60	126469	126288	3	7	49.0	7.5	PPMS	FALSE	Excluded per R1 (PPMS outside mandatory RRMS scope)
+MS_GSE144744	HI3_PPMS_Control_Excluded	HI3	10	10	60	138873	138692	3	7	48.5	11.2	Healthy control (PPMS arm)	FALSE	Excluded per R1 (PPMS control)
+MS_GSE144744	MS1_PostNatalizumab_Excluded	MS1_nat	10	10	20	37896	37860	5	5	36.0	7.5	Post-natalizumab RRMS	FALSE	Excluded per R1 (post-natalizumab longitudinal)

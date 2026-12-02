@@ -7,6 +7,12 @@ set -euo pipefail
 export REPO_ROOT="${REPO_ROOT:-/dartfs-hpc/rc/home/c/f008hzc/projects/comparative-immunogenomics}"
 export SCRATCH_ROOT="${SCRATCH_ROOT:-/dartfs-hpc/scratch/f008hzc/comparative-immunogenomics}"
 export ENV_PREFIX="${ENV_PREFIX:-$SCRATCH_ROOT/envs/comp-immuno}"
+export UV_BIN="${UV_BIN:-/dartfs-hpc/scratch/f008hzc/uv/uv}"
+export UV_PROJECT_ENVIRONMENT="${UV_PROJECT_ENVIRONMENT:-$SCRATCH_ROOT/envs/py-uv}"
+export UV_CACHE_DIR="${UV_CACHE_DIR:-$SCRATCH_ROOT/cache/uv}"
+export UV_PYTHON_INSTALL_DIR="${UV_PYTHON_INSTALL_DIR:-$SCRATCH_ROOT/cache/uv_python}"
+export UV_TOOL_DIR="${UV_TOOL_DIR:-$SCRATCH_ROOT/cache/uv_tools}"
+export UV_TOOL_BIN_DIR="${UV_TOOL_BIN_DIR:-$SCRATCH_ROOT/cache/uv_tools_bin}"
 
 # Redirect ALL caches and temporary directories away from /dartfs-hpc/rc (~9G free)
 export CONDA_PKGS_DIRS="$SCRATCH_ROOT/cache/conda_pkgs"
@@ -40,6 +46,10 @@ mkdir -p \
   "$SCRATCH_ROOT/envs" \
   "$CONDA_PKGS_DIRS" \
   "$CONDA_ENVS_DIRS" \
+  "$UV_CACHE_DIR" \
+  "$UV_PYTHON_INSTALL_DIR" \
+  "$UV_TOOL_DIR" \
+  "$UV_TOOL_BIN_DIR" \
   "$RENV_PATHS_CACHE" \
   "$PIP_CACHE_DIR" \
   "$XDG_CACHE_HOME" \
@@ -68,6 +78,10 @@ activate_comp_immuno() {
     echo "[submit_common.sh] Conda env $ENV_PREFIX does not exist yet." >&2
     return 1
   fi
+  if [[ -d "$UV_PROJECT_ENVIRONMENT/bin" ]]; then
+    export PATH="$UV_PROJECT_ENVIRONMENT/bin:$PATH"
+    export VIRTUAL_ENV="$UV_PROJECT_ENVIRONMENT"
+  fi
 }
 
 # Record Slurm job start/end metrics safely with flock
@@ -89,12 +103,21 @@ record_slurm_job() {
   end_epoch="$(date -u +%s)"
   local wall_seconds=$(( end_epoch - JOB_START_EPOCH ))
   local state="COMPLETED"
+  local target_log="$REPO_ROOT/logs/execution_summary.tsv"
   if [[ "$exit_code" -ne 0 ]]; then
     state="FAILED"
+    target_log="$SCRATCH_ROOT/logs/failed_slurm_jobs.tsv"
   fi
 
-  if [[ -x "$ENV_PREFIX/bin/python" && -f "$REPO_ROOT/python/common/record_slurm.py" ]]; then
-    "$ENV_PREFIX/bin/python" "$REPO_ROOT/python/common/record_slurm.py" \
+  local py_exec=""
+  if [[ -x "$UV_PROJECT_ENVIRONMENT/bin/python" ]]; then
+    py_exec="$UV_PROJECT_ENVIRONMENT/bin/python"
+  elif [[ -x "$ENV_PREFIX/bin/python" ]]; then
+    py_exec="$ENV_PREFIX/bin/python"
+  fi
+
+  if [[ -n "$py_exec" && -f "$REPO_ROOT/python/common/record_slurm.py" ]]; then
+    "$py_exec" "$REPO_ROOT/python/common/record_slurm.py" \
       --job-id "$job_id" \
       --milestone "$milestone" \
       --dataset "$dataset" \
@@ -105,7 +128,7 @@ record_slurm_job() {
       --wall-seconds "$wall_seconds" \
       --exit-code "$exit_code" \
       --state "$state" \
-      --output "$REPO_ROOT/logs/execution_summary.tsv" || true
+      --output "$target_log" || true
   else
     local ts_utc elapsed_hms
     ts_utc="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
@@ -115,7 +138,7 @@ record_slurm_job() {
       printf "%s\t%s\t%s\t%s\t%s\t%s\t%s\tNA\t%s\t%s\t%s\t%s\t%s\n" \
         "$job_id" "$milestone" "$dataset" "$script_name" "$partition" "$cpus" \
         "$req_mem_gb" "$elapsed_hms" "$wall_seconds" "$exit_code" "$state" "$ts_utc" \
-        >> "$REPO_ROOT/logs/execution_summary.tsv"
+        >> "$target_log"
     ) 200>"$SCRATCH_ROOT/logs/.execution_summary.lock"
   fi
 
