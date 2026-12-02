@@ -1,0 +1,4 @@
+job_id	milestone	dataset	script	partition	cpus	req_mem_gb	max_rss_gb	elapsed	wall_seconds	exit_code	state	timestamp_utc
+11281673	V2-M0	GSE137143	v2_m0_download_audit.sbatch	standard	4	16.00	0.144	00:00:37	36	0	COMPLETED	2026-12-02T21:30:56Z
+11281965	V2-M0	GSE137143	v2_m0_download_audit.sbatch	standard	4	16.00	0.144	00:00:56	54	0	COMPLETED	2026-12-02T21:39:53Z
+11282797	V2-M0	BOTH	v2_m0_envs.sbatch	standard	4	24.00	1.029	00:04:08	247	0	COMPLETED	2026-12-02T23:31:04Z
