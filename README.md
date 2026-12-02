@@ -117,18 +117,6 @@ flowchart LR
 | **Isolated Scratch Tier** | `/dartfs-hpc/scratch/f008hzc/comparative-immunogenomics` | Stores SHA-256–verified raw archives (`data/`), sparse milestone intermediates (`intermediates/{m0,m1,m2,m3b,m3c,m3d,m4}/`), isolated Python `uv` environment (`envs/py-uv`), Conda R/Bioconductor/Seurat/Quarto environment (`envs/comp-immuno`), and all caches (`cache/{uv,conda_pkgs,conda_envs,renv,pip,bioconductor,xdg,tmp}/`). |
 | **Slurm HPC Compute** | Dartmouth `discovery8` (`account = free`, `partition = standard`) | All substantial jobs run via Slurm sourcing [`slurm/submit_common.sh`](slurm/submit_common.sh) (`8` CPUs, `64 GB` RAM, `6h` walltime, zero GPU) with automated resource accounting appended to [`logs/execution_summary.tsv`](logs/execution_summary.tsv). Login nodes run only lightweight edits, Git, `sbatch`, and unit tests. |
 
-## Hierarchical Figure & Report Layout
-
-- **Main Figures (`figures/main/`)** (exported in `.pdf`, `.svg`, and `300 DPI .png`):
-  - `fig1_cohort_design_whole_pbmc.{pdf,svg,png}` — Cohort design, whole-PBMC `edgeR` QL volcanoes, common-universe `fgsea`, and donor `singscore`.
-  - `fig2_composition_celltype_de.{pdf,svg,png}` — Downsampled COVID-19 & MS UMAPs, canonical marker dotplot, 7-population CLR composition, and cell-type pseudobulk DE/`fgsea`.
-  - `fig3_cross_disease_sensitivity.{pdf,svg,png}` — Common-universe gene & pathway 4-way classification plus all 4 mandatory sensitivity analyses (`S1`–`S4`).
-  - `fig4_lodo_pathway_concordance.{pdf,svg,png}` — Targeted LODO stability (`104` COVID / `22` MS folds) & multi-level `UCell`/pseudobulk concordance.
-  - `fig5_cross_cohort_mapping_ucell.{pdf,svg,png}` — *Cross-Cohort Immune Cell Annotation Transfer and Cellular Signature Heterogeneity* (M3B reference projection & agreement, donor confidence by `cohort_subset`, M3C `UCell` heatmap & feature UMAPs, M3D `MetaNeighbor` AUROC).
-- **Supplementary Figures (`figures/supplementary/<topic>/`)** (zero flat files in `figures/` or `figures/supplementary/`):
-  - `qc/`, `whole_pbmc/`, `single_cell/`, `reference_mapping/`, `ucell/`, `cross_disease/`, `robustness/`.
-- **Scientific Report**: `report/report.qmd` $\rightarrow$ `report/report.html` (self-contained) and `report/report.pdf` (`xelatex`).
-
 ---
 
 ## Cohorts & Statistical Design
@@ -205,26 +193,121 @@ Evaluating both diseases strictly on the **`12,005` common tested HGNC genes** a
 
 > **Figure 5 | Cross-cohort immune cell annotation transfer and cellular signature heterogeneity.** Seurat v5 `MapQuery` projection of blind MS query cells onto the fixed COVID-19 healthy control UMAP (**A**), row-normalized bidirectional label-transfer agreement matrices at `score ≥ 0.50` (**B**), donor-level median prediction confidence stratified by `cohort_subset` (**C**), single-cell `UCell` mean scores across populations and cohorts (**D**), spatial localization of myeloid Type I IFN and NK/CD8 Cytotoxicity (**E**), and `MetaNeighbor` cross-cohort AUROC replicability matrix (**F**). Vector exports: [PDF](figures/main/fig5_cross_cohort_mapping_ucell.pdf) · [SVG](figures/main/fig5_cross_cohort_mapping_ucell.svg) · Source tables: [`m3b_mapping_metrics.tsv`](results/m3b_mapping_metrics.tsv), [`m3c_ucell_donor_tests.tsv`](results/m3c_ucell_donor_tests.tsv), [`m3d_metaneighbor_auroc.tsv`](results/m3d_metaneighbor_auroc.tsv).
 
-## Reproducible Workflow Commands
+---
+
+## Figure & Report Atlas
+
+All figures are rendered programmatically from tracked `results/*.tsv` tables in [`R/m5_figures.R`](R/m5_figures.R) and exported in vector (`.pdf`, `.svg`) and publication raster (`300 DPI .png`) formats, with zero flat files under `figures/` or `figures/supplementary/`.
+
+### Main Figures (`figures/main/`)
+
+| Figure | Title & Analytical Content | Exports | Primary Source Tables |
+|---|---|---|---|
+| **Fig. 1** | Cohort design, whole-PBMC `edgeR` QL volcanoes, common-universe `fgsea`, and donor `singscore` | [PDF](figures/main/fig1_cohort_design_whole_pbmc.pdf) · [SVG](figures/main/fig1_cohort_design_whole_pbmc.svg) · [PNG](figures/main/fig1_cohort_design_whole_pbmc.png) | [`m0_cohort_summary.tsv`](results/m0_cohort_summary.tsv), [`m1_de_covid.tsv`](results/m1_de_covid.tsv), [`m1_fgsea_covid.tsv`](results/m1_fgsea_covid.tsv) |
+| **Fig. 2** | Downsampled COVID-19 & MS UMAPs, canonical marker verification, 7-pop CLR composition, and cell-type pseudobulk DE/`fgsea` | [PDF](figures/main/fig2_composition_celltype_de.pdf) · [SVG](figures/main/fig2_composition_celltype_de.svg) · [PNG](figures/main/fig2_composition_celltype_de.png) | [`m2_composition_clr_tests.tsv`](results/m2_composition_clr_tests.tsv), [`m2_celltype_de_covid.tsv`](results/m2_celltype_de_covid.tsv), [`m2_celltype_fgsea_covid.tsv`](results/m2_celltype_fgsea_covid.tsv) |
+| **Fig. 3** | Common-universe gene & pathway 4-way classification (`12,005` genes / `70` pathways) and mandatory sensitivities (`S1–S4`) | [PDF](figures/main/fig3_cross_disease_sensitivity.pdf) · [SVG](figures/main/fig3_cross_disease_sensitivity.svg) · [PNG](figures/main/fig3_cross_disease_sensitivity.png) | [`m4_cross_disease_genes.tsv`](results/m4_cross_disease_genes.tsv), [`m4_cross_disease_pathways.tsv`](results/m4_cross_disease_pathways.tsv), [`m4_sensitivity_summary.tsv`](results/m4_sensitivity_summary.tsv) |
+| **Fig. 4** | Targeted LODO stability (`104` COVID / `22` MS folds) and multi-level donor-aggregated `UCell` vs pseudobulk `fgsea` concordance | [PDF](figures/main/fig4_lodo_pathway_concordance.pdf) · [SVG](figures/main/fig4_lodo_pathway_concordance.svg) · [PNG](figures/main/fig4_lodo_pathway_concordance.png) | [`m4_lodo_signatures.tsv`](results/m4_lodo_signatures.tsv), [`m3c_ucell_vs_pseudobulk.tsv`](results/m3c_ucell_vs_pseudobulk.tsv) |
+| **Fig. 5** | Cross-cohort immune cell annotation transfer (M3B), single-cell `UCell` signature heterogeneity (M3C), and `MetaNeighbor` AUROC (M3D) | [PDF](figures/main/fig5_cross_cohort_mapping_ucell.pdf) · [SVG](figures/main/fig5_cross_cohort_mapping_ucell.svg) · [PNG](figures/main/fig5_cross_cohort_mapping_ucell.png) | [`m3b_mapping_metrics.tsv`](results/m3b_mapping_metrics.tsv), [`m3c_ucell_donor_tests.tsv`](results/m3c_ucell_donor_tests.tsv), [`m3d_metaneighbor_auroc.tsv`](results/m3d_metaneighbor_auroc.tsv) |
+
+<details>
+<summary><strong>Preview Figure 2</strong> — Single-cell harmonization, relative CLR composition, and cell-type pseudobulk responses</summary>
+
+<p align="center">
+  <img src="figures/main/fig2_composition_celltype_de.png" alt="Figure 2: Single-cell harmonization, relative composition, and cell-type pseudobulk responses" width="100%" />
+</p>
+
+> **Figure 2 | Single-cell harmonization, relative composition, and cell-type pseudobulk responses.** Downsampled UMAP visualizations (**A–B**), canonical marker verification dotplot (**C**), 7-population CLR relative composition (**D**), eligible cell-type pseudobulk DE counts (**E**), and cell-type common-universe `fgsea` NES (**F**).
+
+</details>
+
+<details>
+<summary><strong>Preview Figure 4</strong> — Targeted LODO stability intervals and multi-level UCell vs pseudobulk concordance</summary>
+
+<p align="center">
+  <img src="figures/main/fig4_lodo_pathway_concordance.png" alt="Figure 4: Prioritized signature LODO stability and multi-level concordance" width="100%" />
+</p>
+
+> **Figure 4 | Prioritized signature leave-one-donor-out (LODO) stability and multi-level concordance.** Full-cohort vs LODO min/median/max ranges across `104` COVID-19 and `22` primary MS folds for `singscore` (**A**) and prioritized `fgsea` pathways (**B**), alongside donor-aggregated `UCell` vs pseudobulk `fgsea` NES concordance (**C**).
+
+</details>
+
+<details>
+<summary><strong>Supplementary Figure Suites (7 Topics)</strong> — <code>figures/supplementary/&lt;topic&gt;/</code></summary>
+
+| Topic | Diagnostic Scope | Exports |
+|---|---|---|
+| `qc/` | Dual exact pseudobulk UMI conservation (`diff = 0` across all donors) | [PDF](figures/supplementary/qc/supp_qc_pseudobulk_conservation.pdf) · [PNG](figures/supplementary/qc/supp_qc_pseudobulk_conservation.png) |
+| `whole_pbmc/` | Donor-level `singscore` distributions across 10 prespecified signatures | [PDF](figures/supplementary/whole_pbmc/supp_whole_pbmc_singscore_distributions.pdf) · [PNG](figures/supplementary/whole_pbmc/supp_whole_pbmc_singscore_distributions.png) |
+| `single_cell/` | Cell-type pseudobulk eligibility coverage and canonical marker expression | [PDF](figures/supplementary/single_cell/supp_sc_celltype_eligibility_markers.pdf) · [PNG](figures/supplementary/single_cell/supp_sc_celltype_eligibility_markers.png) |
+| `reference_mapping/` | Bidirectional M3B metrics, threshold sensitivity (`0.50` / `0.60`), and confusion matrices | [PDF](figures/supplementary/reference_mapping/supp_m3b_bidirectional_metrics_confusion.pdf) · [PNG](figures/supplementary/reference_mapping/supp_m3b_bidirectional_metrics_confusion.png) |
+| `ucell/` | Donor-level M3C `UCell` Wilcoxon tests across all populations and signatures | [PDF](figures/supplementary/ucell/supp_m3c_ucell_donor_celltype_tests.pdf) · [PNG](figures/supplementary/ucell/supp_m3c_ucell_donor_celltype_tests.png) |
+| `cross_disease/` | Cell-type-resolved cross-disease `fgsea` NES concordance across all 6 lineages | [PDF](figures/supplementary/cross_disease/supp_m4_cross_disease_celltype_fgsea.pdf) · [PNG](figures/supplementary/cross_disease/supp_m4_cross_disease_celltype_fgsea.png) |
+| `robustness/` | Sensitivity `S1–S4` pairwise `logFC` correlations and rank concordance | [PDF](figures/supplementary/robustness/supp_m4_sensitivity_logfc_correlations.pdf) · [PNG](figures/supplementary/robustness/supp_m4_sensitivity_logfc_correlations.png) |
+
+</details>
+
+**Compiled Scientific Reports:**
+- Source manuscript: [`report/report.qmd`](report/report.qmd) with BibTeX bibliography [`report/references.bib`](report/references.bib)
+- Interactive self-contained HTML: [`report/report.html`](report/report.html)
+- Print-ready PDF (`pdflatex`): [`report/report.pdf`](report/report.pdf)
+
+---
+
+## Reproducibility & Workflow Execution
+
+### Pinned Computational Stack
+
+| Environment | Manager & Lockfiles | Pinned Core Packages |
+|---|---|---|
+| **Python** | `uv` ([`pyproject.toml`](pyproject.toml), [`uv.lock`](uv.lock)) | `Python 3.11.18`, `anndata`, `scanpy`, `h5py`, `scipy`, `pandas`, `pyarrow`, `pytest` |
+| **R / Bioconductor / Quarto** | `Conda` + `renv` ([`envs/environment.yml`](envs/environment.yml), [`envs/environment.explicit.txt`](envs/environment.explicit.txt), [`envs/renv.lock`](envs/renv.lock)) | `R 4.4.3`, `edgeR 4.4.0`, `fgsea 1.32.2`, `singscore 1.26.0`, `Seurat 5.5.1`, `UCell 2.10.1`, `MetaNeighbor 1.26.0`, `msigdbr 26.1.1`, `testthat 3.3.2`, `Quarto 1.11.9` |
+
+### End-to-End `Makefile` Execution
 
 ```bash
-# 1. Environment setup & data verification (M0)
-make m0_uv_sync        # Lock & sync Python uv environment on scratch
-make m0_env_download   # Build R/Quarto Conda env on scratch & download datasets
-make m0_verify         # Verify raw UMI counts, RNA-only filter, lane aggregation, cohorts
+# 1. Environment setup, SHA-256 download provenance & raw count verification (M0)
+make m0_uv_sync              # Lock & sync Python uv environment on scratch
+make m0_env_download         # Build R/Quarto Conda env on scratch & download raw archives
+make m0_verify               # Verify raw UMI counts, RNA-only filter, lane collapse, cohorts
 
-# 2. Primary inferential pipeline (M1-M2)
-make m1                # Parallel COVID + MS whole-PBMC DE/singscore + common-universe fgsea
-make m2                # Parallel COVID + MS 6-pop+Other_PBMC composition/DE + barrier fgsea
+# 2. Primary donor-level inferential pipeline (M1–M2)
+make m1                      # Parallel COVID + MS whole-PBMC DE/singscore + common-universe fgsea
+make m2                      # Parallel COVID + MS 6-pop+Other_PBMC CLR/DE + barrier fgsea
 
-# 3. Supplementary cross-cohort modules (M3B, M3C, M3D) & cross-disease/sensitivity (M4)
-make m3                # Submit M3B (Seurat v5), M3C (UCell), and M3D (MetaNeighbor)
-make m4                # Cross-disease 4-way classification, LODO, and 4 sensitivity analyses
+# 3. Cross-cohort auditing (M3B, M3C, M3D) & cross-disease/sensitivity modeling (M4)
+make m3                      # Submit M3B (Seurat v5), M3C (UCell), and M3D (MetaNeighbor)
+make m4                      # 4-way common-universe taxonomy, LODO (104/22 folds), sensitivities S1–S4
 
-# 4. Figures, Quarto HTML+PDF report & full reproducibility tests (M5)
-make m5                # Generate Figures 1-5 + supplementary figures + report.html & report.pdf
-make test              # Run pytest (uv) and testthat (comp-immuno) suites
+# 4. Publication figures, Quarto HTML+PDF report & strict verification suite (M5)
+make m5                      # Generate Figures 1–5 + 7 supplementary suites + report.{html,pdf}
+COMP_IMMUNO_STRICT=1 make test  # Run 14 pytest + 13 testthat contract & provenance tests
 ```
+
+<details>
+<summary><strong>Slurm Execution Footprint &amp; Repository Layout</strong> — <code>17</code> jobs · <code>3.19</code> wall-hrs · peak <code>14.43 GB</code> RSS</summary>
+
+- **Compute Provenance ([`logs/execution_summary.tsv`](logs/execution_summary.tsv))**: All `17` substantial compute jobs ran on Dartmouth `discovery8` (`partition = standard`, `8` CPUs, `64 GB` RAM, zero GPU), completing with exit code `0` across `M0–M5` in **`3.19` cumulative wall-hours** (`11,468 s`) and a peak memory footprint of **`14.43 GB` RSS**.
+
+```text
+comparative-immunogenomics/
+├── PROTOCOL.md                  # Git-frozen pre-DE core protocol + M3B/M3C/M3D amendment
+├── AUDIT.md                     # Step-by-step independent reviewer audit guide
+├── Makefile                     # Staged M0–M5 Slurm orchestration & strict test target
+├── pyproject.toml & uv.lock     # Locked Python environment specification
+├── envs/                        # Conda environment.yml, explicit spec, and renv.lock
+├── python/                      # M0 download/integrity, M1 pseudobulk, M2/M3B/M3C prep
+├── R/                           # edgeR QL, fgsea, singscore, Seurat v5, UCell, MetaNeighbor, M4, M5
+├── slurm/                       # Standardized discovery8 sbatch scripts + submit_common.sh
+├── results/                     # Compact auditable TSV summaries (M0–M4) & provenance manifest
+├── figures/
+│   ├── main/                    # Figures 1–5 (.pdf, .svg, 300 DPI .png)
+│   └── supplementary/           # 7 topic-organized supplementary suites (zero flat files)
+├── report/                      # report.qmd, references.bib, compiled report.html & report.pdf
+├── logs/execution_summary.tsv   # Tracked Slurm resource utilization across M0–M5
+└── tests/                       # 14 pytest + 13 testthat automated verification tests
+```
+
+</details>
 
 ## Audit & Non-Overclaiming Guardrails
 
