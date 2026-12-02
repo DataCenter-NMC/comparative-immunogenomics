@@ -17,4 +17,7 @@ job_id	milestone	dataset	script	partition	cpus	req_mem_gb	max_rss_gb	elapsed	wal
 11275795	M5	BOTH	m5_figures_report.sbatch	standard	8	64.00	0.432	00:02:24	143	0	COMPLETED	2026-12-02T08:42:28Z
 11275879	M5	BOTH	m5_figures_report.sbatch	standard	8	64.00	0.484	00:01:50	110	0	COMPLETED	2026-12-02T09:01:52Z
 11277656	M6	BOTH	m6_remediation.sbatch	standard	8	32.00	0.946	00:03:25	204	0	COMPLETED	2026-12-02T15:19:12Z
-11277683	M6	BOTH	m6_remediation.sbatch	standard	8	32.00	NA	00:03:22	201	0	COMPLETED	2026-12-02T15:25:11Z
+11277683	M6	BOTH	m6_remediation.sbatch	standard	8	32.00	0.917	00:03:22	201	0	COMPLETED	2026-12-02T15:25:11Z
+11277763	M5	BOTH	m5_figures_report.sbatch	standard	8	32.00	0.360	00:01:01	60	0	COMPLETED	2026-12-02T15:28:53Z
+11277831	M5	BOTH	m5_figures_report.sbatch	standard	8	32.00	0.361	00:01:49	107	0	COMPLETED	2026-12-02T15:34:53Z
+11277940	M5	BOTH	m5_figures_report.sbatch	standard	8	32.00	NA	00:01:03	63	0	COMPLETED	2026-12-02T15:47:42Z
