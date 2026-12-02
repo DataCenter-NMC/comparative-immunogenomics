@@ -309,6 +309,53 @@ comparative-immunogenomics/
 
 </details>
 
-## Audit & Non-Overclaiming Guardrails
+---
 
-See `AUDIT.md` for step-by-step independent verification commands covering Git protocol precedence, count conservation (`diff = 0`), design-matrix rank/estimability, M3B zero label leakage, M3C donor-level independence, and figure-to-table traceability. All results are observational and hypothesis-generating; no external validation, clinical utility, causal claims, or validated biomarkers are inferred.
+## Methodological Rigor & Non-Overclaiming Guardrails
+
+| Common Comparative scRNA-seq Pitfall | Enforced Control & Independent Audit Trail |
+|---|---|
+| **Post-hoc protocol drift (HARKing)** | Core protocol and additive M3B/M3C/M3D amendment frozen in [`PROTOCOL.md`](PROTOCOL.md) strictly prior to any DE commit—verified chronologically by `test_git_protocol_precedence_and_file_sizes` in [`tests/pytest/test_outputs_schema.py`](tests/pytest/test_outputs_schema.py). |
+| **Raw count corruption & non-RNA modality leakage** | Chunked `h5py`/sparse validation verifies nonnegative finite integer UMI counts (`max_frac = 0.0`), excises all `192` ADT features in `E-MTAB-10026`, and enforces dual exact pseudobulk sum conservation (`diff = 0`) across all `126` primary donors ([`results/m0_count_integrity.tsv`](results/m0_count_integrity.tsv), [`results/m1_pseudobulk_conservation.tsv`](results/m1_pseudobulk_conservation.tsv)). |
+| **Cell/lane pseudoreplication & false biological pairing** | Donors—never individual cells or `sample_10X` lanes—are biological replicates (`204` MS lanes collapsed to `71` biological samples). Verified `true_biological_pairing = FALSE` so unrelated `match`/`batch_pair` controls are never mis-modeled as paired; `sex` is omitted in female-only primary MS ([`results/m1_model_diagnostics.tsv`](results/m1_model_diagnostics.tsv)). |
+| **Imputed DE inputs & invalid `|logFC|/√F` SEs** | All `edgeR` quasi-likelihood models operate exclusively on untouched raw UMI pseudobulk counts (never `Harmony`/`scVI`/imputed matrices, never misrepresented as bulk RNA-seq) with zero `|logFC|/√F` SE derivation ([`R/common/edgeR_utils.R`](R/common/edgeR_utils.R)). |
+| **"Significant vs. NS = disease-specific" fallacy** | Cross-disease classification is restricted strictly to the `12,005`-gene / `70`-pathway common tested universe; `condition_enriched_candidate` never implies disease specificity under asymmetric power (`n = 104` vs `22`), and `unresolved` never implies demonstrated null ([`results/m4_cross_disease_pathways.tsv`](results/m4_cross_disease_pathways.tsv)). |
+| **Reference-mapping leakage & uncalibrated scores** | M3B uses donor-balanced unstratified query sampling with author labels withheld until post-mapping; unmatched `Other_PBMC` cells still score `≥ 0.50` in `>93%` of cases, empirically establishing that raw Seurat scores are uncalibrated similarity metrics and lower confidence ≠ novel cell states ([`results/m3b_mapping_metrics.tsv`](results/m3b_mapping_metrics.tsv)). |
+| **Clinical, causal, or compositional overclaiming** | CLR tests (`K = 7` including `Other_PBMC`) reflect strictly **relative composition** (never absolute blood counts); `UCell`/`singscore` measure transcriptional enrichment (not direct effector function); `MS1` is always labeled **previously treated**; all findings are observational and hypothesis-generating with no external validation, causal claims, validated biomarkers, or clinical utility inferred. |
+
+For complete, copy-pasteable verification commands covering every check above, see [`AUDIT.md`](AUDIT.md) or run:
+
+```bash
+COMP_IMMUNO_STRICT=1 make test
+```
+
+---
+
+## References
+
+1. Stephenson, E. *et al.* Single-cell multi-omics analysis of the immune response in COVID-19. *Nature Medicine* **27**, 904–916 (2021). [doi:10.1038/s41591-021-01329-2](https://doi.org/10.1038/s41591-021-01329-2) · ArrayExpress `E-MTAB-10026`.
+2. Kaufmann, M. *et al.* Identifying CNS-colonizing T cells as potential therapeutic targets to prevent progression of multiple sclerosis. *Med* **2**, 296–312 (2021). [doi:10.1016/j.medj.2021.01.006](https://doi.org/10.1016/j.medj.2021.01.006) · GEO `GSE144744`.
+3. Robinson, M. D., McCarthy, D. J. & Smyth, G. K. `edgeR`: a Bioconductor package for differential expression analysis of digital gene expression data. *Bioinformatics* **26**, 139–140 (2010).
+4. Chen, Y., Lun, A. T. L. & Smyth, G. K. From reads to genes to pathways: differential expression analysis of RNA-Seq experiments using `Rsubread` and the `edgeR` quasi-likelihood pipeline. *F1000Research* **5**, 1438 (2016).
+5. Korotkevich, G. *et al.* Fast gene set enrichment analysis. *bioRxiv* 060012 (2021).
+6. Foroutan, M. *et al.* Single sample scoring of molecular phenotypes. *BMC Bioinformatics* **19**, 404 (2018).
+7. Hao, Y. *et al.* Dictionary learning for integrative, multimodal and scalable single-cell analysis. *Nature Biotechnology* **42**, 293–304 (2024).
+8. Andreatta, M. & Carmona, S. J. `UCell`: robust and scalable single-cell gene signature scoring. *Computational and Structural Biotechnology Journal* **19**, 3796–3798 (2021).
+9. Crow, M., Paul, A., Ballouz, S., Huang, Z. J. & Gillis, J. Characterizing the replicability of cell types defined by single cell RNA-sequencing data using `MetaNeighbor`. *Nature Communications* **9**, 884 (2018).
+10. Aitchison, J. *The Statistical Analysis of Compositional Data* (Chapman and Hall, 1986).
+
+---
+
+## Citation
+
+If you build upon this comparative workflow, audit structure, or reproducible analysis code, please cite this repository alongside the original COVID-19 (Stephenson *et al.*, 2021) and Multiple Sclerosis (Kaufmann *et al.*, 2021) PBMC studies:
+
+```bibtex
+@misc{comparative_immunogenomics_2026,
+  title        = {Comparative Immunogenomics of Acute COVID-19 and Treatment-Naive Multiple Sclerosis Peripheral Blood Mononuclear Cells},
+  author       = {{DataCenter-NMC}},
+  year         = {2026},
+  howpublished = {\url{https://github.com/DataCenter-NMC/comparative-immunogenomics}},
+  note         = {Protocol-governed donor-level PBMC scRNA-seq comparative analysis across E-MTAB-10026 and GSE144744}
+}
+```
