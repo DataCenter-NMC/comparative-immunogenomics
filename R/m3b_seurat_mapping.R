@@ -12,7 +12,7 @@ suppressPackageStartupMessages({
   library(data.table)
 })
 
-source(file.path(Sys.getenv("REPO_ROOT", "/dartfs-hpc/rc/home/c/f008hzc/projects/comparative-immunogenomics"), "R", "common", "io_schemas.R"))
+source(file.path(Sys.getenv("REPO_ROOT", unset = getwd()), "R", "common", "io_schemas.R"))
 
 MAJOR_POPS <- c("CD4_T", "CD8_T", "B", "NK", "Classical_Mono", "Nonclassical_Mono")
 ALL_POPS <- c(MAJOR_POPS, "Other_PBMC")

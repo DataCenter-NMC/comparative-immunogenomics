@@ -15,7 +15,7 @@ suppressPackageStartupMessages({
   library(parallel)
 })
 
-repo_root <- Sys.getenv("REPO_ROOT", unset = "/dartfs-hpc/rc/home/c/f008hzc/projects/comparative-immunogenomics")
+repo_root <- Sys.getenv("REPO_ROOT", unset = getwd())
 source(file.path(repo_root, "R", "common", "io_schemas.R"))
 source(file.path(repo_root, "R", "common", "edgeR_utils.R"))
 source(file.path(repo_root, "R", "common", "genesets.R"))

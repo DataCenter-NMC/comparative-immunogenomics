@@ -7,13 +7,24 @@ suppressPackageStartupMessages({
 get_repo_root <- function() {
   val <- Sys.getenv("REPO_ROOT", unset = "")
   if (nzchar(val)) return(val)
-  "/dartfs-hpc/rc/home/c/f008hzc/projects/comparative-immunogenomics"
+  cur <- normalizePath(getwd(), winslash = "/", mustWork = FALSE)
+  for (i in 0:4) {
+    if (file.exists(file.path(cur, "PROTOCOL.md")) || file.exists(file.path(cur, ".git"))) {
+      return(cur)
+    }
+    parent <- dirname(cur)
+    if (parent == cur) break
+    cur <- parent
+  }
+  getwd()
 }
 
 get_scratch_root <- function() {
   val <- Sys.getenv("SCRATCH_ROOT", unset = "")
   if (nzchar(val)) return(val)
-  "/dartfs-hpc/scratch/f008hzc/comparative-immunogenomics"
+  dart <- "/dartfs-hpc/scratch/f008hzc/comparative-immunogenomics"
+  if (dir.exists(dart)) return(dart)
+  file.path(get_repo_root(), "work")
 }
 
 write_tsv_strict <- function(df, path) {

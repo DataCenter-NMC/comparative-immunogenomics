@@ -13,18 +13,12 @@ import numpy as np
 import pandas as pd
 from scipy import sparse
 
-REPO_ROOT = Path(
-    os.environ.get(
-        "REPO_ROOT",
-        "/dartfs-hpc/rc/home/c/f008hzc/projects/comparative-immunogenomics",
-    )
-)
-SCRATCH_ROOT = Path(
-    os.environ.get(
-        "SCRATCH_ROOT",
-        "/dartfs-hpc/scratch/f008hzc/comparative-immunogenomics",
-    )
-)
+_DEFAULT_REPO = Path(__file__).resolve().parents[2]
+_DARTMOUTH_SCRATCH = Path("/dartfs-hpc/scratch/f008hzc/comparative-immunogenomics")
+_DEFAULT_SCRATCH = _DARTMOUTH_SCRATCH if _DARTMOUTH_SCRATCH.exists() else (_DEFAULT_REPO / "work")
+
+REPO_ROOT = Path(os.environ.get("REPO_ROOT", str(_DEFAULT_REPO)))
+SCRATCH_ROOT = Path(os.environ.get("SCRATCH_ROOT", str(_DEFAULT_SCRATCH)))
 DATA_DIR = SCRATCH_ROOT / "data"
 INTERMEDIATES_DIR = SCRATCH_ROOT / "intermediates"
 RESULTS_DIR = REPO_ROOT / "results"

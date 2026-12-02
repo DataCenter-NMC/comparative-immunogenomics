@@ -1,0 +1,10 @@
+analysis_model	n_cases	n_controls	n_nonzero_cases	n_nonzero_controls	passed_filterByExpr	logFC	PValue	FDR	assessment
+primary_edger_ql	11	11	0	2	TRUE	-11.4206014814816	1.39831511684981e-06	0.0194785295777178	Only FDR<0.05 gene in primary MS; 100% of counts in 2 HI2 controls (HH-OX-10, HH-OX-14) in batch HE-MK-003; absent from common universe.
+primary_limma_voom	11	11	0	2	TRUE	-5.74220800357382	0.00575456114019736	0.445339092683051	limma-voom sensitivity on identical primary design (~0+group+age_z+exp_name).
+unadjusted_edger_ql	11	11	0	2	FALSE	NA	NA	NA	Unadjusted model (~0+group): fails filterByExpr because min group size=11 requires >=11 expressing donors rather than 2.
+matched_stratum_edger_ql	11	11	0	2	TRUE	-11.3558962177432	3.08303648518901e-07	0.00429466982386829	Matched-stratum sensitivity (~0+group+batch_pair, df=10).
+combined_ms1_ms2_edger_ql	20	21	0	2	TRUE	-10.5345788301451	5.45293799021843e-06	0.0771372608096299	Combined RRMS sensitivity (20 vs 21): 0/19 MS1+HI1 donors express ARHGEF25.
+drop_HH_OX_10	11	10	0	1	FALSE	NA	NA	NA	Dropping 1 of 2 expressing HI2 donors (HH-OX-10, 2,593 UMIs): leaves only 1 expressing donor.
+drop_HH_OX_14	11	10	0	1	FALSE	NA	NA	NA	Dropping 1 of 2 expressing HI2 donors (HH-OX-14, 1,128 UMIs): leaves only 1 expressing donor.
+drop_HH_OX_10_and_14	11	9	0	0	FALSE	NA	NA	NA	Dropping both expressing HI2 donors: 0 total UMIs across remaining 20 donors.
+drop_batch_HE_MK_003	9	9	0	0	FALSE	NA	NA	NA	Dropping entire HE-MK-003 batch (4 donors): 0 total UMIs across remaining 18 donors.

@@ -315,19 +315,36 @@ def main() -> None:
     obs["author_cell_type"] = obs[col_celltype].astype(str)
     obs["canonical_cell_type"] = obs["author_cell_type"].map(harmonize_covid_label)
 
-    # Cross-check obs sample IDs against SDRF
+    # Cross-check obs sample IDs against SDRF (never emit unconditional PASS on mismatch)
     sdrf_sample_cols = [c for c in sdrf.columns if "sample" in c.lower() or "source name" in c.lower() or "assay name" in c.lower()]
     sdrf_vals = set()
     for c in sdrf_sample_cols:
         sdrf_vals.update(sdrf[c].dropna().astype(str).str.strip().tolist())
     obs_samples = set(obs["sample_id_std"].unique())
     matched_samples = obs_samples & sdrf_vals
+    unmatched_obs = sorted(obs_samples - sdrf_vals)
+    sdrf_sources = set(sdrf["Source Name"].dropna().astype(str).str.strip().tolist()) if "Source Name" in sdrf.columns else set()
+    unmatched_sdrf = sorted(sdrf_sources - obs_samples)
+    if len(matched_samples) == len(obs_samples):
+        sdrf_status = "PASS"
+        sdrf_obs_val = f"{len(matched_samples)}/{len(obs_samples)}"
+        sdrf_details = f"All obs sample_ids matched verbatim in SDRF columns: {sdrf_sample_cols}"
+    else:
+        sdrf_status = "WARN"
+        sdrf_obs_val = (
+            f"{len(matched_samples)}/{len(obs_samples)} exact sample_id "
+            f"(unmatched obs={','.join(unmatched_obs)}; sdrf_only={','.join(unmatched_sdrf)})"
+        )
+        sdrf_details = (
+            f"Upstream sample_id string mismatch (pool-prefix transposition); "
+            f"obs_only={unmatched_obs}, sdrf_only={unmatched_sdrf}; see results/m6_sdrf_sample_audit.tsv"
+        )
     add_check(
         "obs_vs_sdrf_sample_correspondence",
-        "PASS" if len(matched_samples) >= 0.9 * len(obs_samples) else "WARN",
-        f"{len(matched_samples)}/{len(obs_samples)}",
-        f"{len(obs_samples)}/{len(obs_samples)}",
-        f"SDRF sample columns checked: {sdrf_sample_cols}",
+        sdrf_status,
+        sdrf_obs_val,
+        f"{len(obs_samples)}/{len(obs_samples)} exact sample_id",
+        sdrf_details,
     )
 
     # Define qualifying COVID-19 and Healthy Control samples

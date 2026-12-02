@@ -163,3 +163,31 @@
 - **Locked Gene-Set Version (`msigdbr_26.1.1`)**:
   - Shared `Antigen_Presentation` (`n = 221` unique symbols; `REACTOME_ANTIGEN_PROCESSING_CROSS_PRESENTATION` $\cup$ `REACTOME_MHC_CLASS_II_ANTIGEN_PRESENTATION`) and `Cytotoxicity` (`n = 9`: `PRF1, GZMA, GZMB, GZMH, GZMK, GNLY, NKG7, FASLG, CTSW`) are identical across `singscore` (M1) and `UCell` (M3C).
   - Remaining M3C sets: `Type_I_IFN` (`n = 97`), `Type_II_IFN` (`n = 200`), `Inflammatory` (`n = 200`), `Immune_Regulatory` (`n = 11`: `CTLA4, PDCD1, LAG3, TIGIT, HAVCR2, BTLA, FOXP3, IL10, TGFB1, CD274, IDO1`).
+
+---
+
+## Part IV. Post-Primary-Analysis Scientific Remediation & Presentation Amendment — 2026-12-02T15:10:00Z (M6)
+
+*This bounded post-primary-analysis amendment documents targeted sensitivity verifications, metadata audit resolution, donor-level mapping uncertainty quantification, and collaborator-ready figure/PDF presentation remediation applied after completion of M0–M5 (`59cbe60`). All primary pre-registered `edgeR` QL, `fgsea`, donor `singscore`, `CLR`, `M3B`, `M3C`, `M3D`, and `M4` outputs remain unmodified and preserved.*
+
+### R11. Scientific Remediation Modules (`R/m6_remediation.R`, `python/m6_sdrf_audit.py`)
+1. **A. Correlation-Aware Pathway Sensitivity (`limma-voom` + `CAMERA`)**:
+   - Evaluate whole-PBMC donor pseudobulk counts on the exact `12,005` common tested HGNC genes and `70` prespecified pathways (`msigdbr_26.1.1`) using primary cohort design matrices (`COVID`: `~ 0 + group + sex + age_z + site`; `MS primary`: `~ 0 + group + age_z + exp_name`).
+   - Run `limma::voom` -> `limma::camera(..., inter.gene.cor = NA)` to explicitly estimate empirical inter-gene correlation $\hat{\rho}$ per pathway (with `inter.gene.cor = 0.01` recorded as secondary reference). Record results in `results/m6_camera_whole_pbmc.tsv` and `results/m6_camera_prioritized_summary.tsv` without replacing primary `edgeR`/`fgsea` results.
+2. **B. Metadata Integrity Discrepancy (`obs_vs_sdrf_sample_correspondence`)**:
+   - Audit the two unmatched sample IDs (`BGCV06_CV0201`, `BGCV13_CV0326`) against `E-MTAB-10026.sdrf.txt` (`BGCV13_CV0201`, `BGCV06_CV0326`) in `results/m6_sdrf_sample_audit.tsv`. Revise `python/m0_verify_covid.py` and `results/m0_count_integrity.tsv` so `obs_vs_sdrf_sample_correspondence` reports `WARN` (never unconditional `PASS` when `observed != expected`) with explicit reconciliation details.
+3. **C. MS Matched-Stratum (`batch_pair`) Verification & Sensitivity**:
+   - Distinguish within-donor repeated-measures pairing (`true_biological_pairing = FALSE`) from genuine matched case-control strata across distinct individuals (`11` reciprocal `MS2`-`HI2` `batch_pair` strata nested within `exp_name`; `results/m6_ms_matched_stratum_audit.tsv`).
+   - Fit full-rank matched-stratum sensitivity models (`~ 0 + group + batch_pair` [`residual_df = 10`] and `~ 0 + group + batch_pair + age_z` [`residual_df = 9`], omitting constant `sex`) with `edgeR` QL, common-universe `fgsea`, and `CAMERA`, comparing against primary `~ 0 + group + age_z + exp_name`.
+4. **D. COVID-19 Excluding `Sanger` Sensitivity**:
+   - Exclude `Sanger` (`11 COVID / 0 CTRL`), yielding `70 COVID vs 23 CTRL` (`Cambridge + Ncl`; `~ 0 + group + sex + age_z + site`, `residual_df = 88`), and evaluate `edgeR` QL, `fgsea`, and `CAMERA` concordance against the primary adjusted model (`results/m6_additional_sensitivity_{models,summary,pathways}.tsv`).
+5. **E. `ARHGEF25` Donor-Level Sanity Check & Influence Audit**:
+   - Quantify donor-level raw counts, CPM, cell-type counts, batch (`HE-MK-003`) clustering, and leave-one-/leave-two-donor and leave-batch-out refits (`results/m6_arhgef25_donor_profile.tsv`, `results/m6_arhgef25_influence.tsv`) without altering primary DE tables.
+6. **F. Covariate-Adjusted Donor-Level Immune Signature Sensitivity & Zero-Heavy Score Audit**:
+   - Fit covariate-adjusted OLS donor-level models matching primary cohort designs (`COVID`: `~ group + sex + age_z + site`; `MS`: `~ group + age_z + exp_name` and `~ group + batch_pair`) across prioritized IFN/inflammatory `singscore` and `UCell` signatures (`results/m6_signature_adjusted_models.tsv`), explicitly documenting zero-heavy/invariant `Immune_Regulatory` donor medians as a summary limitation rather than proof of absent regulatory biology.
+7. **M3B Donor-Level Uncertainty & `Other_PBMC` Open-Set Routing**:
+   - Quantify donor-level median, IQR, mean, SD, and 95% bootstrap CIs (`B = 2,000` donor resamples) for BOTH `matched_6pop` and `all_qualifying` strata (`results/m6_m3b_donor_uncertainty.tsv`) and `Other_PBMC` predicted-class routing (`results/m6_m3b_other_pbmc_routing.tsv`) directly from saved M3B projection intermediates without rerunning Seurat.
+
+### R12. Presentation, Figure Redesign & Collaborator-Ready Release
+- Archive original `59cbe60` figures under `figures/archive_v1/main/` and redesign Figures 1–5 (`9.4 × 6.2–6.4 in` landscape print geometry, unified colorblind-safe Nature-family palette, conceptual workflow schematic in Figure 1) plus organized supplementary figures under `figures/supplementary/<topic>/`.
+- Produce a 3-level collaborator documentation hierarchy: (1) concise 2–3 page `report/executive_brief.{pdf,html}`, (2) revised scientific manuscript `report/report.{qmd,html,pdf}` with landscape vector PDF figures and zero clipping/duplicate captions/overflow, and (3) portable `README.md`, `Makefile`, `AUDIT.md`, and licensing documentation, verified by full-page PDF visual inspection, automated tests, and independent scientific and presentation audits.

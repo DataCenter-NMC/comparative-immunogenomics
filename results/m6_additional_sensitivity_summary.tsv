@@ -1,0 +1,4 @@
+sensitivity_id	dataset	comparison	n_cases	n_controls	n_sig_fdr05	logFC_spearman_vs_primary	sig_jaccard_vs_primary	fgsea_nes_spearman_vs_primary	fgsea_sig_count	camera_emp_sig_count	feasible	notes
+s5_ms_matched_stratum	MS_GSE144744	ms_primary_matched_stratum	11	11	1	0.957702696992712	1	0.98152392616569	35	0	TRUE	Matched-stratum fixed-block sensitivity (~0+group+batch_pair, df=10) compared against primary ~0+group+age_z+exp_name (df=14).
+s5_ms_matched_stratum	MS_GSE144744	ms_primary_matched_stratum_age	11	11	1	0.931778542323521	0	0.967946811302598	36	0	TRUE	Matched-stratum + residual age sensitivity (~0+group+batch_pair+age_z, df=9) compared against primary ~0+group+age_z+exp_name (df=14).
+s6_covid_excl_sanger	COVID19_EMTAB10026	covid_excl_sanger	70	23	5612	0.997997194870794	0.89164860810135	0.996430758463826	32	0	TRUE	COVID-19 excluding Sanger (70 vs 23 across sites with case-control overlap) compared against primary adjusted COVID-19 model (81 vs 23).
