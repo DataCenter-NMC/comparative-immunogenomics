@@ -1,0 +1,13 @@
+dataset	cell_type	design_formula	n_cases	n_controls	n_coef	matrix_rank	is_full_rank	residual_df	disease_contrast_estimable	true_biological_pairing	covariate_notes
+COVID19_EMTAB10026	CD4_T	~ 0 + group + site + sex + age_midpoint	80	21	6	6	TRUE	95	TRUE	FALSE	true_biological_pairing=FALSE; site single-group strata absorbed: Sanger(11 COVID/0 CTRL)
+COVID19_EMTAB10026	CD8_T	~ 0 + group + site + sex + age_midpoint	80	21	6	6	TRUE	95	TRUE	FALSE	true_biological_pairing=FALSE; site single-group strata absorbed: Sanger(11 COVID/0 CTRL)
+COVID19_EMTAB10026	B	~ 0 + group + site + sex + age_midpoint	78	23	6	6	TRUE	95	TRUE	FALSE	true_biological_pairing=FALSE; site single-group strata absorbed: Sanger(10 COVID/0 CTRL)
+COVID19_EMTAB10026	NK	~ 0 + group + site + sex + age_midpoint	79	23	6	6	TRUE	96	TRUE	FALSE	true_biological_pairing=FALSE; site single-group strata absorbed: Sanger(11 COVID/0 CTRL)
+COVID19_EMTAB10026	Classical_Mono	~ 0 + group + site + sex + age_midpoint	73	22	6	6	TRUE	89	TRUE	FALSE	true_biological_pairing=FALSE; site single-group strata absorbed: Sanger(11 COVID/0 CTRL)
+COVID19_EMTAB10026	Nonclassical_Mono	~ 0 + group + site + sex + age_midpoint	48	15	6	6	TRUE	57	TRUE	FALSE	true_biological_pairing=FALSE; site single-group strata absorbed: Sanger(8 COVID/0 CTRL)
+MS_GSE144744	CD4_T	~ 0 + group + age_sampling + exp_name	11	11	8	8	TRUE	14	TRUE	FALSE	sex excluded (female-only MS2 vs HI2); true_biological_pairing=FALSE
+MS_GSE144744	CD8_T	~ 0 + group + age_sampling + exp_name	11	11	8	8	TRUE	14	TRUE	FALSE	sex excluded (female-only MS2 vs HI2); true_biological_pairing=FALSE
+MS_GSE144744	B	~ 0 + group + age_sampling + exp_name	8	9	8	8	TRUE	9	TRUE	FALSE	sex excluded (female-only MS2 vs HI2); true_biological_pairing=FALSE; exp_name single-group strata absorbed: HE-MK-004(0 MS2/1 HI2)
+MS_GSE144744	NK	~ 0 + group + age_sampling + exp_name	11	11	8	8	TRUE	14	TRUE	FALSE	sex excluded (female-only MS2 vs HI2); true_biological_pairing=FALSE
+MS_GSE144744	Classical_Mono	~ 0 + group + age_sampling + exp_name	11	11	8	8	TRUE	14	TRUE	FALSE	sex excluded (female-only MS2 vs HI2); true_biological_pairing=FALSE
+MS_GSE144744	Nonclassical_Mono	~ 0 + group + age_sampling + exp_name	8	8	7	7	TRUE	9	TRUE	FALSE	sex excluded (female-only MS2 vs HI2); true_biological_pairing=FALSE
