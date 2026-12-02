@@ -383,9 +383,9 @@ flowchart LR
 | **R / Bioconductor / Quarto** | `Conda` + `renv` ([`envs/environment.yml`](envs/environment.yml), [`envs/environment.explicit.txt`](envs/environment.explicit.txt), [`envs/renv.lock`](envs/renv.lock)) | `R 4.4.3`, `edgeR 4.4.0`, `limma 3.62.1`, `fgsea 1.32.2`, `singscore 1.26.0`, `Seurat 5.5.1`, `UCell 2.10.1`, `MetaNeighbor 1.26.0`, `msigdbr 26.1.1`, `testthat 3.3.2`, `Quarto 1.11.9` |
 
 <details>
-<summary><strong>Slurm Execution Footprint &amp; Repository Layout</strong> (<code>27</code> jobs · <code>3.53</code> wall-hrs · peak <code>14.43 GB</code> RSS)</summary>
+<summary><strong>Slurm Execution Footprint &amp; Repository Layout</strong> (<code>28</code> jobs · <code>3.58</code> wall-hrs · peak <code>14.43 GB</code> RSS)</summary>
 
-- **Compute Provenance ([`logs/execution_summary.tsv`](logs/execution_summary.tsv))**: All `27` substantial compute jobs ran on a Slurm HPC cluster (`partition = standard`, `8` CPUs, `32–64 GB` RAM, zero GPU), completing with exit code `0` across `M0–M6` in **`3.53` cumulative wall-hours** (`12,697 s`) with a peak memory footprint of **`14.43 GB` RSS**.
+- **Compute Provenance ([`logs/execution_summary.tsv`](logs/execution_summary.tsv))**: All `28` substantial compute jobs ran on a Slurm HPC cluster (`partition = standard`, `8` CPUs, `32–64 GB` RAM, zero GPU), completing with exit code `0` across `M0–M6` in **`3.58` cumulative wall-hours** (`12,880 s`) with a peak memory footprint of **`14.43 GB` RSS**.
 - **Automated Verification (`COMP_IMMUNO_STRICT=1 make test`)**: **33 independent test cases** (`15` `pytest` functions + `18` `testthat` `test_that()` blocks) executing >200,000 individual row-level schema, numeric, conservation, and language-hygiene assertions.
 
 ```text
