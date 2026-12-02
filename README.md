@@ -2,7 +2,7 @@
 
 <h1>Comparative Immunogenomics of Acute COVID-19 and Treatment-Naive Multiple Sclerosis</h1>
 
-<p><em>Protocol-governed, donor-resolved PBMC single-cell transcriptomics across <code>E-MTAB-10026</code> and <code>GSE144744</code> — spanning whole-PBMC &amp; lineage pseudobulk (<code>edgeR</code> QL), compositional CLR, bidirectional Seurat v5 reference mapping (<strong>M3B</strong>), individual-cell <code>UCell</code> scoring (<strong>M3C</strong>), and <code>MetaNeighbor</code> replicability (<strong>M3D</strong>).</em></p>
+<p><em>Protocol-governed, donor-resolved PBMC single-cell transcriptomics across <code>E-MTAB-10026</code> and <code>GSE144744</code>, spanning whole-PBMC &amp; lineage pseudobulk (<code>edgeR</code> QL), compositional CLR, bidirectional Seurat v5 reference mapping (<strong>M3B</strong>), individual-cell <code>UCell</code> scoring (<strong>M3C</strong>), and <code>MetaNeighbor</code> replicability (<strong>M3D</strong>).</em></p>
 
 <p>
   <img src="https://img.shields.io/badge/Datasets-E--MTAB--10026%20%C2%B7%20GSE144744-2b4c7e?style=flat-square" alt="Datasets: E-MTAB-10026 and GSE144744" />
@@ -44,28 +44,28 @@
 
 ### Key Highlights
 
-- **Pre-Registered Epistemic Discipline**: Froze statistical design, cohort exclusions, gene sets (`msigdbr 26.1.1`), and cross-disease classification rules in Git ([`PROTOCOL.md`](PROTOCOL.md)) prior to any differential expression execution—programmatically enforced via commit-chronology tests in `pytest`.
+- **Pre-Registered Epistemic Discipline**: Froze statistical design, cohort exclusions, gene sets (`msigdbr 26.1.1`), and cross-disease classification rules in Git ([`PROTOCOL.md`](PROTOCOL.md)) prior to any differential expression execution, programmatically enforced via commit-chronology tests in `pytest`.
 - **Zero-Loss Raw-Count Pseudobulk Pipeline**: Engineered chunked `h5py`/sparse count verification (`diff = 0` UMI conservation, `204` MS 10x lanes collapsed to `71` biological samples, zero imputed or batch-corrected inputs) feeding full-rank `edgeR` quasi-likelihood models across whole PBMC and all `6/6` eligible immune lineages.
 - **Anti-Fallacy Cross-Disease Architecture**: Eliminated the "significant vs. non-significant = disease-specific" error via a common `12,005`-gene / `70`-pathway 4-way taxonomy, full-cohort leave-one-donor-out stability (`104` COVID / `22` MS folds), and four mandatory sensitivities (`S1–S4`, including female-only COVID-19 and severity stratification).
-- **Zero-Leakage Cross-Cohort Validation (M3B–M3D)**: Executed blind bidirectional Seurat v5 reference projection (`14,604` shared HGNC genes), chunked individual-cell `UCell` scoring aggregated strictly to donor replicates, and `MetaNeighbor` replicability—empirically demonstrating why raw Seurat prediction scores (`>93%` ≥ `0.50` on unmatched `Other_PBMC`) are not calibrated probabilities.
+- **Zero-Leakage Cross-Cohort Validation (M3B–M3D)**: Executed blind bidirectional Seurat v5 reference projection (`14,604` shared HGNC genes), chunked individual-cell `UCell` scoring aggregated strictly to donor replicates, and `MetaNeighbor` replicability, empirically demonstrating why raw Seurat prediction scores (`>93%` ≥ `0.50` on unmatched `Other_PBMC`) are not calibrated probabilities.
 - **Publication-Ready HPC Workflow**: Orchestrated `M0–M5` via `Makefile` + Slurm ([`logs/execution_summary.tsv`](logs/execution_summary.tsv)), generating 5 main figures + 7 supplementary suites (`.pdf`, `.svg`, `300 DPI .png`), a self-contained Quarto HTML + `pdflatex` PDF scientific report, and an independent reviewer audit guide ([`AUDIT.md`](AUDIT.md)).
 
 ---
 
 ## Why This Study Exists
 
-Circulating human blood is the one accessible window into two opposite poles of immune dysregulation: an **acute systemic viral storm** (symptomatic COVID-19) and a **chronic, organ-targeted autoimmune disorder** (treatment-naive relapsing-remitting Multiple Sclerosis). Both leave molecular footprints in peripheral blood mononuclear cells—yet asking how much of that response is shared versus fundamentally opposed turns out to be far harder than placing two UMAPs side by side.
+Circulating human blood is the one accessible window into two opposite poles of immune dysregulation: an **acute systemic viral storm** (symptomatic COVID-19) and a **chronic, organ-targeted autoimmune disorder** (treatment-naive relapsing-remitting Multiple Sclerosis). Both leave molecular footprints in peripheral blood mononuclear cells, yet asking how much of that response is shared versus fundamentally opposed turns out to be far harder than placing two UMAPs side by side.
 
-Most comparative single-cell studies reach for shortcuts that look seamless on a figure and quietly break statistical validity underneath. They merge cohorts through batch-correction algorithms and run differential expression on transformed or imputed values. They treat tens of thousands of cells from one patient—or technical 10x sequencing lanes—as independent biological replicates. They compare an underpowered 22-donor cohort against a 104-donor cohort and label the power gap *"disease-specific biology."* Or they project cells across studies and read uncalibrated similarity scores as evidence of novel disease states.
+Most comparative single-cell studies reach for shortcuts that look seamless on a figure and quietly break statistical validity underneath. They merge cohorts through batch-correction algorithms and run differential expression on transformed or imputed values. They treat tens of thousands of cells from one patient, or technical 10x sequencing lanes, as independent biological replicates. They compare an underpowered 22-donor cohort against a 104-donor cohort and label the power gap *"disease-specific biology."* Or they project cells across studies and read uncalibrated similarity scores as evidence of novel disease states.
 
 **We stripped away every shortcut.**
 
 1. **Touch nothing in the counts.** Raw integer UMI matrices remain untouched, audited via chunked sparse verification to exact `diff = 0` sum conservation before a single statistical model fits.
-2. **Freeze the rules before looking at the answer.** The full analysis protocol ([`PROTOCOL.md`](PROTOCOL.md))—cohort exclusions, covariate formulas, gene-set versions, and classification taxonomy—was committed to Git strictly before any differential expression script or result existed.
+2. **Freeze the rules before looking at the answer.** The full analysis protocol ([`PROTOCOL.md`](PROTOCOL.md)), covering cohort exclusions, covariate formulas, gene-set versions, and classification taxonomy, was committed to Git strictly before any differential expression script or result existed.
 3. **Honor biological donors as the unit of inference.** Never individual cells, never 10x technical lanes, and never unrelated batch-paired controls.
-4. **Separate cross-cohort auditing from primary inference.** Bidirectional Seurat v5 reference mapping (**M3B**), single-cell `UCell` scoring (**M3C**), and `MetaNeighbor` replicability (**M3D**) evaluate cellular comparability across studies—with query labels strictly blindfolded—without ever contaminating raw-count differential expression.
+4. **Separate cross-cohort auditing from primary inference.** Bidirectional Seurat v5 reference mapping (**M3B**), single-cell `UCell` scoring (**M3C**), and `MetaNeighbor` replicability (**M3D**) evaluate cellular comparability across studies (with query labels strictly blindfolded) without ever contaminating raw-count differential expression.
 
-Through that disciplined lens, the separation is unmistakable. Across two independent laboratories, 10x chemistries, and clinical syndromes, the six canonical circulating immune lineages remain remarkably conserved (`0.907–1.000` `MetaNeighbor` AUROCs; `93.5%–94.7%` zero-leakage bidirectional transfer). Yet the transcriptional programs written onto that conserved cellular scaffold diverge in opposite directions: acute COVID-19 drives a pan-lineage interferon, oxidative phosphorylation, and antigen cross-presentation surge (`17` pathways in statistically supported opposition), whereas treatment-naive female RRMS presents a quiet, focal peripheral profile—converging with COVID-19 only along cell-cycle/proliferation axes (`HALLMARK_E2F_TARGETS`).
+Through that disciplined lens, the separation is unmistakable. Across two independent laboratories, 10x chemistries, and clinical syndromes, the six canonical circulating immune lineages remain remarkably conserved (`0.907–1.000` `MetaNeighbor` AUROCs; `93.5%–94.7%` zero-leakage bidirectional transfer). Yet the transcriptional programs written onto that conserved cellular scaffold diverge in opposite directions: acute COVID-19 drives a pan-lineage interferon, oxidative phosphorylation, and antigen cross-presentation surge (`17` pathways in statistically supported opposition), whereas treatment-naive female RRMS presents a quiet, focal peripheral profile, converging with COVID-19 only along cell-cycle/proliferation axes (`HALLMARK_E2F_TARGETS`).
 
 *One conserved immune architecture. Two sharply divergent peripheral programs. And an end-to-end auditable blueprint for comparative single-cell immunogenomics.*
 
@@ -184,7 +184,7 @@ Evaluating both diseases strictly on the **`12,005` common tested HGNC genes** a
 | Module | Method & Scope | Verified Quantitative Result | Epistemic Boundary |
 |---|---|---|---|
 | **M3B** | Bidirectional Seurat v5 (`Assay5`, `dims = 1:30`, `14,604` shared HGNC genes; donor-balanced unstratified query sampling with author labels strictly withheld) | `covid_ref_to_ms`: **`93.5%`** (`MS2_vs_HI2`, `bal. acc. = 0.929`, `macro F1 = 0.930`) & **`94.1%`** (`MS1+MS2`, `bal. acc. = 0.933`); reverse `ms_ref_to_covid`: **`94.7%`** (`bal. acc. = 0.929`, `macro F1 = 0.933`); held-out reference benchmarks `97.8%` / `94.6%`; no disease-vs-control `median_pred_score` drop (`all FDR > 0.36`) | Unmatched `Other_PBMC` cells still received score `≥ 0.50` in `>93%` of cases → raw Seurat scores are uncalibrated similarity metrics, never probabilities or evidence of novel cell states |
-| **M3C** | Individual-cell `UCell` (`maxRank = 1500`, 6 shared axes on compatible HGNC universe) aggregated strictly to donor-level medians | COVID-19 confirms pan-lineage `Type_I_IFN` (`FDR < 0.0015`) & `Type_II_IFN` (`FDR < 0.0015`, except B cells `FDR = 0.064`), `Classical_Mono` `Type_I_IFN` `+0.068` (`FDR = 1.48e-04`), and `NK` `Cytotoxicity` `+0.031` (`FDR = 0.0066`); primary MS yields `all non-NA FDR ≥ 0.979` | Donors—never individual cells—serve as biological replicates; transcriptional ranks ≠ direct effector function |
+| **M3C** | Individual-cell `UCell` (`maxRank = 1500`, 6 shared axes on compatible HGNC universe) aggregated strictly to donor-level medians | COVID-19 confirms pan-lineage `Type_I_IFN` (`FDR < 0.0015`) & `Type_II_IFN` (`FDR < 0.0015`, except B cells `FDR = 0.064`), `Classical_Mono` `Type_I_IFN` `+0.068` (`FDR = 1.48e-04`), and `NK` `Cytotoxicity` `+0.031` (`FDR = 0.0066`); primary MS yields `all non-NA FDR ≥ 0.979` | Donors (never individual cells) serve as biological replicates; transcriptional ranks ≠ direct effector function |
 | **M3D** | `MetaNeighborUS` (`fast_version = TRUE`, `2,838` recurrent HVGs; `24,123` COVID CTRL vs `14,785` MS HI2 balanced cells) | `status = completed`; matched cross-cohort diagonal AUROCs: `B = 1.000`, `NK = 0.990`, `Nonclassical_Mono = 0.975`, `Classical_Mono = 0.973`, `CD4_T = 0.937`, `CD8_T = 0.907` | Evaluates reference lineage replicability only; zero joint batch-corrected integration (`Harmony`/`scVI`) used in DE |
 
 <p align="center">
@@ -210,7 +210,7 @@ All figures are rendered programmatically from tracked `results/*.tsv` tables in
 | **Fig. 5** | Cross-cohort immune cell annotation transfer (M3B), single-cell `UCell` signature heterogeneity (M3C), and `MetaNeighbor` AUROC (M3D) | [PDF](figures/main/fig5_cross_cohort_mapping_ucell.pdf) · [SVG](figures/main/fig5_cross_cohort_mapping_ucell.svg) · [PNG](figures/main/fig5_cross_cohort_mapping_ucell.png) | [`m3b_mapping_metrics.tsv`](results/m3b_mapping_metrics.tsv), [`m3c_ucell_donor_tests.tsv`](results/m3c_ucell_donor_tests.tsv), [`m3d_metaneighbor_auroc.tsv`](results/m3d_metaneighbor_auroc.tsv) |
 
 <details>
-<summary><strong>Preview Figure 2</strong> — Single-cell harmonization, relative CLR composition, and cell-type pseudobulk responses</summary>
+<summary><strong>Preview Figure 2:</strong> Single-cell harmonization, relative CLR composition, and cell-type pseudobulk responses</summary>
 
 <p align="center">
   <img src="figures/main/fig2_composition_celltype_de.png" alt="Figure 2: Single-cell harmonization, relative composition, and cell-type pseudobulk responses" width="100%" />
@@ -221,7 +221,7 @@ All figures are rendered programmatically from tracked `results/*.tsv` tables in
 </details>
 
 <details>
-<summary><strong>Preview Figure 4</strong> — Targeted LODO stability intervals and multi-level UCell vs pseudobulk concordance</summary>
+<summary><strong>Preview Figure 4:</strong> Targeted LODO stability intervals and multi-level UCell vs pseudobulk concordance</summary>
 
 <p align="center">
   <img src="figures/main/fig4_lodo_pathway_concordance.png" alt="Figure 4: Prioritized signature LODO stability and multi-level concordance" width="100%" />
@@ -232,7 +232,7 @@ All figures are rendered programmatically from tracked `results/*.tsv` tables in
 </details>
 
 <details>
-<summary><strong>Supplementary Figure Suites (7 Topics)</strong> — <code>figures/supplementary/&lt;topic&gt;/</code></summary>
+<summary><strong>Supplementary Figure Suites (7 Topics):</strong> <code>figures/supplementary/&lt;topic&gt;/</code></summary>
 
 | Topic | Diagnostic Scope | Exports |
 |---|---|---|
@@ -284,7 +284,7 @@ COMP_IMMUNO_STRICT=1 make test  # Run 14 pytest + 13 testthat contract & provena
 ```
 
 <details>
-<summary><strong>Slurm Execution Footprint &amp; Repository Layout</strong> — <code>17</code> jobs · <code>3.19</code> wall-hrs · peak <code>14.43 GB</code> RSS</summary>
+<summary><strong>Slurm Execution Footprint &amp; Repository Layout</strong> (<code>17</code> jobs · <code>3.19</code> wall-hrs · peak <code>14.43 GB</code> RSS)</summary>
 
 - **Compute Provenance ([`logs/execution_summary.tsv`](logs/execution_summary.tsv))**: All `17` substantial compute jobs ran on Dartmouth `discovery8` (`partition = standard`, `8` CPUs, `64 GB` RAM, zero GPU), completing with exit code `0` across `M0–M5` in **`3.19` cumulative wall-hours** (`11,468 s`) and a peak memory footprint of **`14.43 GB` RSS**.
 
@@ -315,9 +315,9 @@ comparative-immunogenomics/
 
 | Common Comparative scRNA-seq Pitfall | Enforced Control & Independent Audit Trail |
 |---|---|
-| **Post-hoc protocol drift (HARKing)** | Core protocol and additive M3B/M3C/M3D amendment frozen in [`PROTOCOL.md`](PROTOCOL.md) strictly prior to any DE commit—verified chronologically by `test_git_protocol_precedence_and_file_sizes` in [`tests/pytest/test_outputs_schema.py`](tests/pytest/test_outputs_schema.py). |
+| **Post-hoc protocol drift (HARKing)** | Core protocol and additive M3B/M3C/M3D amendment frozen in [`PROTOCOL.md`](PROTOCOL.md) strictly prior to any DE commit, verified chronologically by `test_git_protocol_precedence_and_file_sizes` in [`tests/pytest/test_outputs_schema.py`](tests/pytest/test_outputs_schema.py). |
 | **Raw count corruption & non-RNA modality leakage** | Chunked `h5py`/sparse validation verifies nonnegative finite integer UMI counts (`max_frac = 0.0`), excises all `192` ADT features in `E-MTAB-10026`, and enforces dual exact pseudobulk sum conservation (`diff = 0`) across all `126` primary donors ([`results/m0_count_integrity.tsv`](results/m0_count_integrity.tsv), [`results/m1_pseudobulk_conservation.tsv`](results/m1_pseudobulk_conservation.tsv)). |
-| **Cell/lane pseudoreplication & false biological pairing** | Donors—never individual cells or `sample_10X` lanes—are biological replicates (`204` MS lanes collapsed to `71` biological samples). Verified `true_biological_pairing = FALSE` so unrelated `match`/`batch_pair` controls are never mis-modeled as paired; `sex` is omitted in female-only primary MS ([`results/m1_model_diagnostics.tsv`](results/m1_model_diagnostics.tsv)). |
+| **Cell/lane pseudoreplication & false biological pairing** | Donors (never individual cells or `sample_10X` lanes) are biological replicates (`204` MS lanes collapsed to `71` biological samples). Verified `true_biological_pairing = FALSE` so unrelated `match`/`batch_pair` controls are never mis-modeled as paired; `sex` is omitted in female-only primary MS ([`results/m1_model_diagnostics.tsv`](results/m1_model_diagnostics.tsv)). |
 | **Imputed DE inputs & invalid `|logFC|/√F` SEs** | All `edgeR` quasi-likelihood models operate exclusively on untouched raw UMI pseudobulk counts (never `Harmony`/`scVI`/imputed matrices, never misrepresented as bulk RNA-seq) with zero `|logFC|/√F` SE derivation ([`R/common/edgeR_utils.R`](R/common/edgeR_utils.R)). |
 | **"Significant vs. NS = disease-specific" fallacy** | Cross-disease classification is restricted strictly to the `12,005`-gene / `70`-pathway common tested universe; `condition_enriched_candidate` never implies disease specificity under asymmetric power (`n = 104` vs `22`), and `unresolved` never implies demonstrated null ([`results/m4_cross_disease_pathways.tsv`](results/m4_cross_disease_pathways.tsv)). |
 | **Reference-mapping leakage & uncalibrated scores** | M3B uses donor-balanced unstratified query sampling with author labels withheld until post-mapping; unmatched `Other_PBMC` cells still score `≥ 0.50` in `>93%` of cases, empirically establishing that raw Seurat scores are uncalibrated similarity metrics and lower confidence ≠ novel cell states ([`results/m3b_mapping_metrics.tsv`](results/m3b_mapping_metrics.tsv)). |
