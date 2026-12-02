@@ -150,6 +150,123 @@ Restricting cross-disease comparison strictly to the **12,005 common tested huma
 
 ---
 
+## Setup & Quick Start Guide
+
+This section provides a technical walkthrough for installing environments, running fast local audits without downloading raw single-cell archives, reproducing the complete pipeline on an HPC cluster, and navigating every analysis script.
+
+### Prerequisites
+
+- **Core tools**: `git`, GNU `make`, and `bash`
+- **Python environment manager**: [`uv`](https://docs.astral.sh/uv/) (reads `pyproject.toml` and `uv.lock`)
+- **R / Bioconductor / Quarto manager**: `conda` or `mamba` (reads `envs/environment.yml`, `envs/environment.explicit.txt`, and `envs/renv.lock`)
+- **Optional HPC scheduler**: Slurm (`sbatch`) for full raw-data processing (`M0`–`M6`); local verification, figure regeneration, and report compilation require no Slurm cluster
+
+### Step 1: Clone and Configure Portable Paths
+
+All scripts and `Makefile` targets are portable via two environment variables: `REPO_ROOT` (defaults to the current directory) and `SCRATCH_ROOT` (defaults to `$(REPO_ROOT)/work`, or override to any high-speed external storage volume for raw archives, intermediates, environments, and caches).
+
+```bash
+git clone https://github.com/DataCenter-NMC/comparative-immunogenomics.git
+cd comparative-immunogenomics
+
+# Optional: point external data, environments, and caches to a dedicated storage volume
+export REPO_ROOT="$(pwd)"
+export SCRATCH_ROOT="/path/to/your/fast-storage/comparative-immunogenomics"
+
+# Inspect available portable local and Slurm HPC targets
+make help
+```
+
+To build the locked software environments locally (without Slurm):
+
+```bash
+# 1. Python environment (uv)
+UV_PROJECT_ENVIRONMENT="$SCRATCH_ROOT/envs/py-uv" uv sync --frozen
+
+# 2. R / Bioconductor / Seurat v5 / UCell / MetaNeighbor / Quarto environment (Conda/Mamba)
+mamba env create -p "$SCRATCH_ROOT/envs/comp-immuno" -f envs/environment.yml
+```
+
+### Step 2: Quick Start (Local Audit, Figures, and Reports Without Raw Downloads)
+
+Because all compact summary tables (`results/*.tsv`), execution logs (`logs/execution_summary.tsv`), and automated verification suites (`tests/`) are tracked in Git, you can audit results and rebuild publication figures or reports locally in minutes without downloading raw expression matrices:
+
+```bash
+# 1. Run strict automated verification (pytest + testthat schemas, protocol precedence, conservation)
+COMP_IMMUNO_STRICT=1 make test
+
+# 2. Regenerate all 5 main figures and 8 supplementary figures from tracked results/*.tsv
+make local_figures
+
+# 3. Recompile Quarto HTML and PDF reports locally
+make local_reports
+```
+
+### Step 3: Full End-to-End Pipeline Execution (`M0`–`M6`)
+
+To reproduce the entire study from raw public archives (`E-MTAB-10026` and `GSE144744`) on a Slurm HPC cluster, execute the milestone targets sequentially (or run the portable `make local_*` equivalents on a high-memory workstation):
+
+```bash
+# M0: Environment sync, SHA-256 dataset downloads, and raw UMI / cohort integrity verification
+make m0_uv_sync              # Lock & sync isolated Python uv environment
+make m0_env_download         # Build isolated R/Quarto Conda env & download raw archives
+make m0_verify               # Verify raw UMI counts, RNA-only filter, lane collapse, and cohorts
+
+# M1–M2: Primary donor-level whole-PBMC & cell-type pseudobulk inference
+make m1                      # Parallel COVID + MS whole-PBMC DE/singscore + common-universe fgsea
+make m2                      # Parallel COVID + MS 7-compartment CLR composition & lineage DE/fgsea
+
+# M3B–M3D: Cross-cohort reference mapping, single-cell UCell scoring & MetaNeighbor replicability
+make m3                      # Submit M3B (Seurat v5), M3C (UCell), and M3D (MetaNeighbor)
+
+# M4 & M6: Cross-disease taxonomy, LODO stability, sensitivities S1–S6 & remediation audits
+make m4                      # 4-way common-universe taxonomy, LODO (104/22 folds), sensitivities S1–S4
+make m6                      # CAMERA sensitivity, SDRF audit, S5–S6 models, ARHGEF25 & donor CIs (or: make local_remediate)
+
+# M5: Publication figures, Quarto HTML/PDF reports & strict contract verification
+make m5                      # Generate Figures 1–5 + 8 supplementary suites + compiled reports
+COMP_IMMUNO_STRICT=1 make test
+```
+
+### Script and Module Reference
+
+#### Python Data Engineering & Preparation (`python/`)
+
+| Script | Milestone | Responsibility |
+|---|---|---|
+| [`python/m0_download.py`](python/m0_download.py) | M0 | Resumable downloader for BioStudies (`E-MTAB-10026`) and NCBI GEO (`GSE144744`) writing SHA-256 checksums and provenance metadata to `results/provenance_manifest.tsv`. |
+| [`python/m0_verify_covid.py`](python/m0_verify_covid.py) | M0 | Chunked `h5py` CSR validation of COVID-19 raw integer UMIs, RNA-only filtering (excising 192 ADT features), SDRF alignment, and deterministic 1-sample-per-donor selection. |
+| [`python/m0_verify_ms.py`](python/m0_verify_ms.py) | M0 | Extracts and audits MS sparse counts, collapses 204 `sample_10X` technical lanes into 71 biological samples, and verifies `true_biological_pairing = FALSE`. |
+| [`python/m1_pseudobulk.py`](python/m1_pseudobulk.py) | M1 | Aggregates donor-level whole-PBMC raw UMI pseudobulk matrices with dual exact sum-conservation checks (`diff = 0`) at native and unique HGNC symbol levels. |
+| [`python/m2_prepare_sc.py`](python/m2_prepare_sc.py) | M2 | Harmonizes author annotations into 6 canonical lineages + `Other_PBMC`, verifies canonical markers, exports downsampled visualization UMAPs, and builds donor composition and lineage pseudobulk matrices. |
+| [`python/m3b_export_subsets.py`](python/m3b_export_subsets.py) | M3B / M3D | Exports shared-gene sparse reference/query subsets using blind donor-balanced unstratified query sampling, isolating author labels in `*_query_eval_labels.tsv` for post-mapping evaluation only. |
+| [`python/m3c_prepare_ucell.py`](python/m3c_prepare_ucell.py) | M3C | Prepares memory-safe `<=20k`-cell sparse `dgCMatrix` chunks across the shared HGNC universe for chunked `UCell` scoring. |
+| [`python/m6_sdrf_audit.py`](python/m6_sdrf_audit.py) | M6 | Audits upstream `BGCV06`/`BGCV13` sample-ID prefix transpositions between the COVID-19 portal `.h5ad` and ArrayExpress SDRF table (`results/m6_sdrf_sample_audit.tsv`). |
+| [`python/common/io.py`](python/common/io.py), [`cell_types.py`](python/common/cell_types.py), [`record_slurm.py`](python/common/record_slurm.py) | Shared | Portable path/TSV/chunked-HDF5 utilities, deterministic canonical cell-type harmonizer, and Slurm job resource logger. |
+
+#### R Statistical Inference, Cross-Cohort Auditing & Visualization (`R/`)
+
+| Script | Milestone | Responsibility |
+|---|---|---|
+| [`R/m1_de.R`](R/m1_de.R) & [`R/m1_pathway.R`](R/m1_pathway.R) | M1 | Parallel whole-PBMC design-matrix diagnostics, `edgeR` quasi-likelihood DE, donor `singscore` scoring (10 signatures), and post-DE common-universe `fgseaMultilevel` barrier (`12,005` genes / `70` pathways). |
+| [`R/m2_composition_de.R`](R/m2_composition_de.R) & [`R/m2_pathway.R`](R/m2_pathway.R) | M2 | Seven-compartment CLR relative composition testing (`pseudocount +0.5`), lineage eligibility gating (`>=30` cells/donor, `>=5` donors/group), cell-type `edgeR` QL DE, and cell-type `fgsea` barrier. |
+| [`R/m3b_seurat_mapping.R`](R/m3b_seurat_mapping.R) | M3B | Bidirectional Seurat v5 (`Assay5`, `FindTransferAnchors`, `TransferData`, `MapQuery`) reference projection with strict query-label isolation, held-out donor benchmarks, and `0.50`/`0.60` threshold evaluation. |
+| [`R/m3c_ucell_scoring.R`](R/m3c_ucell_scoring.R) | M3C | Chunked individual-cell `UCell` scoring (`maxRank = 1500`) across 6 shared immune axes, donor-level aggregation and Wilcoxon tests, and pseudobulk concordance. |
+| [`R/m3d_metaneighbor.R`](R/m3d_metaneighbor.R) | M3D | Symmetric `MetaNeighborUS` (`fast_version = TRUE`) cross-cohort cell-type replicability AUROCs across 2,838 recurrent highly variable genes. |
+| [`R/m4_cross_disease.R`](R/m4_cross_disease.R) | M4 | Common-universe 4-way gene and pathway classification, targeted full-cohort LODO stability (`104` COVID / `22` MS folds), and mandatory sensitivities `S1–S4`. |
+| [`R/m6_remediation.R`](R/m6_remediation.R) | M6 | Correlation-aware `limma-voom`/`CAMERA` pathway sensitivity, MS matched-stratum (`S5`) and COVID excluding-Sanger (`S6`) models, *ARHGEF25* donor influence audit, covariate-adjusted donor signatures, and M3B donor bootstrap CIs. |
+| [`R/m5_figures.R`](R/m5_figures.R) | M5 | Generates all 5 publication main figures and 8 hierarchical supplementary figures (`.pdf`, `.svg`, `300 DPI .png`) directly from tracked `results/*.tsv`. |
+| [`R/common/edgeR_utils.R`](R/common/edgeR_utils.R), [`genesets.R`](R/common/genesets.R), [`io_schemas.R`](R/common/io_schemas.R), [`plot_theme.R`](R/common/plot_theme.R) | Shared | Full-rank diagnostics and `edgeR` QL helpers (prohibiting invalid SEs), locked `msigdbr 26.1.1` gene-set definitions, portable I/O schemas, and unified plotting theme. |
+
+#### Slurm HPC Orchestration (`slurm/`)
+
+| Script | Responsibility |
+|---|---|
+| [`slurm/submit_common.sh`](slurm/submit_common.sh) | Shared runtime initializer redirecting all Conda, `uv`, `renv`, `pip`, and XDG caches under `SCRATCH_ROOT` and appending job resource metrics to `logs/execution_summary.tsv`. |
+| `slurm/m{0..6}_*.sbatch` | Standardized batch submission wrappers (`partition = standard`, `8` CPUs, `64 GB` RAM, `6h` walltime, zero GPU) orchestrated via `Makefile` dependencies (`--dependency=afterok`). |
+
+---
+
 ## Figure & Report Atlas
 
 All figures are rendered programmatically from tracked `results/*.tsv` tables in [`R/m5_figures.R`](R/m5_figures.R) and exported in vector (`.pdf`, `.svg`) and publication raster (`300 DPI .png`) formats, with zero flat files under `figures/` or `figures/supplementary/`.
