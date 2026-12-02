@@ -26,7 +26,7 @@ MILESTONE_ORDER <- c(M0 = 0L, M1 = 1L, M2 = 2L, M3 = 3L, M4 = 4L, M5 = 5L)
 highest_present_milestone <- function() {
   markers <- list(
     list(5L, file.path(REPO_ROOT, "report", "report.html")),
-    list(5L, file.path(REPO_ROOT, "figures", "main", "fig1_cohort_design_whole_pbmc.pdf")),
+    list(5L, file.path(REPO_ROOT, "figures", "main", "fig1_study_design_cohorts.pdf")),
     list(4L, file.path(REPO_ROOT, "results", "m4_cross_disease_genes.tsv")),
     list(4L, file.path(REPO_ROOT, "results", "m4_sensitivity_summary.tsv")),
     list(3L, file.path(REPO_ROOT, "results", "m3b_mapping_metrics.tsv")),

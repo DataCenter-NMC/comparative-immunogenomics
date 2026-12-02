@@ -174,12 +174,16 @@ def test_environment_specs_exist():
 
 
 def test_figures_report_and_audit_exist():
-    # Require M5 hierarchical figures (figures/main/ + optional figures/supplementary/<topic>/),
-    # Quarto HTML/PDF, README.md, AUDIT.md
+    # Require M5/M6 hierarchical figures (figures/main/ + figures/supplementary/<topic>/ + figures/archive_v1/),
+    # Quarto HTML/PDF (executive brief & full report), README.md, AUDIT.md, and M6 remediation tables
     require_repo_file("report/report.html", "M5")
     require_repo_file("report/report.pdf", "M5")
     require_repo_file("report/report.qmd", "M5")
+    require_repo_file("report/executive_brief.html", "M5")
+    require_repo_file("report/executive_brief.pdf", "M5")
+    require_repo_file("report/executive_brief.qmd", "M5")
     require_repo_file("report/references.bib", "M5")
+    require_repo_file("figures/archive_v1/README.md", "M5")
 
     figures_dir = REPO_ROOT / "figures"
     if figures_dir.exists():
@@ -205,11 +209,11 @@ def test_figures_report_and_audit_exist():
             )
 
     expected_figs = [
-        "fig1_cohort_design_whole_pbmc",
-        "fig2_composition_celltype_de",
-        "fig3_cross_disease_sensitivity",
-        "fig4_lodo_pathway_concordance",
-        "fig5_cross_cohort_mapping_ucell",
+        "fig1_study_design_cohorts",
+        "fig2_global_celltype_responses",
+        "fig3_pathways_sensitivity",
+        "fig4_reference_mapping_replicability",
+        "fig5_cellular_signature_heterogeneity",
     ]
     for stem in expected_figs:
         for ext in ("pdf", "svg", "png"):
@@ -218,7 +222,30 @@ def test_figures_report_and_audit_exist():
                 "Figure file unexpectedly small/empty: {}".format(fig_path)
             )
 
-    for doc_name in ("report/report.html", "report/report.pdf"):
+    m6_tables = [
+        "results/m6_sdrf_sample_audit.tsv",
+        "results/m6_camera_whole_pbmc.tsv",
+        "results/m6_camera_prioritized_summary.tsv",
+        "results/m6_ms_matched_stratum_audit.tsv",
+        "results/m6_additional_sensitivity_models.tsv",
+        "results/m6_additional_sensitivity_summary.tsv",
+        "results/m6_additional_sensitivity_pathways.tsv",
+        "results/m6_arhgef25_donor_profile.tsv",
+        "results/m6_arhgef25_influence.tsv",
+        "results/m6_signature_adjusted_models.tsv",
+        "results/m6_m3b_donor_uncertainty.tsv",
+        "results/m6_m3b_other_pbmc_routing.tsv",
+    ]
+    for tbl in m6_tables:
+        p = require_repo_file(tbl, "M5")
+        assert p.stat().st_size > 50, "M6 remediation table unexpectedly small: {}".format(tbl)
+
+    for doc_name in (
+        "report/report.html",
+        "report/report.pdf",
+        "report/executive_brief.html",
+        "report/executive_brief.pdf",
+    ):
         p = REPO_ROOT / doc_name
         assert p.stat().st_size > 5000, "{} is unexpectedly small".format(doc_name)
 
@@ -227,9 +254,35 @@ def test_figures_report_and_audit_exist():
     qmd = (REPO_ROOT / "report" / "report.qmd").read_text(encoding="utf-8")
 
     for name, txt in (("README.md", readme), ("AUDIT.md", audit), ("report.qmd", qmd)):
-        assert "M3B" in txt and "M3C" in txt, (
-            "{} must cover M3B and M3C".format(name)
+        assert "MetaNeighbor" in txt, "{} must cover MetaNeighbor replicability".format(name)
+        assert "CAMERA" in txt, "{} must cover correlation-aware CAMERA sensitivity".format(name)
+
+
+def test_scientific_language_and_presentation_hygiene():
+    """Guard against banned causal wording, internal jargon in brief, duplicate captions, and known numeric typos."""
+    brief = require_repo_file("report/executive_brief.qmd", "M5").read_text(encoding="utf-8")
+    report = require_repo_file("report/report.qmd", "M5").read_text(encoding="utf-8")
+    readme = require_repo_file("README.md", "M5").read_text(encoding="utf-8")
+
+    # 1. Executive brief must be free of internal milestone, agent, and host-specific HPC jargon
+    # Strip R code chunks so internal file paths like m6_*.tsv aren't flagged while prose stays spotless
+    brief_prose = re.sub(r"```\{r.*?```", "", brief, flags=re.DOTALL)
+    for pat in (r"\bM[0-6][a-d]?\b", r"\bM3[BCD]\b", r"\bteamwork\b", r"\bdartfs\b", r"\bdiscovery8\b", r"\bpolaris8\b"):
+        assert re.search(pat, brief_prose, flags=re.IGNORECASE) is None, (
+            "Executive brief prose contains internal/HPC jargon matching {!r}".format(pat)
         )
-        assert "M3D" in txt or "MetaNeighbor" in txt, (
-            "{} must cover optional M3D status".format(name)
+
+    # 2. Cross-document scientific language & consistency guardrails
+    for name, txt in (("executive_brief.qmd", brief_prose), ("report.qmd", report), ("README.md", readme)):
+        assert "94.1%–94.7%" not in txt and "94.1–94.7%" not in txt, (
+            "{} contains inaccurate mapping range 94.1-94.7% (must be 93.5-94.7%)".format(name)
+        )
+        assert "66 donors excluded" not in txt, (
+            "{} contains unreconciled '66 donors excluded' string".format(name)
+        )
+        assert re.search(r"Figure\s+[0-9]+:\s*Figure\s+[0-9]+", txt) is None, (
+            "{} contains duplicate Figure X: Figure X caption".format(name)
+        )
+        assert re.search(r"(COVID-19|interferon|infection)\s+drives\b", txt, flags=re.IGNORECASE) is None, (
+            "{} contains causal 'drives' phrasing".format(name)
         )

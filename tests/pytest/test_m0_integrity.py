@@ -95,8 +95,32 @@ def test_count_integrity_report_all_pass():
     assert_required_columns(cols, COUNT_INTEGRITY_COLS, "m0_count_integrity.tsv")
     assert len(rows) >= 6, "Expected multiple count integrity checks across COVID-19 and MS"
 
-    failed = [r for r in rows if r["status"].strip().upper() != "PASS"]
-    assert not failed, "Count integrity checks did not all PASS: {}".format(failed)
+    failed = [r for r in rows if r["status"].strip().upper() == "FAIL"]
+    assert not failed, "Count integrity checks contain FAIL status: {}".format(failed)
+
+    allowed_warn_checks = {"obs_vs_sdrf_sample_correspondence"}
+    for r in rows:
+        st = r["status"].strip().upper()
+        chk = r["check_name"].strip()
+        assert st in ("PASS", "WARN"), "Unexpected integrity status {} for {}".format(st, chk)
+        if st == "WARN":
+            assert chk in allowed_warn_checks, "Unexpected WARN status on {}".format(chk)
+            assert "m6_sdrf_sample_audit.tsv" in r["details"], (
+                "WARN check {} must reference reconciled audit table".format(chk)
+            )
+            audit_p = require_repo_file("results/m6_sdrf_sample_audit.tsv", "M5")
+            _, audit_rows = read_tsv(audit_p)
+            assert len(audit_rows) == 2, "Expected 2 audited unmatched SDRF samples"
+        else:
+            # Never allow unconditional PASS for an unexplained X/Y vs Y/Y ratio mismatch
+            obs_m = re.match(r"^(\d+)/(\d+)$", r["observed_value"].strip())
+            exp_m = re.match(r"^(\d+)/(\d+)$", r["expected_value"].strip())
+            if obs_m and exp_m:
+                assert obs_m.groups() == exp_m.groups(), (
+                    "Check {} reported PASS despite observed {} != expected {}".format(
+                        chk, r["observed_value"], r["expected_value"]
+                    )
+                )
 
     by_dataset = {}
     for row in rows:

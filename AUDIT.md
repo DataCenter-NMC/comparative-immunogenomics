@@ -1,8 +1,8 @@
 # Independent Scientific Audit Instructions (`AUDIT.md`)
 
-This document provides step-by-step, reproducible verification commands for an independent reviewer to audit **M0 through M5**, including the **M3B (Seurat v5 Reference Mapping)**, **M3C (`UCell` Cellular Scoring)**, and **M3D (`MetaNeighbor`)** deliverables against `PROTOCOL.md` and `ORIGINAL_REQUEST.md` (R1–R10).
+This document provides step-by-step, reproducible verification commands for an independent reviewer to audit **M0 through M6**, including **M3B (Seurat v5 Reference Mapping)**, **M3C (`UCell` Cellular Scoring)**, **M3D (`MetaNeighbor`)**, and the **M6 Scientific Remediation & Presentation** deliverables against `PROTOCOL.md`.
 
-All audit commands below are lightweight and safe to run on the login node (`polaris8`) using tracked `results/*.tsv`, Git history, source scripts, and `make test`.
+All audit commands below are lightweight, portable (configurable via `REPO_ROOT` and `SCRATCH_ROOT`), and safe to run locally or on an HPC login node using tracked `results/*.tsv`, Git history, source scripts, and `make test`.
 
 ---
 
@@ -27,14 +27,16 @@ COMP_IMMUNO_STRICT=1 make test
 ## 2. Dataset Provenance, Count Integrity & Cohort Exclusions (M0)
 
 1. **Provenance (`results/provenance_manifest.tsv`)**: Confirm SHA-256, byte counts, UTC timestamps, source URLs, and `fallback_used = FALSE` for all 6 downloaded files (`E-MTAB-10026.*`, `covid_portal_210320_with_raw.h5ad`, `GSE144744_*`).
-2. **Count & Feature Integrity (`results/m0_count_integrity.tsv`, `results/m1_pseudobulk_conservation.tsv`)**:
+2. **Count, Feature & SDRF Sample Integrity (`results/m0_count_integrity.tsv`, `results/m6_sdrf_sample_audit.tsv`, `results/m1_pseudobulk_conservation.tsv`)**:
    - Confirm `COVID19_EMTAB10026` filtered strictly to `24,737` `Gene Expression` RNA features and excluded all `192` `Antibody Capture` ADT features (`status = PASS`).
    - Confirm nonnegative integer UMI counts (`max_frac = 0.0`, `neg = 0`, `nonfinite = 0`) in both datasets.
+   - Confirm `obs_vs_sdrf_sample_correspondence` (`141/143`) is explicitly marked `WARN` (never unconditional `PASS`) and fully reconciled in `results/m6_sdrf_sample_audit.tsv` (upstream `BGCV06`/`BGCV13` pool-prefix swap; `BGCV06_CV0201` excluded at `D28`, `BGCV13_CV0326` retained from `h5ad` `obs` within `Cambridge` with zero covariate impact).
    - Confirm technical lane aggregation in `GSE144744` (`204` `sample_10X` rows -> `71` biological samples) and `diff = 0` exact pseudobulk sum conservation across all `104` COVID-19 and `22` primary MS donors.
 3. **Cohort Definitions (`results/m0_cohort_summary.tsv`)**:
-   - COVID-19: `81` acute symptomatic `COVID` vs `23` unstimulated `CTRL`, strictly 1 sample/donor.
+   - Total unique donors across both studies: `192` (`130` COVID + `62` MS) = `126` primary + `19` secondary MS (`9 MS1 + 10 HI1`) + `47` exclusively excluded (`26` COVID + `21` MS).
+   - COVID-19: `81` acute symptomatic `COVID` vs `23` unstimulated `CTRL`, strictly 1 sample/donor (`10` primary COVID donors also have excluded repeat draws).
    - Primary MS: `11` treatment-naive female `MS2` vs `11` female `HI2`.
-   - Secondary MS: `MS1` (`n = 9`) explicitly labeled `Previously treated RRMS` (never treatment-naive).
+   - Secondary MS: `MS1` (`n = 9`, also contributing longitudinal `MS1_nat`) explicitly labeled `Previously treated RRMS` (never treatment-naive).
    - Excluded: `PPMS`, `HI3`, `MS1_nat`, `Non_covid`, `LPS`, `Asymptomatic`.
 
 ```bash
@@ -88,16 +90,39 @@ head -n 10 results/m3b_confidence_disease_vs_ctrl.tsv | column -t -s $'\t'
 
 ---
 
-## 5. Figure-to-Table Traceability, Report Rendering & Slurm Logs (M5)
+## 5. M6 Scientific Remediation Audits (`results/m6_*.tsv`)
 
-1. Verify `figures/main/fig{1..5}_*.{pdf,svg,png}` and hierarchical `figures/supplementary/<topic>/*.{pdf,svg,png}` exist with **zero** flat image files directly in `figures/` or `figures/supplementary/`.
-2. Trace each figure panel in `R/m5_figures.R` back to its source `results/*.tsv` and viz intermediate tables.
-3. Confirm `report/report.html` and `report/report.pdf` render cleanly from `report/report.qmd` and document all caveats without overclaiming.
-4. Confirm `logs/execution_summary.tsv` contains completed Slurm `standard`-partition records spanning `M0` through `M5`.
+1. **Correlation-Aware Pathway Sensitivity (`results/m6_camera_whole_pbmc.tsv`, `results/m6_camera_prioritized_summary.tsv`)**:
+   - Verify `140` rows (`70` common-universe pathways × `2` cohorts), `66/70` (`94.3%`) directional agreement between `fgsea` and `CAMERA` in both cohorts, `0/70` surviving empirical inter-gene correlation (`camera_emp_fdr < 0.05`), and `25/70` (COVID) / `20/70` (MS) at standard `inter.gene.cor = 0.01`.
+2. **MS Matched-Stratum & COVID Excluding-Sanger Sensitivities (`results/m6_ms_matched_stratum_audit.tsv`, `results/m6_additional_sensitivity_*.tsv`)**:
+   - Confirm `11` exact distinct-individual `MS2`–`HI2` `batch_pair` strata nested within `exp_name`; confirm full-rank matched-stratum (`~ 0 + group + batch_pair`, `+ age_z`) and COVID excluding-Sanger (`70 vs 23`) sensitivity models preserve primary rankings (`rho >= 0.932` / `0.998`).
+3. **`ARHGEF25` Donor-Level Outlier Audit (`results/m6_arhgef25_donor_profile.tsv`, `results/m6_arhgef25_influence.tsv`)**:
+   - Confirm `0` UMIs in `39/41` MS donors and `100%` of counts in `2` `HI2` controls (`HH-OX-10`, `HH-OX-14`) within batch `HE-MK-003`; dropping either eliminates `ARHGEF25` at `filterByExpr`, and `limma-voom` yields `FDR = 0.445`.
+4. **Covariate-Adjusted Signatures & M3B Donor CIs (`results/m6_signature_adjusted_models.tsv`, `results/m6_m3b_donor_uncertainty.tsv`, `results/m6_m3b_other_pbmc_routing.tsv`)**:
+   - Verify donor OLS models matching primary designs, zero-heavy `Immune_Regulatory` median audit (`median_ucell` vs `mean_ucell`), dual-scope (`matched_6pop` + `all_qualifying`) 2,000-resample donor bootstrap 95% CIs, and open-set `Other_PBMC` absorption (`98.5%` MS, `93.7%` COVID accepted at `0.50`).
+
+```bash
+column -t -s $'\t' results/m6_sdrf_sample_audit.tsv
+column -t -s $'\t' results/m6_arhgef25_influence.tsv
+column -t -s $'\t' results/m6_additional_sensitivity_summary.tsv
+```
+
+---
+
+## 6. Figure-to-Table Traceability, Visual PDF QA & Test Accounting (M5/M6)
+
+1. Verify `figures/main/fig{1..5}_*.{pdf,svg,png}`, archived v1 figures (`figures/archive_v1/`), and hierarchical `figures/supplementary/<topic>/*.{pdf,svg,png}` (`8` suites across `7` topics) exist with **zero** flat image files directly in `figures/` or `figures/supplementary/`.
+2. Confirm both `report/executive_brief.{html,pdf}` (`2–3` pages, zero internal milestone/HPC jargon) and `report/report.{html,pdf}` render cleanly without right-side clipping, duplicate captions, or table overflow; rasterize every PDF page via `pdftoppm` for visual verification.
+3. Verify `COMP_IMMUNO_STRICT=1 make test` passes with **0 failures, 0 warnings, 0 skips**, noting independent test cases (`pytest` functions + `testthat` `test_that()` blocks) separately from individual assertions.
+4. Confirm `logs/execution_summary.tsv` contains completed Slurm `standard`-partition records spanning `M0` through `M6`.
 
 ```bash
 ls -lh figures/main/
 find figures/supplementary -type f | sort
-ls -lh report/report.html report/report.pdf
+pdfinfo report/executive_brief.pdf | grep Pages
+pdfinfo report/report.pdf | grep Pages
+pdftoppm -png -r 150 report/executive_brief.pdf /tmp/brief_page
+pdftoppm -png -r 150 report/report.pdf /tmp/report_page
+COMP_IMMUNO_STRICT=1 make test
 column -t -s $'\t' logs/execution_summary.tsv
 ```

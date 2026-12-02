@@ -7,7 +7,7 @@
 <p>
   <img src="https://img.shields.io/badge/Datasets-E--MTAB--10026%20%C2%B7%20GSE144744-2b4c7e?style=flat-square" alt="Datasets: E-MTAB-10026 and GSE144744" />
   <img src="https://img.shields.io/badge/Protocol-Git--Frozen%20Pre--DE-1f2937?style=flat-square" alt="Protocol: Git-Frozen Pre-DE" />
-  <img src="https://img.shields.io/badge/Stack-Python%203.11%20%C2%B7%20R%204.4%20%C2%B7%20Seurat%20v5-6b3fa0?style=flat-square" alt="Stack: Python 3.11, R 4.4, Seurat v5" />
+  <img src="https://img.shields.io/badge/Stack-Python%203.12%20%C2%B7%20R%204.4%20%C2%B7%20Seurat%20v5-6b3fa0?style=flat-square" alt="Stack: Python 3.12, R 4.4, Seurat v5" />
   <img src="https://img.shields.io/badge/Compute-Slurm%20HPC%20%C2%B7%20Dual--Locked%20Envs-2f6f4e?style=flat-square" alt="Compute: Slurm HPC, Dual-Locked Envs" />
   <img src="https://img.shields.io/badge/Verification-Automated%20Tests%20%C2%B7%20Audit%20Trail-9b2c2c?style=flat-square" alt="Verification: Automated Tests and Audit Trail" />
 </p>
@@ -21,6 +21,7 @@
   <a href="#figure--report-atlas">Figure Atlas</a> &middot;
   <a href="#workflow-architecture--reproducibility">Architecture</a> &middot;
   <a href="#methodological-rigor--non-overclaiming-guardrails">Guardrails</a> &middot;
+  <a href="report/executive_brief.pdf">Executive Brief (PDF)</a> &middot;
   <a href="report/report.pdf">Full Report (PDF)</a> &middot;
   <a href="PROTOCOL.md">Protocol</a> &middot;
   <a href="AUDIT.md">Audit Guide</a>
@@ -66,7 +67,7 @@ Most comparative single-cell studies reach for shortcuts that look seamless on a
 3. **Honor biological donors as the unit of inference.** Never individual cells, never technical sequencing lanes, and never unrelated batch-paired controls.
 4. **Separate cross-cohort auditing from primary inference.** Bidirectional Seurat v5 reference mapping, single-cell UCell scoring, and MetaNeighbor replicability evaluate cellular comparability across studies (with query labels strictly blindfolded) without ever contaminating raw-count differential expression.
 
-Through that disciplined lens, the separation is unmistakable. Across two independent laboratories, sequencing chemistries, and clinical syndromes, the six canonical circulating immune lineages remain remarkably conserved (MetaNeighbor diagonal AUROCs of 0.907–1.000; 93.5–94.7% zero-leakage bidirectional transfer). Yet the transcriptional programs written onto that conserved cellular scaffold diverge in opposite directions: acute COVID-19 drives a pan-lineage interferon, oxidative phosphorylation, and antigen cross-presentation surge (17 pathways in bidirectionally supported opposition under rank-based enrichment), whereas treatment-naive female RRMS presents a quiet peripheral profile, converging with COVID-19 only along cell-cycle proliferation programs (E2F targets).
+Through that disciplined lens, the separation is unmistakable. Across two independent laboratories, sequencing chemistries, and clinical syndromes, the six canonical circulating immune lineages remain remarkably conserved (MetaNeighbor diagonal AUROCs of 0.907–1.000; 93.5–94.7% zero-leakage bidirectional transfer). Yet the transcriptional programs written onto that conserved cellular scaffold diverge in opposite directions: acute COVID-19 is associated with a pan-lineage interferon, oxidative phosphorylation, and antigen cross-presentation surge (17 pathways in bidirectionally supported opposition under rank-based enrichment), whereas treatment-naive female RRMS presents a quiet peripheral profile, converging with COVID-19 only along cell-cycle proliferation programs (E2F targets).
 
 *One conserved immune architecture. Two sharply divergent peripheral programs. And an end-to-end auditable blueprint for comparative single-cell immunogenomics.*
 
@@ -81,7 +82,7 @@ All cohort inclusion criteria, exclusions, and donor-level linear model specific
 | **COVID-19** (E-MTAB-10026) | Acute symptomatic COVID-19 vs. unstimulated healthy controls *(Primary)* | 81 (38 / 43) vs. 23 (12 / 11) | 54.5 (30.0) vs. 44.5 (20.0) | 459,799 vs. 94,008 | Adjusted for sex, standardized age, and recruitment site (rank 6, 98 residual df); one sample per donor; 192 antibody-derived tag features excluded |
 | **Multiple Sclerosis Primary** (GSE144744) | Treatment-naive female RRMS (MS2) vs. matched female healthy controls (HI2) *(Primary)* | 11 (11 / 0) vs. 11 (11 / 0) | 31.0 (4.5) vs. 32.0 (6.5) | 62,526 vs. 60,280 | Adjusted for standardized age and experimental processing batch (rank 8, 14 residual df); strictly **treatment-naive female RRMS**; sex omitted; 26 sequencing lanes summed across 22 donors |
 | **Multiple Sclerosis Secondary** (GSE144744) | Combined RRMS (MS1 + MS2) vs. healthy controls (HI1 + HI2) *(Sensitivity S2)* | 20 (15 / 5) vs. 21 (16 / 5) | 36.0 (9.0) / 31.0 vs. 35.0 / 32.0 | 95,065 vs. 99,225 | Adjusted for sex, standardized age, and processing batch; MS1 (*n* = 9) explicitly **previously treated** (never described as treatment-naive) |
-| **Excluded Arms** | Primary progressive MS, post-natalizumab MS, non-COVID illnesses, LPS-stimulated controls, asymptomatic cases, longitudinal repeats | 66 donors excluded | — | Excluded from primary | Strictly excluded per pre-registered scope; non-PBMC populations (platelets, erythrocytes, hematopoietic progenitors, malignant B cells) excluded from denominators |
+| **Excluded Arms** | Primary progressive MS, post-natalizumab MS, non-COVID illnesses, LPS-stimulated controls, asymptomatic cases, longitudinal repeats | 47 exclusively excluded (26 COVID, 21 MS); 192 unique donors total | — | Excluded from primary | Strictly excluded per pre-registered scope (10 primary COVID and 9 secondary MS1 donors also have excluded repeat draws); non-PBMC populations excluded from denominators |
 
 **Key Design Audits:**
 - **Zero-loss lane collapse and UMI conservation**: All 204 sequencing library rows in GSE144744 were collapsed to 71 biological samples prior to modeling; dual exact count conservation between single-cell UMI matrices and donor pseudobulk profiles passed with zero discrepancy for all 104 COVID-19 and 22 primary MS donors ([results/m1_pseudobulk_conservation.tsv](results/m1_pseudobulk_conservation.tsv)).
@@ -119,10 +120,10 @@ Restricting cross-disease comparison strictly to the **12,005 common tested huma
 | **S1** | COVID-19 unadjusted vs. covariate-adjusted | 81 / 23 | 4,856 | 0.914 | 0.643 | Core transcriptional axis is robust to sex, age, and site adjustment |
 | **S1** | Primary MS unadjusted vs. covariate-adjusted | 11 / 11 | 0 | 0.971 | 0.000 | Global effect-size rank ordering is tightly preserved |
 | **S2** | Combined RRMS (previously treated MS1 + naive MS2) vs. controls | 20 / 21 | 0 | 0.683 | 0.000 | Moderate concordance reflecting prior treatment and sex heterogeneity in MS1 |
-| **S3** | Female-only COVID-19 vs. female controls | 38 / 12 | 2,488 | 0.867 | 0.369 | Cross-disease divergence from female-only MS is not an artifact of male COVID-19 donors |
+| **S3** | Female-only COVID-19 vs. female controls | 38 / 12 | 2,488 | 0.867 | 0.369 | Consistent in female-only COVID-19 (does not exclude all sex-related factors) |
 | **S4** | COVID-19 mild or moderate vs. controls | 53 / 23 | 5,025 | 0.979 | 0.763 | Broad transcriptional remodeling is already established in non-severe COVID-19 |
 | **S4** | COVID-19 severe or critical vs. controls | 28 / 23 | 4,945 | 0.907 | 0.619 | Conserved core response persists across severe and critical presentations |
-| **S4** | COVID-19 severe or critical vs. mild or moderate | 28 / 53 | 268 | 0.107 | 0.016 | Within-case progression axis identifies 268 severity-associated genes |
+| **S4** | COVID-19 severe or critical vs. mild or moderate | 28 / 53 | 268 | 0.107 | 0.016 | Within-case cross-sectional severity contrast identifies 268 severity-associated genes |
 | **S5** | Primary MS matched processing-stratum models (with / without age) | 11 / 11 | 1 | 0.932 / 0.958 | 0.000 / 1.000 | Rank concordance preserved when blocking on co-processed donor pairs |
 | **S6** | COVID-19 excluding single-arm Sanger site | 70 / 23 | 5,612 | 0.998 | 0.892 | Near-identical effect sizes when restricted strictly to sites with both cases and controls |
 
@@ -138,9 +139,9 @@ Restricting cross-disease comparison strictly to the **12,005 common tested huma
 
 | Validation Axis | Analytical Design | Verified Quantitative Result | Interpretive Boundary |
 |---|---|---|---|
-| **Bidirectional Reference Mapping** *(Seurat v5)* | Donor-balanced unstratified query projection across 14,604 shared genes with author labels strictly withheld until post-mapping evaluation | COVID-19 controls → primary MS: **93.5%** accepted agreement across matched lineages (91.4% across all qualifying cells; balanced accuracy 0.929; macro-F1 0.930) and **94.1%** across combined RRMS. Reverse MS controls → COVID-19: **94.7%** matched agreement (86.1% all qualifying; balanced accuracy 0.929; macro-F1 0.933). Held-out within-cohort benchmarks: 97.8% and 94.6%. No disease-versus-control confidence drop (all FDR > 0.36). | Over 93% of unmatched PBMC cells outside the six reference lineages still receive scores ≥ 0.50, showing that raw transfer scores are uncalibrated similarity metrics rather than probabilities or markers of novel cell states. |
+| **Bidirectional Reference Mapping** *(Seurat v5)* | Donor-balanced unstratified query projection across 14,604 shared genes with author labels strictly withheld until post-mapping evaluation | COVID-19 controls → primary MS: **93.5%** accepted agreement across matched lineages (donor 95% bootstrap CI [92.6%, 94.3%]; **91.4%** all qualifying [90.5%, 92.4%]; balanced accuracy 0.929; macro-F1 0.930) and **94.1%** across combined RRMS. Reverse MS controls → COVID-19: **94.7%** matched agreement (donor 95% CI [94.0%, 95.3%]; **86.1%** all qualifying [84.9%, 87.0%]; balanced accuracy 0.929; macro-F1 0.933). Held-out within-cohort benchmarks: 97.8% and 94.6%. Matched-lineage confidence and agreement show no disease-versus-control drop (all FDR > 0.36), while all-qualifying coverage in reverse transfer is modestly lower in COVID-19 (0.993 vs. 1.000, FDR = 9.14 × 10⁻⁵) due to expanded unsupported PBMC compartments. | Over 93% of unmatched PBMC cells outside the six reference lineages (98.5% MS, 93.7% COVID-19) still receive scores ≥ 0.50, showing that raw transfer scores are uncalibrated similarity metrics rather than probabilities or markers of novel cell states. |
 | **Lineage Replicability** *(MetaNeighbor)* | Symmetric cross-cohort replicability across 2,838 recurrent highly variable genes comparing healthy control references (24,123 COVID-19 versus 14,785 MS cells) | Uniformly high matched-lineage diagonal AUROCs: B cells (1.000), NK cells (0.990), nonclassical monocytes (0.975), classical monocytes (0.973), CD4⁺ T cells (0.937), and CD8⁺ T cells (0.907). | Quantifies reference cell-type replicability only; no joint batch-corrected integration is ever used for differential expression. |
-| **Single-Cell Immune Signature Scoring** *(UCell)* | Rank-based individual-cell scoring across six shared immune axes on the compatible gene universe, aggregated strictly to donor-level medians | Acute COVID-19 confirms pan-lineage type I interferon (FDR < 0.0015 across all major populations) and type II interferon elevation (FDR < 0.0015 except B cells, FDR = 0.064), peaking in classical (+0.068, FDR = 1.48 × 10⁻⁴) and nonclassical monocytes (+0.066, FDR = 5.14 × 10⁻⁴), alongside elevated NK cell cytotoxicity (+0.031, FDR = 0.0066). Primary MS yields no lineage-signature shift surviving FDR correction (all non-missing FDR ≥ 0.979). | Donors (never individual cells) serve as biological replicates; single-cell transcriptional ranks do not directly measure effector function. |
+| **Single-Cell Immune Signature Scoring** *(UCell)* | Rank-based individual-cell scoring across six shared immune axes on the compatible gene universe, aggregated strictly to donor-level medians (plus mean/OLS audits) | Acute COVID-19 confirms pan-lineage type I interferon (FDR < 0.0015 across all major populations) and type II interferon elevation (FDR < 0.0015 except B cells, which are nominal only: *p* = 0.032, FDR = 0.064), peaking in classical (+0.068, FDR = 1.48 × 10⁻⁴) and nonclassical monocytes (+0.066, FDR = 5.14 × 10⁻⁴), alongside elevated NK cell cytotoxicity (+0.031, FDR = 0.0066). Primary MS yields no lineage-signature shift surviving FDR correction (all non-missing FDR ≥ 0.979). | Donors (never individual cells) serve as biological replicates; zero-heavy Immune Regulatory donor medians reflect sparsity on an 11-gene checkpoint panel rather than absent regulatory biology; transcriptional ranks do not directly measure effector function. |
 
 <p align="center">
   <img src="figures/main/fig4_reference_mapping_replicability.png" alt="Figure 4: Bidirectional Seurat v5 reference projection, MetaNeighbor replicability, and donor-level transfer metrics" width="100%" />
@@ -319,10 +320,10 @@ All figures are rendered programmatically from tracked `results/*.tsv` tables in
 
 </details>
 
-**Compiled Scientific Reports:**
-- Source manuscript: [`report/report.qmd`](report/report.qmd) with BibTeX bibliography [`report/references.bib`](report/references.bib)
-- Interactive self-contained HTML: [`report/report.html`](report/report.html)
-- Print-ready PDF (`pdflatex`): [`report/report.pdf`](report/report.pdf)
+**Compiled Scientific Deliverables (3-Level Hierarchy):**
+- **Level 1 (Collaborator Brief, 3 pages):** [`report/executive_brief.pdf`](report/executive_brief.pdf) · [`report/executive_brief.html`](report/executive_brief.html) · source [`report/executive_brief.qmd`](report/executive_brief.qmd)
+- **Level 2 (Full Scientific Manuscript):** [`report/report.pdf`](report/report.pdf) · [`report/report.html`](report/report.html) · source [`report/report.qmd`](report/report.qmd) & [`report/references.bib`](report/references.bib)
+- **Archived v1 Figures:** Prior main figures preserved in [`figures/archive_v1/`](figures/archive_v1/README.md) for historical traceability.
 
 ---
 
@@ -378,13 +379,14 @@ flowchart LR
 
 | Environment | Manager & Lockfiles | Pinned Core Packages |
 |---|---|---|
-| **Python** | `uv` ([`pyproject.toml`](pyproject.toml), [`uv.lock`](uv.lock)) | `Python 3.11.18`, `anndata`, `scanpy`, `h5py`, `scipy`, `pandas`, `pyarrow`, `pytest` |
+| **Python** | `uv` ([`pyproject.toml`](pyproject.toml), [`uv.lock`](uv.lock)) | `Python 3.12.16`, `anndata`, `scanpy`, `h5py`, `scipy`, `pandas`, `pyarrow`, `pytest` |
 | **R / Bioconductor / Quarto** | `Conda` + `renv` ([`envs/environment.yml`](envs/environment.yml), [`envs/environment.explicit.txt`](envs/environment.explicit.txt), [`envs/renv.lock`](envs/renv.lock)) | `R 4.4.3`, `edgeR 4.4.0`, `limma 3.62.1`, `fgsea 1.32.2`, `singscore 1.26.0`, `Seurat 5.5.1`, `UCell 2.10.1`, `MetaNeighbor 1.26.0`, `msigdbr 26.1.1`, `testthat 3.3.2`, `Quarto 1.11.9` |
 
 <details>
-<summary><strong>Slurm Execution Footprint &amp; Repository Layout</strong> (<code>20</code> jobs · <code>3.31</code> wall-hrs · peak <code>14.43 GB</code> RSS)</summary>
+<summary><strong>Slurm Execution Footprint &amp; Repository Layout</strong> (<code>22+</code> jobs · <code>3.36+</code> wall-hrs · peak <code>14.43 GB</code> RSS)</summary>
 
-- **Compute Provenance ([`logs/execution_summary.tsv`](logs/execution_summary.tsv))**: All `20` substantial compute jobs ran on a Slurm HPC cluster (`partition = standard`, `8` CPUs, `64 GB` RAM, zero GPU), completing with exit code `0` across `M0–M6` in **`3.31` cumulative wall-hours** (`11,933 s`) and a peak memory footprint of **`14.43 GB` RSS**.
+- **Compute Provenance ([`logs/execution_summary.tsv`](logs/execution_summary.tsv))**: All substantial compute stages ran on a Slurm HPC cluster (`partition = standard`, `8` CPUs, `32–64 GB` RAM, zero GPU), completing with exit code `0` across `M0–M6` with a peak memory footprint of **`14.43 GB` RSS**.
+- **Automated Verification (`COMP_IMMUNO_STRICT=1 make test`)**: **33 independent test cases** (`15` `pytest` functions + `18` `testthat` `test_that()` blocks) executing >200,000 individual row-level schema, numeric, conservation, and language-hygiene assertions.
 
 ```text
 comparative-immunogenomics/
@@ -399,10 +401,11 @@ comparative-immunogenomics/
 ├── results/                     # Compact auditable TSV summaries (M0–M6) & provenance manifest
 ├── figures/
 │   ├── main/                    # Redesigned Figures 1–5 (.pdf, .svg, 300 DPI .png)
-│   └── supplementary/           # 8 supplementary figures across 7 topics (zero flat files)
-├── report/                      # report.qmd, references.bib, compiled report.html & report.pdf
+│   ├── supplementary/           # 8 supplementary figures across 7 topics (zero flat files)
+│   └── archive_v1/              # Archived v1 main figures for traceability
+├── report/                      # executive_brief.{qmd,html,pdf}, report.{qmd,html,pdf}, header.tex, references.bib
 ├── logs/execution_summary.tsv   # Tracked Slurm resource utilization across M0–M6
-└── tests/                       # Automated pytest + testthat contract & provenance tests
+└── tests/                       # 15 pytest + 18 testthat independent test cases (strict verification)
 ```
 
 </details>
@@ -422,6 +425,15 @@ comparative-immunogenomics/
 | **Clinical, causal, or compositional overclaiming** | Centered log-ratio tests across seven compartments reflect strictly **relative composition** (never absolute blood cell counts); UCell and singscore capture transcriptional enrichment rather than direct effector function; secondary MS1 donors are always identified as **previously treated**; all findings remain observational and hypothesis-generating, with no external validation, causal mechanism, validated biomarker, or clinical utility claimed. |
 
 For step-by-step independent verification commands covering every safeguard above, consult [AUDIT.md](AUDIT.md) or run `COMP_IMMUNO_STRICT=1 make test`.
+
+---
+
+## Data and Software Licensing and Redistribution
+
+- **Public Primary Datasets (Not Redistributed in Git):** Raw single-cell expression archives remain subject to the terms of their originating repositories, **ArrayExpress / BioStudies `E-MTAB-10026`** (Stephenson *et al.*, 2021) and **NCBI GEO `GSE144744`** (Kaufmann *et al.*, 2021). Raw matrices and `.h5ad`/`.rds` intermediates are never committed to version control; they are retrieved reproducibly with SHA-256 verification via [`python/m0_download.py`](python/m0_download.py) into external `SCRATCH_ROOT` storage.
+- **Curated Pathway Gene Sets:** Hallmark and Reactome gene-set definitions are retrieved programmatically via `msigdbr 26.1.1` from the **Molecular Signatures Database (MSigDB)** under **CC-BY 4.0** terms, retaining exact version provenance in `results/`.
+- **Third-Party Software Stack:** All analysis dependencies are open-source scientific packages (`R`/Bioconductor packages `edgeR`, `limma`, `fgsea`, `singscore`, `UCell`, `MetaNeighbor` under GPL/Artistic/MIT licenses; `Seurat` under MIT; Python `anndata`/`scanpy`/`scipy`/`pandas`/`pytest` under BSD/MIT licenses) pinned in [`pyproject.toml`](pyproject.toml), [`uv.lock`](uv.lock), [`envs/environment.yml`](envs/environment.yml), and [`envs/renv.lock`](envs/renv.lock).
+- **Repository Access:** This repository is maintained as **private** for collaborator review and internal reproducibility.
 
 ---
 

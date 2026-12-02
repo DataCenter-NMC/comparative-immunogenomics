@@ -19,7 +19,7 @@ def highest_present_milestone() -> int:
     """Detect the highest milestone whose outputs have begun appearing."""
     markers = [
         (5, REPO_ROOT / "report" / "report.html"),
-        (5, REPO_ROOT / "figures" / "main" / "fig1_cohort_design_whole_pbmc.pdf"),
+        (5, REPO_ROOT / "figures" / "main" / "fig1_study_design_cohorts.pdf"),
         (4, REPO_ROOT / "results" / "m4_cross_disease_genes.tsv"),
         (4, REPO_ROOT / "results" / "m4_sensitivity_summary.tsv"),
         (3, REPO_ROOT / "results" / "m3b_mapping_metrics.tsv"),
