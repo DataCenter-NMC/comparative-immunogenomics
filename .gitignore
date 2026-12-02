@@ -1,0 +1,47 @@
+# Large data, matrices, binary intermediates, and caches
+data/
+intermediates/
+envs/*
+!envs/environment.yml
+!envs/environment.explicit.txt
+!envs/renv.lock
+cache/
+*.h5ad
+*.h5
+*.hdf5
+*.rds
+*.RData
+*.rdata
+*.loom
+*.mtx
+*.mtx.gz
+*.tar.gz
+*.tgz
+*.zip
+*.gz
+*.parquet
+*.feather
+*.arrow
+*.tsv.gz
+*.csv.gz
+
+# Raw logs except execution summary
+logs/*
+!logs/execution_summary.tsv
+
+# Quarto / Python / R build artifacts
+.quarto/
+_freeze/
+*_files/
+report/*.tex
+report/*.aux
+report/*.log
+report/*.out
+__pycache__/
+*.pyc
+.pytest_cache/
+.Rproj.user/
+.Rhistory
+.RDataTmp
+renv/library/
+renv/staging/
