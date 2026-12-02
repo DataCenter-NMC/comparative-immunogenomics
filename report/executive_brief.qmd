@@ -13,7 +13,13 @@ format:
     number-sections: false
     pdf-engine: pdflatex
     latex-auto-install: false
-    geometry: margin=0.6in
+    geometry:
+      - top=0.58in
+      - bottom=0.68in
+      - left=0.60in
+      - right=0.60in
+      - footskip=20pt
+      - headsep=12pt
     fontsize: 9pt
     colorlinks: true
     include-in-header: header.tex

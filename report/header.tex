@@ -1,0 +1,54 @@
+% Clean Nature-inspired LaTeX preamble using verified installed TeXLive packages
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{pdflscape}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[labelfont={bf,small},textfont={small},justification=raggedright,singlelinecheck=false]{caption}
+\usepackage{fancyhdr}
+\usepackage{parskip}
+\usepackage{enumitem}
+
+% Colors
+\definecolor{NavyHead}{HTML}{1B365D}
+\definecolor{SlateSub}{HTML}{475569}
+\definecolor{RuleGrey}{HTML}{CBD5E1}
+\definecolor{CalloutBG}{HTML}{F8FAFC}
+
+% Global graphics safety cap: never allow right-side clipping or vertical overflow
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>0.74\textheight 0.74\textheight\else\Gin@nat@height\fi}
+\makeatother
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+
+% Prevent overfull lines on long identifiers/URLs
+\setlength{\emergencystretch}{3em}
+\hfuzz=2pt
+
+% Table spacing
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4pt}
+
+% Running headers and footers (explicit headheight prevents fancyhdr vertical shift)
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{SlateSub}Comparative Immunogenomics: COVID-19 and Multiple Sclerosis PBMCs}
+\fancyhead[R]{\footnotesize\color{SlateSub}Protocol-Governed PBMC scRNA-seq}
+\fancyfoot[C]{\footnotesize\color{SlateSub}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleGrey}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+
+% Compact list spacing
+\setlist[itemize]{itemsep=2pt, topsep=3pt, parsep=1pt}
+\setlist[enumerate]{itemsep=2pt, topsep=3pt, parsep=1pt}

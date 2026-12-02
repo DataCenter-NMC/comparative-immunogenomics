@@ -122,16 +122,16 @@ def main() -> None:
     parser.add_argument("--wall-seconds", type=int, default=0)
     parser.add_argument("--exit-code", type=int, default=0)
     parser.add_argument("--state", default="COMPLETED")
+    default_repo = Path(os.environ.get("REPO_ROOT", str(Path(__file__).resolve().parents[2])))
+    default_scratch = Path(os.environ.get("SCRATCH_ROOT", str(default_repo / "work")))
     parser.add_argument(
         "--output",
-        default="/dartfs-hpc/rc/home/c/f008hzc/projects/comparative-immunogenomics/logs/execution_summary.tsv",
+        default=str(default_repo / "logs" / "execution_summary.tsv"),
     )
     args = parser.parse_args()
 
     out_path = Path(args.output)
-    lock_path = Path(
-        os.environ.get("SCRATCH_ROOT", "/dartfs-hpc/scratch/f008hzc/comparative-immunogenomics")
-    ) / "logs" / ".execution_summary.lock"
+    lock_path = default_scratch / "logs" / ".execution_summary.lock"
     lock_path.parent.mkdir(parents=True, exist_ok=True)
 
     if args.reconcile:

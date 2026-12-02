@@ -614,6 +614,10 @@ build_fig3 <- function() {
     "REACTOME_NEUTROPHIL_DEGRANULATION"
   )
   pw_lbl <- m4_pw[m4_pw$pathway_id %in% lbl_set, ]
+  pw_lbl$nudge_x <- ifelse(pw_lbl$pathway_id == "HALLMARK_INTERFERON_GAMMA_RESPONSE", 0.55,
+                    ifelse(pw_lbl$pathway_id == "HALLMARK_INTERFERON_ALPHA_RESPONSE", 0.35, 0))
+  pw_lbl$nudge_y <- ifelse(pw_lbl$pathway_id == "HALLMARK_INTERFERON_GAMMA_RESPONSE", 0.65,
+                    ifelse(pw_lbl$pathway_id == "HALLMARK_INTERFERON_ALPHA_RESPONSE", 0.35, 0))
 
   # Panel a: 4-way Pathway Quadrant
   p3a <- ggplot(m4_pw, aes(x = NES_covid, y = NES_ms, color = cat_disp)) +
@@ -623,11 +627,12 @@ build_fig3 <- function() {
     geom_text_repel(
       data = pw_lbl, aes(label = pw_short),
       size = 2.0, color = "#0F172A", max.overlaps = 20,
-      box.padding = 0.42, point.padding = 0.25, force = 4.5,
+      nudge_x = pw_lbl$nudge_x, nudge_y = pw_lbl$nudge_y,
+      box.padding = 0.50, point.padding = 0.30, force = 6.5, max.iter = 20000,
       min.segment.length = 0, segment.color = "#64748B", segment.size = 0.25, seed = 202
     ) +
     scale_color_manual(values = PAL_4WAY, name = NULL) +
-    scale_x_continuous(limits = c(-2.2, 3.85)) +
+    scale_x_continuous(limits = c(-2.2, 4.05)) +
     scale_y_continuous(limits = c(-2.7, 2.1)) +
     guides(color = guide_legend(nrow = 2)) +
     labs(
@@ -921,18 +926,22 @@ build_fig4 <- function() {
   perf_df <- do.call(rbind, perf_rows)
   perf_df$metric <- factor(perf_df$metric, levels = c("Acc. agr.", "Coverage", "Bal. acc.", "Macro-F1"))
   perf_df$subset <- factor(perf_df$subset, levels = c("Matched 6-pop", "All qualifying"))
-  perf_df$lbl_y <- pmax(perf_df$val, ifelse(is.na(perf_df$ci_hi), perf_df$val, perf_df$ci_hi)) + 1.0
+  perf_df$lbl_y <- pmax(perf_df$val, ifelse(is.na(perf_df$ci_hi), perf_df$val, perf_df$ci_hi)) + 0.9
 
   p4c <- ggplot(perf_df, aes(x = metric, y = val, fill = subset)) +
-    geom_col(position = position_dodge(0.86), width = 0.38, color = "#1E293B", linewidth = 0.25) +
+    geom_col(position = position_dodge(0.84), width = 0.38, color = "#1E293B", linewidth = 0.25) +
     geom_errorbar(
       aes(ymin = ci_lo, ymax = ci_hi),
-      position = position_dodge(0.86), width = 0.20, linewidth = 0.4, color = "#0F172A", na.rm = TRUE
+      position = position_dodge(0.84), width = 0.20, linewidth = 0.4, color = "#0F172A", na.rm = TRUE
     ) +
-    geom_text(aes(y = lbl_y, label = sprintf("%.1f", val)), position = position_dodge(0.86), vjust = 0, size = 1.65, color = "#0F172A") +
+    geom_text(
+      aes(y = lbl_y, label = sprintf("%.1f", val)),
+      position = position_dodge(0.84),
+      angle = 90, hjust = 0, vjust = 0.5, size = 1.9, color = "#0F172A"
+    ) +
     facet_wrap(~ dir, nrow = 1) +
     scale_fill_manual(values = c("Matched 6-pop" = "#2B5B84", "All qualifying" = "#D18A27"), name = NULL) +
-    scale_y_continuous(limits = c(78, 106), oob = scales::squish, breaks = seq(80, 100, 5)) +
+    scale_y_continuous(limits = c(78, 109.5), oob = scales::squish, breaks = seq(80, 100, 5)) +
     labs(
       title = "Matched 6-pop vs all-qualifying",
       subtitle = "Bars = pooled; error bars = donor 95% CI",
@@ -1009,7 +1018,7 @@ build_fig5 <- function() {
       x = "UMAP 1", y = "UMAP 2"
     ) +
     theme_umap_pub(base_size = 7.6) +
-    theme(aspect.ratio = 1, legend.position = "bottom", legend.box.margin = margin(t = -4), legend.margin = margin(t = 0), legend.key.width = unit(20, "pt"), legend.key.height = unit(6, "pt"), legend.title = element_text(margin = margin(r = 6)), plot.subtitle = element_text(size = 6.5))
+    theme(aspect.ratio = 1, legend.position = "bottom", legend.box.margin = margin(t = -4), legend.margin = margin(t = 0), legend.key.width = unit(22, "pt"), legend.key.height = unit(6, "pt"), legend.title = element_text(margin = margin(r = 12)), plot.subtitle = element_text(size = 6.5))
 
   # Panel b: Donor-level UCell Diff Heatmap across (All_PBMC + 6 cell types) x 6 signatures
   ut <- read_tsv_strict(file.path(res_dir, "m3c_ucell_donor_tests.tsv"))
@@ -1112,15 +1121,28 @@ build_fig5 <- function() {
     , drop = FALSE
   ]
 
+  lbl_upb$nx <- ifelse(lbl_upb$cohort == "COVID-19" & lbl_upb$cell_type_or_bulk == "All_PBMC", -0.85,
+                ifelse(lbl_upb$cohort == "COVID-19" & lbl_upb$signature_name == "Inflammatory", -0.75,
+                ifelse(lbl_upb$cohort == "MS Primary" & lbl_upb$signature_name == "Type_II_IFN", 0.55,
+                ifelse(lbl_upb$cohort == "MS Primary" & lbl_upb$signature_name == "Type_I_IFN", 0.45, 0))))
+  lbl_upb$ny <- ifelse(lbl_upb$cohort == "COVID-19" & lbl_upb$cell_type_or_bulk == "All_PBMC", 0.008,
+                ifelse(lbl_upb$cohort == "COVID-19" & lbl_upb$signature_name == "Inflammatory", 0.015,
+                ifelse(lbl_upb$cohort == "MS Primary" & lbl_upb$signature_name == "Type_II_IFN", 0.003,
+                ifelse(lbl_upb$cohort == "MS Primary" & lbl_upb$signature_name == "Type_I_IFN", -0.006, 0))))
+
   p5d <- ggplot(u_pb, aes(x = pseudobulk_nes, y = ucell_diff_median, color = sig_lbl, shape = lvl)) +
     geom_hline(yintercept = 0, linetype = "dashed", color = "#94A3B8", linewidth = 0.3) +
     geom_vline(xintercept = 0, linetype = "dashed", color = "#94A3B8", linewidth = 0.3) +
     geom_point(size = 1.9, alpha = 0.85) +
     geom_text_repel(
       data = lbl_upb, aes(label = pt_lbl),
-      size = 1.85, color = "#0F172A", box.padding = 0.42, point.padding = 0.28,
-      force = 5.5, min.segment.length = 0, max.overlaps = 15, segment.color = "#64748B", segment.size = 0.25, seed = 88
+      nudge_x = lbl_upb$nx, nudge_y = lbl_upb$ny,
+      size = 1.85, color = "#0F172A", box.padding = 0.50, point.padding = 0.32,
+      force = 8.5, max.iter = 20000, min.segment.length = 0, max.overlaps = 15,
+      segment.color = "#64748B", segment.size = 0.25, seed = 88
     ) +
+    scale_x_continuous(expand = expansion(mult = 0.14)) +
+    scale_y_continuous(expand = expansion(mult = 0.14)) +
     facet_wrap(~ cohort, nrow = 1, scales = "free") +
     scale_color_manual(values = c("Type I IFN" = "#6B4C9A", "Type II IFN" = "#B83280", "Inflammatory" = "#DD6B20", "Ag presentation" = "#1B7F6E"), name = "Axis") +
     scale_shape_manual(values = c("All PBMC" = 17, "Cell Type" = 16), name = "Level") +

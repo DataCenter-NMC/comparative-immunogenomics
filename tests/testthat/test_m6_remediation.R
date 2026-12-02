@@ -41,18 +41,32 @@ test_that("M6 MS matched-stratum audit and additional sensitivity models are ful
   mod <- read_tsv_strict(mod_p)
   sm <- read_tsv_strict(sum_p)
 
+  expect_required_cols(
+    aud,
+    c("batch_pair", "exp_name", "V_10X", "ms2_donor", "hi2_donor", "reciprocal_match", "distinct_individuals", "same_exp_name"),
+    "m6_ms_matched_stratum_audit.tsv"
+  )
   expect_equal(nrow(aud), 11L)
-  expect_true(all(as.integer(aud$n_ms2) == 1L & as.integer(aud$n_hi2) == 1L))
+  expect_equal(length(unique(aud$ms2_donor)), 11L)
+  expect_equal(length(unique(aud$hi2_donor)), 11L)
   expect_equal(length(intersect(aud$ms2_donor, aud$hi2_donor)), 0L)
+  expect_true(all(as_bool_strict(aud$reciprocal_match)))
+  expect_true(all(as_bool_strict(aud$distinct_individuals)))
   expect_true(all(as_bool_strict(aud$same_exp_name)))
 
+  expect_required_cols(
+    mod,
+    c("dataset", "comparison", "design_formula", "is_full_rank", "residual_df", "disease_contrast_estimable"),
+    "m6_additional_sensitivity_models.tsv"
+  )
   expect_true(all(as_bool_strict(mod$is_full_rank)))
   expect_true(all(as_bool_strict(mod$disease_contrast_estimable)))
   expect_true(all(as.integer(mod$residual_df) > 0L))
 
   ms_mods <- mod[mod$dataset == "MS_GSE144744", , drop = FALSE]
   expect_true(nrow(ms_mods) >= 2L)
-  expect_false(any(grepl("\\bsex\\b", ms_mods$formula)))
+  expect_true(all(nzchar(ms_mods$design_formula)))
+  expect_false(any(grepl("\\bsex\\b", ms_mods$design_formula)))
 
   sanger_row <- sm[sm$comparison == "covid_excl_sanger", , drop = FALSE]
   expect_equal(nrow(sanger_row), 1L)
