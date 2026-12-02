@@ -111,11 +111,11 @@ flowchart LR
 
 ### Infrastructure & Separation of Concerns
 
-| Tier | Location | Scope & Storage Discipline |
-|---|---|---|
-| **Lean Git Repository** | `/dartfs-hpc/rc/home/c/f008hzc/projects/comparative-immunogenomics` | Tracks source code (`python/`, `R/`, `slurm/`), frozen [`PROTOCOL.md`](PROTOCOL.md), lockfiles (`pyproject.toml`, `uv.lock`, `envs/environment.yml`, `envs/environment.explicit.txt`, `envs/renv.lock`), compact `results/*.tsv`, vector/raster figures (`figures/`), Quarto report (`report/`), [`logs/execution_summary.tsv`](logs/execution_summary.tsv), [`AUDIT.md`](AUDIT.md), and `tests/`. **Zero** raw matrices, `.h5ad`, `.rds`, `.mtx`, `.gz`, or files `>25 MB` tracked. |
-| **Isolated Scratch Tier** | `/dartfs-hpc/scratch/f008hzc/comparative-immunogenomics` | Stores SHA-256–verified raw archives (`data/`), sparse milestone intermediates (`intermediates/{m0,m1,m2,m3b,m3c,m3d,m4}/`), isolated Python `uv` environment (`envs/py-uv`), Conda R/Bioconductor/Seurat/Quarto environment (`envs/comp-immuno`), and all caches (`cache/{uv,conda_pkgs,conda_envs,renv,pip,bioconductor,xdg,tmp}/`). |
-| **Slurm HPC Compute** | Dartmouth `discovery8` (`account = free`, `partition = standard`) | All substantial jobs run via Slurm sourcing [`slurm/submit_common.sh`](slurm/submit_common.sh) (`8` CPUs, `64 GB` RAM, `6h` walltime, zero GPU) with automated resource accounting appended to [`logs/execution_summary.tsv`](logs/execution_summary.tsv). Login nodes run only lightweight edits, Git, `sbatch`, and unit tests. |
+| Layer | Architecture & Discipline |
+|---|---|
+| **Lean Git Repository** | Tracks source code (`python/`, `R/`, `slurm/`), frozen [`PROTOCOL.md`](PROTOCOL.md), lockfiles (`pyproject.toml`, `uv.lock`, `envs/environment.yml`, `envs/environment.explicit.txt`, `envs/renv.lock`), compact `results/*.tsv`, vector/raster figures (`figures/`), Quarto report (`report/`), [`logs/execution_summary.tsv`](logs/execution_summary.tsv), [`AUDIT.md`](AUDIT.md), and `tests/`. **Zero** raw matrices, `.h5ad`, `.rds`, `.mtx`, `.gz`, or files `>25 MB` tracked. |
+| **External Data & Environment Storage** | Raw SHA-256–verified archives, sparse milestone intermediates, isolated `uv` Python and Conda R/Bioconductor/Seurat/Quarto environments, and package caches remain outside version control so the repository stays lightweight and portable. |
+| **Slurm HPC Compute** | All substantial pipeline stages execute as Slurm batch jobs (`partition = standard`, `8` CPUs, `64 GB` RAM, `6h` walltime, zero GPU) sourcing [`slurm/submit_common.sh`](slurm/submit_common.sh), with automated resource accounting appended to [`logs/execution_summary.tsv`](logs/execution_summary.tsv). |
 
 ---
 
@@ -266,8 +266,8 @@ All figures are rendered programmatically from tracked `results/*.tsv` tables in
 
 ```bash
 # 1. Environment setup, SHA-256 download provenance & raw count verification (M0)
-make m0_uv_sync              # Lock & sync Python uv environment on scratch
-make m0_env_download         # Build R/Quarto Conda env on scratch & download raw archives
+make m0_uv_sync              # Lock & sync isolated Python uv environment
+make m0_env_download         # Build isolated R/Quarto Conda env & download raw archives
 make m0_verify               # Verify raw UMI counts, RNA-only filter, lane collapse, cohorts
 
 # 2. Primary donor-level inferential pipeline (M1–M2)
@@ -286,7 +286,7 @@ COMP_IMMUNO_STRICT=1 make test  # Run 14 pytest + 13 testthat contract & provena
 <details>
 <summary><strong>Slurm Execution Footprint &amp; Repository Layout</strong> (<code>17</code> jobs · <code>3.19</code> wall-hrs · peak <code>14.43 GB</code> RSS)</summary>
 
-- **Compute Provenance ([`logs/execution_summary.tsv`](logs/execution_summary.tsv))**: All `17` substantial compute jobs ran on Dartmouth `discovery8` (`partition = standard`, `8` CPUs, `64 GB` RAM, zero GPU), completing with exit code `0` across `M0–M5` in **`3.19` cumulative wall-hours** (`11,468 s`) and a peak memory footprint of **`14.43 GB` RSS**.
+- **Compute Provenance ([`logs/execution_summary.tsv`](logs/execution_summary.tsv))**: All `17` substantial compute jobs ran on a Slurm HPC cluster (`partition = standard`, `8` CPUs, `64 GB` RAM, zero GPU), completing with exit code `0` across `M0–M5` in **`3.19` cumulative wall-hours** (`11,468 s`) and a peak memory footprint of **`14.43 GB` RSS**.
 
 ```text
 comparative-immunogenomics/
@@ -297,7 +297,7 @@ comparative-immunogenomics/
 ├── envs/                        # Conda environment.yml, explicit spec, and renv.lock
 ├── python/                      # M0 download/integrity, M1 pseudobulk, M2/M3B/M3C prep
 ├── R/                           # edgeR QL, fgsea, singscore, Seurat v5, UCell, MetaNeighbor, M4, M5
-├── slurm/                       # Standardized discovery8 sbatch scripts + submit_common.sh
+├── slurm/                       # Standardized Slurm HPC sbatch scripts + submit_common.sh
 ├── results/                     # Compact auditable TSV summaries (M0–M4) & provenance manifest
 ├── figures/
 │   ├── main/                    # Figures 1–5 (.pdf, .svg, 300 DPI .png)
