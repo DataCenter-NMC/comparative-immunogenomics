@@ -122,24 +122,27 @@ def test_v2_git_baseline_tag_main_and_file_sizes():
                 "Tracked file exceeds 25 MB limit ({} bytes): {}".format(size, rel)
             )
 
-    # 2. main branch unchanged (matches origin/main and contains no V2 artifacts)
-    rc_main, main_sha, err_main = _git_output(["rev-parse", "main"])
-    assert rc_main == 0, "Could not resolve 'main' branch: {}".format(err_main)
-    rc_orig, orig_main_sha, err_orig = _git_output(["rev-parse", "origin/main"])
-    if rc_orig == 0 and orig_main_sha:
-        assert main_sha == orig_main_sha, (
-            "Branch 'main' ({}) diverged from 'origin/main' ({})".format(
-                main_sha, orig_main_sha
+    # 2. Preserved V1 branch unchanged (matches origin/v1 and contains no V2 artifacts)
+    #    after authorized V2 promotion to main; HEAD must be on 'main' or 'research/immunogenomics-v2'.
+    rc_v1, v1_sha, err_v1 = _git_output(["rev-parse", "v1"])
+    assert rc_v1 == 0, "Could not resolve preserved 'v1' branch: {}".format(err_v1)
+    rc_orig_v1, orig_v1_sha, _ = _git_output(["rev-parse", "origin/v1"])
+    if rc_orig_v1 == 0 and orig_v1_sha:
+        assert v1_sha == orig_v1_sha, (
+            "Branch 'v1' ({}) diverged from 'origin/v1' ({})".format(
+                v1_sha, orig_v1_sha
             )
         )
-    rc_m_tree, main_v2_files, _ = _git_output(["ls-tree", "-r", "--name-only", "main", "--", "V2_PROTOCOL.md", "results/v2_*"])
-    assert rc_m_tree == 0 and not main_v2_files.strip(), (
-        "V2 files must NEVER be committed or merged into 'main': {}".format(main_v2_files)
+    rc_v1_tree, v1_v2_files, _ = _git_output(
+        ["ls-tree", "-r", "--name-only", "v1", "--", "V2_PROTOCOL.md", "results/v2_*"]
+    )
+    assert rc_v1_tree == 0 and not v1_v2_files.strip(), (
+        "V2 files must NEVER be committed or merged into preserved 'v1' branch: {}".format(v1_v2_files)
     )
 
     rc_head_br, head_branch, _ = _git_output(["rev-parse", "--abbrev-ref", "HEAD"])
-    assert rc_head_br == 0 and head_branch == "research/immunogenomics-v2", (
-        "V2 work must be on 'research/immunogenomics-v2', got {!r}".format(head_branch)
+    assert rc_head_br == 0 and head_branch in ("main", "research/immunogenomics-v2"), (
+        "V2 work must be on 'main' or 'research/immunogenomics-v2', got {!r}".format(head_branch)
     )
 
     # 3. v1.0-release tag intact at V1_RELEASE_COMMIT and is an ancestor of HEAD
