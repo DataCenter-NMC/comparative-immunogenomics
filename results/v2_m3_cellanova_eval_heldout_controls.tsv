@@ -1,0 +1,25 @@
+dataset	run_scope	heldout_donor_id	batch_level	method	n_cells	silhouette_batch	silhouette_celltype	lisi_batch	lisi_celltype	marker_corr	feasible	notes
+E-MTAB-10026	restricted_cambridge_ncl	CV0902	Cambridge	uncorrected	2536	0.132932	0.071862	1.557093	1.068884	0.909027	TRUE	Donor excluded from CellANOVA control_dict during calc_BE; evaluated against training pool.
+E-MTAB-10026	restricted_cambridge_ncl	CV0902	Cambridge	harmony	2536	0.143387	0.077153	1.724138	1.068884	NA	TRUE	Donor excluded from CellANOVA control_dict during calc_BE; evaluated against training pool.
+E-MTAB-10026	restricted_cambridge_ncl	CV0902	Cambridge	cellanova	2536	0.086593	0.068328	1.642336	1.068884	0.562346	TRUE	Donor excluded from CellANOVA control_dict during calc_BE; evaluated against training pool.
+E-MTAB-10026	restricted_cambridge_ncl	MH8919176	Ncl	uncorrected	3073	0.01042	0.04915	1.142132	1.068884	0.969505	TRUE	Donor excluded from CellANOVA control_dict during calc_BE; evaluated against training pool.
+E-MTAB-10026	restricted_cambridge_ncl	MH8919176	Ncl	harmony	3073	-0.047728	0.05071	1.384615	1.068884	NA	TRUE	Donor excluded from CellANOVA control_dict during calc_BE; evaluated against training pool.
+E-MTAB-10026	restricted_cambridge_ncl	MH8919176	Ncl	cellanova	3073	-0.02661	0.028263	1.384615	1.068884	0.541034	TRUE	Donor excluded from CellANOVA control_dict during calc_BE; evaluated against training pool.
+E-MTAB-10026	restricted_cambridge_ncl	newcastle65	Ncl	uncorrected	5614	0.009172	0.134338	1.219512	1.068884	0.979104	TRUE	Donor excluded from CellANOVA control_dict during calc_BE; evaluated against training pool.
+E-MTAB-10026	restricted_cambridge_ncl	newcastle65	Ncl	harmony	5614	-0.044944	0.136377	1.557093	1.068884	NA	TRUE	Donor excluded from CellANOVA control_dict during calc_BE; evaluated against training pool.
+E-MTAB-10026	restricted_cambridge_ncl	newcastle65	Ncl	cellanova	5614	-0.0132	0.132057	1.470588	1.068884	0.579789	TRUE	Donor excluded from CellANOVA control_dict during calc_BE; evaluated against training pool.
+GSE144744	primary_MS2_vs_HI2	HH-OX-08	HE-MK-005	uncorrected	5962	0.079999	0.155508	2.777778	1.0	0.924678	TRUE	Donor excluded from CellANOVA control_dict during calc_BE; evaluated against training pool.
+GSE144744	primary_MS2_vs_HI2	HH-OX-08	HE-MK-005	harmony	5962	0.050248	0.162494	3.020134	1.068884	NA	TRUE	Donor excluded from CellANOVA control_dict during calc_BE; evaluated against training pool.
+GSE144744	primary_MS2_vs_HI2	HH-OX-08	HE-MK-005	cellanova	5962	0.060889	0.150512	3.688525	1.068884	0.473917	TRUE	Donor excluded from CellANOVA control_dict during calc_BE; evaluated against training pool.
+GSE144744	primary_MS2_vs_HI2	HH-OX-16	HE-MK-007	uncorrected	4992	-0.081198	0.1461	1.145038	1.0	0.96167	TRUE	Donor excluded from CellANOVA control_dict during calc_BE; evaluated against training pool.
+GSE144744	primary_MS2_vs_HI2	HH-OX-16	HE-MK-007	harmony	4992	-0.088444	0.168906	3.23741	1.0	NA	TRUE	Donor excluded from CellANOVA control_dict during calc_BE; evaluated against training pool.
+GSE144744	primary_MS2_vs_HI2	HH-OX-16	HE-MK-007	cellanova	4992	-0.10685	0.174822	3.543307	1.0	0.518522	TRUE	Donor excluded from CellANOVA control_dict during calc_BE; evaluated against training pool.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	HH-OX-08	HE-MK-005	uncorrected	5962	0.070544	0.16295	3.061224	1.068884	0.938553	TRUE	Donor excluded from CellANOVA control_dict during calc_BE; evaluated against training pool.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	HH-OX-08	HE-MK-005	harmony	5962	0.056661	0.183342	3.688525	1.068884	NA	TRUE	Donor excluded from CellANOVA control_dict during calc_BE; evaluated against training pool.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	HH-OX-08	HE-MK-005	cellanova	5962	0.065167	0.160838	4.83871	1.068884	0.476295	TRUE	Donor excluded from CellANOVA control_dict during calc_BE; evaluated against training pool.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	HH-OX-24	HE-MK-008	uncorrected	3655	-0.077586	0.178806	2.647059	1.0	0.930727	TRUE	Donor excluded from CellANOVA control_dict during calc_BE; evaluated against training pool.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	HH-OX-24	HE-MK-008	harmony	3655	-0.090264	0.190348	4.166667	1.0	NA	TRUE	Donor excluded from CellANOVA control_dict during calc_BE; evaluated against training pool.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	HH-OX-24	HE-MK-008	cellanova	3655	-0.094053	0.184023	5.0	1.0	0.492238	TRUE	Donor excluded from CellANOVA control_dict during calc_BE; evaluated against training pool.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	HH-OX-36	HE-MK-014	uncorrected	3006	0.009857	0.141551	3.284672	1.0	0.943961	TRUE	Donor excluded from CellANOVA control_dict during calc_BE; evaluated against training pool.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	HH-OX-36	HE-MK-014	harmony	3006	-0.016225	0.149145	4.368932	1.0	NA	TRUE	Donor excluded from CellANOVA control_dict during calc_BE; evaluated against training pool.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	HH-OX-36	HE-MK-014	cellanova	3006	-0.027516	0.142281	5.421687	1.0	0.504376	TRUE	Donor excluded from CellANOVA control_dict during calc_BE; evaluated against training pool.

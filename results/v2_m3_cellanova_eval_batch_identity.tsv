@@ -1,0 +1,195 @@
+dataset	run_scope	method	metric_domain	metric_name	stratum	value	higher_is_better	notes
+E-MTAB-10026	full_cohort_uncorrected_harmony	uncorrected	batch_mixing	ASW_batch_abs	all_cells	0.005785	FALSE	Absolute silhouette width by site on 50 PCs (30000 eval cells).
+E-MTAB-10026	full_cohort_uncorrected_harmony	uncorrected	batch_mixing	iLISI_median	all_cells	1.142132	TRUE	Median inverse Simpson batch diversity (k=30) across site.
+E-MTAB-10026	full_cohort_uncorrected_harmony	uncorrected	batch_mixing	ASW_batch_abs	CTRL_only	0.027028	FALSE	Absolute silhouette width by site on 50 PCs (5126 eval cells).
+E-MTAB-10026	full_cohort_uncorrected_harmony	uncorrected	batch_mixing	iLISI_median	CTRL_only	1.142132	TRUE	Median inverse Simpson batch diversity (k=30) across site.
+E-MTAB-10026	full_cohort_uncorrected_harmony	uncorrected	batch_mixing	ASW_batch_abs	COVID_only	0.000805	FALSE	Absolute silhouette width by site on 50 PCs (24874 eval cells).
+E-MTAB-10026	full_cohort_uncorrected_harmony	uncorrected	batch_mixing	iLISI_median	COVID_only	1.142132	TRUE	Median inverse Simpson batch diversity (k=30) across site.
+E-MTAB-10026	full_cohort_uncorrected_harmony	uncorrected	batch_mixing	ASW_batch_abs	within_celltype_mean	0.04667	FALSE	Mean |ASW_batch| across 6 canonical lineages.
+E-MTAB-10026	full_cohort_uncorrected_harmony	uncorrected	celltype_identity	ASW_celltype	all_cells	0.129036	TRUE	Silhouette width by canonical_cell_type (50 PCs).
+E-MTAB-10026	full_cohort_uncorrected_harmony	uncorrected	celltype_identity	cLISI_median	all_cells	1.068884	FALSE	Median cell-type inverse Simpson index (ideal = 1.0).
+E-MTAB-10026	full_cohort_uncorrected_harmony	uncorrected	celltype_identity	knn_celltype_accuracy	all_cells	0.9342	TRUE	5-fold stratified kNN (k=15) cell-type accuracy.
+E-MTAB-10026	full_cohort_uncorrected_harmony	uncorrected	celltype_identity	pca_oob_knn_celltype_accuracy	all_cells	0.917067	TRUE	Out-of-batch (site) kNN cell-type accuracy.
+E-MTAB-10026	full_cohort_uncorrected_harmony	uncorrected	marker_preservation	marker_specificity_auroc	6_major_lineages	0.849718	TRUE	Mean AUROC across canonical lineage markers (6 lineages).
+E-MTAB-10026	full_cohort_uncorrected_harmony	uncorrected	marker_preservation	marker_target_vs_nontarget_z	6_major_lineages	1.737419	TRUE	Mean standardized gap (target vs non-target lineage).
+E-MTAB-10026	full_cohort_uncorrected_harmony	uncorrected	marker_preservation	marker_lineage_mean_corr	6_major_lineages	1.0	TRUE	Spearman corr of 6-lineage x marker means vs uncorrected.
+E-MTAB-10026	full_cohort_uncorrected_harmony	uncorrected	control_representativeness	batch_var_r2_top10pcs	CTRL_only	0.030631	FALSE	Variance-weighted R^2 of site across top 10 PCs in CTRL.
+E-MTAB-10026	full_cohort_uncorrected_harmony	uncorrected	control_representativeness	batch_var_r2_top10pcs	COVID_only	0.031708	FALSE	Variance-weighted R^2 of site across top 10 PCs in COVID.
+E-MTAB-10026	full_cohort_uncorrected_harmony	harmony	batch_mixing	ASW_batch_abs	all_cells	0.045608	FALSE	Absolute silhouette width by site on 50 PCs (30000 eval cells).
+E-MTAB-10026	full_cohort_uncorrected_harmony	harmony	batch_mixing	iLISI_median	all_cells	1.384615	TRUE	Median inverse Simpson batch diversity (k=30) across site.
+E-MTAB-10026	full_cohort_uncorrected_harmony	harmony	batch_mixing	ASW_batch_abs	CTRL_only	0.014254	FALSE	Absolute silhouette width by site on 50 PCs (5126 eval cells).
+E-MTAB-10026	full_cohort_uncorrected_harmony	harmony	batch_mixing	iLISI_median	CTRL_only	1.384615	TRUE	Median inverse Simpson batch diversity (k=30) across site.
+E-MTAB-10026	full_cohort_uncorrected_harmony	harmony	batch_mixing	ASW_batch_abs	COVID_only	0.036959	FALSE	Absolute silhouette width by site on 50 PCs (24874 eval cells).
+E-MTAB-10026	full_cohort_uncorrected_harmony	harmony	batch_mixing	iLISI_median	COVID_only	1.315789	TRUE	Median inverse Simpson batch diversity (k=30) across site.
+E-MTAB-10026	full_cohort_uncorrected_harmony	harmony	batch_mixing	ASW_batch_abs	within_celltype_mean	0.015586	FALSE	Mean |ASW_batch| across 6 canonical lineages.
+E-MTAB-10026	full_cohort_uncorrected_harmony	harmony	celltype_identity	ASW_celltype	all_cells	0.135736	TRUE	Silhouette width by canonical_cell_type (50 PCs).
+E-MTAB-10026	full_cohort_uncorrected_harmony	harmony	celltype_identity	cLISI_median	all_cells	1.068884	FALSE	Median cell-type inverse Simpson index (ideal = 1.0).
+E-MTAB-10026	full_cohort_uncorrected_harmony	harmony	celltype_identity	knn_celltype_accuracy	all_cells	0.934	TRUE	5-fold stratified kNN (k=15) cell-type accuracy.
+E-MTAB-10026	full_cohort_uncorrected_harmony	harmony	celltype_identity	pca_oob_knn_celltype_accuracy	all_cells	0.920133	TRUE	Out-of-batch (site) kNN cell-type accuracy.
+E-MTAB-10026	full_cohort_uncorrected_harmony	harmony	marker_preservation	marker_specificity_auroc	6_major_lineages	NA	TRUE	NA: harmonypy operates in PCA embedding space only (no gene-level expression matrix).
+E-MTAB-10026	full_cohort_uncorrected_harmony	harmony	marker_preservation	marker_target_vs_nontarget_z	6_major_lineages	NA	TRUE	NA: harmonypy operates in PCA embedding space only (no gene-level expression matrix).
+E-MTAB-10026	full_cohort_uncorrected_harmony	harmony	marker_preservation	marker_lineage_mean_corr	6_major_lineages	NA	TRUE	NA: harmonypy operates in PCA embedding space only (no gene-level expression matrix).
+E-MTAB-10026	full_cohort_uncorrected_harmony	harmony	control_representativeness	batch_var_r2_top10pcs	CTRL_only	0.011982	FALSE	Variance-weighted R^2 of site across top 10 PCs in CTRL.
+E-MTAB-10026	full_cohort_uncorrected_harmony	harmony	control_representativeness	batch_var_r2_top10pcs	COVID_only	0.019538	FALSE	Variance-weighted R^2 of site across top 10 PCs in COVID.
+E-MTAB-10026	restricted_cambridge_ncl	uncorrected	batch_mixing	ASW_batch_abs	all_cells	0.033431	FALSE	Absolute silhouette width by site on 50 PCs (30000 eval cells).
+E-MTAB-10026	restricted_cambridge_ncl	uncorrected	batch_mixing	iLISI_median	all_cells	1.0	TRUE	Median inverse Simpson batch diversity (k=30) across site.
+E-MTAB-10026	restricted_cambridge_ncl	uncorrected	batch_mixing	ASW_batch_abs	CTRL_only	0.022932	FALSE	Absolute silhouette width by site on 50 PCs (5912 eval cells).
+E-MTAB-10026	restricted_cambridge_ncl	uncorrected	batch_mixing	iLISI_median	CTRL_only	1.142132	TRUE	Median inverse Simpson batch diversity (k=30) across site.
+E-MTAB-10026	restricted_cambridge_ncl	uncorrected	batch_mixing	ASW_batch_abs	COVID_only	0.048501	FALSE	Absolute silhouette width by site on 50 PCs (24088 eval cells).
+E-MTAB-10026	restricted_cambridge_ncl	uncorrected	batch_mixing	iLISI_median	COVID_only	1.0	TRUE	Median inverse Simpson batch diversity (k=30) across site.
+E-MTAB-10026	restricted_cambridge_ncl	uncorrected	batch_mixing	ASW_batch_abs	within_celltype_mean	0.15336	FALSE	Mean |ASW_batch| across 6 canonical lineages.
+E-MTAB-10026	restricted_cambridge_ncl	uncorrected	celltype_identity	ASW_celltype	all_cells	0.134242	TRUE	Silhouette width by canonical_cell_type (50 PCs).
+E-MTAB-10026	restricted_cambridge_ncl	uncorrected	celltype_identity	cLISI_median	all_cells	1.0	FALSE	Median cell-type inverse Simpson index (ideal = 1.0).
+E-MTAB-10026	restricted_cambridge_ncl	uncorrected	celltype_identity	knn_celltype_accuracy	all_cells	0.9333	TRUE	5-fold stratified kNN (k=15) cell-type accuracy.
+E-MTAB-10026	restricted_cambridge_ncl	uncorrected	celltype_identity	pca_oob_knn_celltype_accuracy	all_cells	0.8902	TRUE	Out-of-batch (site) kNN cell-type accuracy.
+E-MTAB-10026	restricted_cambridge_ncl	uncorrected	marker_preservation	marker_specificity_auroc	6_major_lineages	0.850347	TRUE	Mean AUROC across canonical lineage markers (6 lineages).
+E-MTAB-10026	restricted_cambridge_ncl	uncorrected	marker_preservation	marker_target_vs_nontarget_z	6_major_lineages	1.736854	TRUE	Mean standardized gap (target vs non-target lineage).
+E-MTAB-10026	restricted_cambridge_ncl	uncorrected	marker_preservation	marker_lineage_mean_corr	6_major_lineages	1.0	TRUE	Spearman corr of 6-lineage x marker means vs uncorrected.
+E-MTAB-10026	restricted_cambridge_ncl	uncorrected	control_representativeness	batch_var_r2_top10pcs	CTRL_only	0.032028	FALSE	Variance-weighted R^2 of site across top 10 PCs in CTRL.
+E-MTAB-10026	restricted_cambridge_ncl	uncorrected	control_representativeness	batch_var_r2_top10pcs	COVID_only	0.031232	FALSE	Variance-weighted R^2 of site across top 10 PCs in COVID.
+E-MTAB-10026	restricted_cambridge_ncl	harmony	batch_mixing	ASW_batch_abs	all_cells	0.015661	FALSE	Absolute silhouette width by site on 50 PCs (30000 eval cells).
+E-MTAB-10026	restricted_cambridge_ncl	harmony	batch_mixing	iLISI_median	all_cells	1.142132	TRUE	Median inverse Simpson batch diversity (k=30) across site.
+E-MTAB-10026	restricted_cambridge_ncl	harmony	batch_mixing	ASW_batch_abs	CTRL_only	0.014681	FALSE	Absolute silhouette width by site on 50 PCs (5912 eval cells).
+E-MTAB-10026	restricted_cambridge_ncl	harmony	batch_mixing	iLISI_median	CTRL_only	1.470588	TRUE	Median inverse Simpson batch diversity (k=30) across site.
+E-MTAB-10026	restricted_cambridge_ncl	harmony	batch_mixing	ASW_batch_abs	COVID_only	0.004303	FALSE	Absolute silhouette width by site on 50 PCs (24088 eval cells).
+E-MTAB-10026	restricted_cambridge_ncl	harmony	batch_mixing	iLISI_median	COVID_only	1.068884	TRUE	Median inverse Simpson batch diversity (k=30) across site.
+E-MTAB-10026	restricted_cambridge_ncl	harmony	batch_mixing	ASW_batch_abs	within_celltype_mean	0.044879	FALSE	Mean |ASW_batch| across 6 canonical lineages.
+E-MTAB-10026	restricted_cambridge_ncl	harmony	celltype_identity	ASW_celltype	all_cells	0.140142	TRUE	Silhouette width by canonical_cell_type (50 PCs).
+E-MTAB-10026	restricted_cambridge_ncl	harmony	celltype_identity	cLISI_median	all_cells	1.0	FALSE	Median cell-type inverse Simpson index (ideal = 1.0).
+E-MTAB-10026	restricted_cambridge_ncl	harmony	celltype_identity	knn_celltype_accuracy	all_cells	0.934167	TRUE	5-fold stratified kNN (k=15) cell-type accuracy.
+E-MTAB-10026	restricted_cambridge_ncl	harmony	celltype_identity	pca_oob_knn_celltype_accuracy	all_cells	0.910233	TRUE	Out-of-batch (site) kNN cell-type accuracy.
+E-MTAB-10026	restricted_cambridge_ncl	harmony	marker_preservation	marker_specificity_auroc	6_major_lineages	NA	TRUE	NA: harmonypy operates in PCA embedding space only (no gene-level expression matrix).
+E-MTAB-10026	restricted_cambridge_ncl	harmony	marker_preservation	marker_target_vs_nontarget_z	6_major_lineages	NA	TRUE	NA: harmonypy operates in PCA embedding space only (no gene-level expression matrix).
+E-MTAB-10026	restricted_cambridge_ncl	harmony	marker_preservation	marker_lineage_mean_corr	6_major_lineages	NA	TRUE	NA: harmonypy operates in PCA embedding space only (no gene-level expression matrix).
+E-MTAB-10026	restricted_cambridge_ncl	harmony	control_representativeness	batch_var_r2_top10pcs	CTRL_only	0.012679	FALSE	Variance-weighted R^2 of site across top 10 PCs in CTRL.
+E-MTAB-10026	restricted_cambridge_ncl	harmony	control_representativeness	batch_var_r2_top10pcs	COVID_only	0.017806	FALSE	Variance-weighted R^2 of site across top 10 PCs in COVID.
+E-MTAB-10026	restricted_cambridge_ncl	cellanova	batch_mixing	ASW_batch_abs	all_cells	0.013466	FALSE	Absolute silhouette width by site on 50 PCs (30000 eval cells).
+E-MTAB-10026	restricted_cambridge_ncl	cellanova	batch_mixing	iLISI_median	all_cells	1.142132	TRUE	Median inverse Simpson batch diversity (k=30) across site.
+E-MTAB-10026	restricted_cambridge_ncl	cellanova	batch_mixing	ASW_batch_abs	CTRL_only	0.006511	FALSE	Absolute silhouette width by site on 50 PCs (5912 eval cells).
+E-MTAB-10026	restricted_cambridge_ncl	cellanova	batch_mixing	iLISI_median	CTRL_only	1.384615	TRUE	Median inverse Simpson batch diversity (k=30) across site.
+E-MTAB-10026	restricted_cambridge_ncl	cellanova	batch_mixing	ASW_batch_abs	COVID_only	0.029533	FALSE	Absolute silhouette width by site on 50 PCs (24088 eval cells).
+E-MTAB-10026	restricted_cambridge_ncl	cellanova	batch_mixing	iLISI_median	COVID_only	1.068884	TRUE	Median inverse Simpson batch diversity (k=30) across site.
+E-MTAB-10026	restricted_cambridge_ncl	cellanova	batch_mixing	ASW_batch_abs	within_celltype_mean	0.116747	FALSE	Mean |ASW_batch| across 6 canonical lineages.
+E-MTAB-10026	restricted_cambridge_ncl	cellanova	celltype_identity	ASW_celltype	all_cells	0.138822	TRUE	Silhouette width by canonical_cell_type (50 PCs).
+E-MTAB-10026	restricted_cambridge_ncl	cellanova	celltype_identity	cLISI_median	all_cells	1.068884	FALSE	Median cell-type inverse Simpson index (ideal = 1.0).
+E-MTAB-10026	restricted_cambridge_ncl	cellanova	celltype_identity	knn_celltype_accuracy	all_cells	0.928367	TRUE	5-fold stratified kNN (k=15) cell-type accuracy.
+E-MTAB-10026	restricted_cambridge_ncl	cellanova	celltype_identity	pca_oob_knn_celltype_accuracy	all_cells	0.9035	TRUE	Out-of-batch (site) kNN cell-type accuracy.
+E-MTAB-10026	restricted_cambridge_ncl	cellanova	marker_preservation	marker_specificity_auroc	6_major_lineages	0.938003	TRUE	Mean AUROC across canonical lineage markers (6 lineages).
+E-MTAB-10026	restricted_cambridge_ncl	cellanova	marker_preservation	marker_target_vs_nontarget_z	6_major_lineages	1.998733	TRUE	Mean standardized gap (target vs non-target lineage).
+E-MTAB-10026	restricted_cambridge_ncl	cellanova	marker_preservation	marker_lineage_mean_corr	6_major_lineages	0.568443	TRUE	Spearman corr of 6-lineage x marker means vs uncorrected.
+E-MTAB-10026	restricted_cambridge_ncl	cellanova	control_representativeness	batch_var_r2_top10pcs	CTRL_only	0.012162	FALSE	Variance-weighted R^2 of site across top 10 PCs in CTRL.
+E-MTAB-10026	restricted_cambridge_ncl	cellanova	control_representativeness	batch_var_r2_top10pcs	COVID_only	0.018738	FALSE	Variance-weighted R^2 of site across top 10 PCs in COVID.
+E-MTAB-10026	restricted_cambridge_ncl	cellanova	control_representativeness	control_pool_var_explained_be	CTRL_pool	0.982606	TRUE	Fraction of control-pool residual variance captured by V_BE_basis.
+E-MTAB-10026	restricted_cambridge_ncl	cellanova	control_representativeness	min_controls_per_batch	site	11.0	TRUE	Minimum healthy control donors in any included site stratum.
+E-MTAB-10026	restricted_cambridge_ncl	uncorrected	control_representativeness	oobnn_same_group_prop	all_cells	0.56084	TRUE	cellanova.utils.calc_oobNN out-of-batch same-condition neighbor proportion.
+E-MTAB-10026	restricted_cambridge_ncl	cellanova	control_representativeness	oobnn_same_group_prop	all_cells	0.461464	TRUE	cellanova.utils.calc_oobNN out-of-batch same-condition neighbor proportion.
+E-MTAB-10026	restricted_cambridge_ncl	uncorrected	celltype_identity	cellanova_oobnn_celltype_acc	all_cells	0.818533	TRUE	cellanova.utils.calc_oobNN out-of-batch cell-type classification accuracy.
+E-MTAB-10026	restricted_cambridge_ncl	cellanova	celltype_identity	cellanova_oobnn_celltype_acc	all_cells	0.815833	TRUE	cellanova.utils.calc_oobNN out-of-batch cell-type classification accuracy.
+GSE144744	primary_MS2_vs_HI2	uncorrected	batch_mixing	ASW_batch_abs	all_cells	0.020392	FALSE	Absolute silhouette width by exp_name on 50 PCs (30000 eval cells).
+GSE144744	primary_MS2_vs_HI2	uncorrected	batch_mixing	iLISI_median	all_cells	1.750973	TRUE	Median inverse Simpson batch diversity (k=30) across exp_name.
+GSE144744	primary_MS2_vs_HI2	uncorrected	batch_mixing	ASW_batch_abs	HI_only	0.023448	FALSE	Absolute silhouette width by exp_name on 50 PCs (14725 eval cells).
+GSE144744	primary_MS2_vs_HI2	uncorrected	batch_mixing	iLISI_median	HI_only	1.93133	TRUE	Median inverse Simpson batch diversity (k=30) across exp_name.
+GSE144744	primary_MS2_vs_HI2	uncorrected	batch_mixing	ASW_batch_abs	MS_only	0.006445	FALSE	Absolute silhouette width by exp_name on 50 PCs (15275 eval cells).
+GSE144744	primary_MS2_vs_HI2	uncorrected	batch_mixing	iLISI_median	MS_only	1.419558	TRUE	Median inverse Simpson batch diversity (k=30) across exp_name.
+GSE144744	primary_MS2_vs_HI2	uncorrected	batch_mixing	ASW_batch_abs	within_celltype_mean	0.022648	FALSE	Mean |ASW_batch| across 6 canonical lineages.
+GSE144744	primary_MS2_vs_HI2	uncorrected	celltype_identity	ASW_celltype	all_cells	0.135433	TRUE	Silhouette width by canonical_cell_type (50 PCs).
+GSE144744	primary_MS2_vs_HI2	uncorrected	celltype_identity	cLISI_median	all_cells	1.0	FALSE	Median cell-type inverse Simpson index (ideal = 1.0).
+GSE144744	primary_MS2_vs_HI2	uncorrected	celltype_identity	knn_celltype_accuracy	all_cells	0.9424	TRUE	5-fold stratified kNN (k=15) cell-type accuracy.
+GSE144744	primary_MS2_vs_HI2	uncorrected	celltype_identity	pca_oob_knn_celltype_accuracy	all_cells	0.937067	TRUE	Out-of-batch (exp_name) kNN cell-type accuracy.
+GSE144744	primary_MS2_vs_HI2	uncorrected	marker_preservation	marker_specificity_auroc	6_major_lineages	0.794958	TRUE	Mean AUROC across canonical lineage markers (6 lineages).
+GSE144744	primary_MS2_vs_HI2	uncorrected	marker_preservation	marker_target_vs_nontarget_z	6_major_lineages	1.86993	TRUE	Mean standardized gap (target vs non-target lineage).
+GSE144744	primary_MS2_vs_HI2	uncorrected	marker_preservation	marker_lineage_mean_corr	6_major_lineages	1.0	TRUE	Spearman corr of 6-lineage x marker means vs uncorrected.
+GSE144744	primary_MS2_vs_HI2	uncorrected	control_representativeness	batch_var_r2_top10pcs	HI_only	0.082866	FALSE	Variance-weighted R^2 of exp_name across top 10 PCs in HI.
+GSE144744	primary_MS2_vs_HI2	uncorrected	control_representativeness	batch_var_r2_top10pcs	MS_only	0.084729	FALSE	Variance-weighted R^2 of exp_name across top 10 PCs in MS.
+GSE144744	primary_MS2_vs_HI2	harmony	batch_mixing	ASW_batch_abs	all_cells	0.046551	FALSE	Absolute silhouette width by exp_name on 50 PCs (30000 eval cells).
+GSE144744	primary_MS2_vs_HI2	harmony	batch_mixing	iLISI_median	all_cells	3.146853	TRUE	Median inverse Simpson batch diversity (k=30) across exp_name.
+GSE144744	primary_MS2_vs_HI2	harmony	batch_mixing	ASW_batch_abs	HI_only	0.056217	FALSE	Absolute silhouette width by exp_name on 50 PCs (14725 eval cells).
+GSE144744	primary_MS2_vs_HI2	harmony	batch_mixing	iLISI_median	HI_only	3.435115	TRUE	Median inverse Simpson batch diversity (k=30) across exp_name.
+GSE144744	primary_MS2_vs_HI2	harmony	batch_mixing	ASW_batch_abs	MS_only	0.026527	FALSE	Absolute silhouette width by exp_name on 50 PCs (15275 eval cells).
+GSE144744	primary_MS2_vs_HI2	harmony	batch_mixing	iLISI_median	MS_only	2.601156	TRUE	Median inverse Simpson batch diversity (k=30) across exp_name.
+GSE144744	primary_MS2_vs_HI2	harmony	batch_mixing	ASW_batch_abs	within_celltype_mean	0.039422	FALSE	Mean |ASW_batch| across 6 canonical lineages.
+GSE144744	primary_MS2_vs_HI2	harmony	celltype_identity	ASW_celltype	all_cells	0.163186	TRUE	Silhouette width by canonical_cell_type (50 PCs).
+GSE144744	primary_MS2_vs_HI2	harmony	celltype_identity	cLISI_median	all_cells	1.0	FALSE	Median cell-type inverse Simpson index (ideal = 1.0).
+GSE144744	primary_MS2_vs_HI2	harmony	celltype_identity	knn_celltype_accuracy	all_cells	0.9439	TRUE	5-fold stratified kNN (k=15) cell-type accuracy.
+GSE144744	primary_MS2_vs_HI2	harmony	celltype_identity	pca_oob_knn_celltype_accuracy	all_cells	0.9425	TRUE	Out-of-batch (exp_name) kNN cell-type accuracy.
+GSE144744	primary_MS2_vs_HI2	harmony	marker_preservation	marker_specificity_auroc	6_major_lineages	NA	TRUE	NA: harmonypy operates in PCA embedding space only (no gene-level expression matrix).
+GSE144744	primary_MS2_vs_HI2	harmony	marker_preservation	marker_target_vs_nontarget_z	6_major_lineages	NA	TRUE	NA: harmonypy operates in PCA embedding space only (no gene-level expression matrix).
+GSE144744	primary_MS2_vs_HI2	harmony	marker_preservation	marker_lineage_mean_corr	6_major_lineages	NA	TRUE	NA: harmonypy operates in PCA embedding space only (no gene-level expression matrix).
+GSE144744	primary_MS2_vs_HI2	harmony	control_representativeness	batch_var_r2_top10pcs	HI_only	0.020471	FALSE	Variance-weighted R^2 of exp_name across top 10 PCs in HI.
+GSE144744	primary_MS2_vs_HI2	harmony	control_representativeness	batch_var_r2_top10pcs	MS_only	0.017413	FALSE	Variance-weighted R^2 of exp_name across top 10 PCs in MS.
+GSE144744	primary_MS2_vs_HI2	cellanova	batch_mixing	ASW_batch_abs	all_cells	0.051045	FALSE	Absolute silhouette width by exp_name on 50 PCs (30000 eval cells).
+GSE144744	primary_MS2_vs_HI2	cellanova	batch_mixing	iLISI_median	all_cells	3.284672	TRUE	Median inverse Simpson batch diversity (k=30) across exp_name.
+GSE144744	primary_MS2_vs_HI2	cellanova	batch_mixing	ASW_batch_abs	HI_only	0.056113	FALSE	Absolute silhouette width by exp_name on 50 PCs (14725 eval cells).
+GSE144744	primary_MS2_vs_HI2	cellanova	batch_mixing	iLISI_median	HI_only	3.719008	TRUE	Median inverse Simpson batch diversity (k=30) across exp_name.
+GSE144744	primary_MS2_vs_HI2	cellanova	batch_mixing	ASW_batch_abs	MS_only	0.031607	FALSE	Absolute silhouette width by exp_name on 50 PCs (15275 eval cells).
+GSE144744	primary_MS2_vs_HI2	cellanova	batch_mixing	iLISI_median	MS_only	2.472527	TRUE	Median inverse Simpson batch diversity (k=30) across exp_name.
+GSE144744	primary_MS2_vs_HI2	cellanova	batch_mixing	ASW_batch_abs	within_celltype_mean	0.034256	FALSE	Mean |ASW_batch| across 6 canonical lineages.
+GSE144744	primary_MS2_vs_HI2	cellanova	celltype_identity	ASW_celltype	all_cells	0.161158	TRUE	Silhouette width by canonical_cell_type (50 PCs).
+GSE144744	primary_MS2_vs_HI2	cellanova	celltype_identity	cLISI_median	all_cells	1.0	FALSE	Median cell-type inverse Simpson index (ideal = 1.0).
+GSE144744	primary_MS2_vs_HI2	cellanova	celltype_identity	knn_celltype_accuracy	all_cells	0.939467	TRUE	5-fold stratified kNN (k=15) cell-type accuracy.
+GSE144744	primary_MS2_vs_HI2	cellanova	celltype_identity	pca_oob_knn_celltype_accuracy	all_cells	0.9363	TRUE	Out-of-batch (exp_name) kNN cell-type accuracy.
+GSE144744	primary_MS2_vs_HI2	cellanova	marker_preservation	marker_specificity_auroc	6_major_lineages	0.900883	TRUE	Mean AUROC across canonical lineage markers (6 lineages).
+GSE144744	primary_MS2_vs_HI2	cellanova	marker_preservation	marker_target_vs_nontarget_z	6_major_lineages	2.42541	TRUE	Mean standardized gap (target vs non-target lineage).
+GSE144744	primary_MS2_vs_HI2	cellanova	marker_preservation	marker_lineage_mean_corr	6_major_lineages	0.413861	TRUE	Spearman corr of 6-lineage x marker means vs uncorrected.
+GSE144744	primary_MS2_vs_HI2	cellanova	control_representativeness	batch_var_r2_top10pcs	HI_only	0.016587	FALSE	Variance-weighted R^2 of exp_name across top 10 PCs in HI.
+GSE144744	primary_MS2_vs_HI2	cellanova	control_representativeness	batch_var_r2_top10pcs	MS_only	0.016601	FALSE	Variance-weighted R^2 of exp_name across top 10 PCs in MS.
+GSE144744	primary_MS2_vs_HI2	cellanova	control_representativeness	control_pool_var_explained_be	HI_pool	0.970346	TRUE	Fraction of control-pool residual variance captured by V_BE_basis.
+GSE144744	primary_MS2_vs_HI2	cellanova	control_representativeness	min_controls_per_batch	exp_name	1.0	TRUE	Minimum healthy control donors in any included exp_name stratum.
+GSE144744	primary_MS2_vs_HI2	uncorrected	control_representativeness	oobnn_same_group_prop	all_cells	0.482798	TRUE	cellanova.utils.calc_oobNN out-of-batch same-condition neighbor proportion.
+GSE144744	primary_MS2_vs_HI2	cellanova	control_representativeness	oobnn_same_group_prop	all_cells	0.488002	TRUE	cellanova.utils.calc_oobNN out-of-batch same-condition neighbor proportion.
+GSE144744	primary_MS2_vs_HI2	uncorrected	celltype_identity	cellanova_oobnn_celltype_acc	all_cells	0.9215	TRUE	cellanova.utils.calc_oobNN out-of-batch cell-type classification accuracy.
+GSE144744	primary_MS2_vs_HI2	cellanova	celltype_identity	cellanova_oobnn_celltype_acc	all_cells	0.935333	TRUE	cellanova.utils.calc_oobNN out-of-batch cell-type classification accuracy.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	uncorrected	batch_mixing	ASW_batch_abs	all_cells	0.051194	FALSE	Absolute silhouette width by exp_name on 50 PCs (30000 eval cells).
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	uncorrected	batch_mixing	iLISI_median	all_cells	2.445652	TRUE	Median inverse Simpson batch diversity (k=30) across exp_name.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	uncorrected	batch_mixing	ASW_batch_abs	HI_only	0.053538	FALSE	Absolute silhouette width by exp_name on 50 PCs (15321 eval cells).
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	uncorrected	batch_mixing	iLISI_median	HI_only	2.52809	TRUE	Median inverse Simpson batch diversity (k=30) across exp_name.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	uncorrected	batch_mixing	ASW_batch_abs	MS_only	0.051833	FALSE	Absolute silhouette width by exp_name on 50 PCs (14679 eval cells).
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	uncorrected	batch_mixing	iLISI_median	MS_only	2.261307	TRUE	Median inverse Simpson batch diversity (k=30) across exp_name.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	uncorrected	batch_mixing	ASW_batch_abs	within_celltype_mean	0.01522	FALSE	Mean |ASW_batch| across 6 canonical lineages.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	uncorrected	celltype_identity	ASW_celltype	all_cells	0.142007	TRUE	Silhouette width by canonical_cell_type (50 PCs).
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	uncorrected	celltype_identity	cLISI_median	all_cells	1.0	FALSE	Median cell-type inverse Simpson index (ideal = 1.0).
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	uncorrected	celltype_identity	knn_celltype_accuracy	all_cells	0.947033	TRUE	5-fold stratified kNN (k=15) cell-type accuracy.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	uncorrected	celltype_identity	pca_oob_knn_celltype_accuracy	all_cells	0.943967	TRUE	Out-of-batch (exp_name) kNN cell-type accuracy.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	uncorrected	marker_preservation	marker_specificity_auroc	6_major_lineages	0.808139	TRUE	Mean AUROC across canonical lineage markers (6 lineages).
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	uncorrected	marker_preservation	marker_target_vs_nontarget_z	6_major_lineages	1.943348	TRUE	Mean standardized gap (target vs non-target lineage).
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	uncorrected	marker_preservation	marker_lineage_mean_corr	6_major_lineages	1.0	TRUE	Spearman corr of 6-lineage x marker means vs uncorrected.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	uncorrected	control_representativeness	batch_var_r2_top10pcs	HI_only	0.103654	FALSE	Variance-weighted R^2 of exp_name across top 10 PCs in HI.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	uncorrected	control_representativeness	batch_var_r2_top10pcs	MS_only	0.102687	FALSE	Variance-weighted R^2 of exp_name across top 10 PCs in MS.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	harmony	batch_mixing	ASW_batch_abs	all_cells	0.07004	FALSE	Absolute silhouette width by exp_name on 50 PCs (30000 eval cells).
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	harmony	batch_mixing	iLISI_median	all_cells	4.245283	TRUE	Median inverse Simpson batch diversity (k=30) across exp_name.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	harmony	batch_mixing	ASW_batch_abs	HI_only	0.080394	FALSE	Absolute silhouette width by exp_name on 50 PCs (15321 eval cells).
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	harmony	batch_mixing	iLISI_median	HI_only	4.545455	TRUE	Median inverse Simpson batch diversity (k=30) across exp_name.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	harmony	batch_mixing	ASW_batch_abs	MS_only	0.061023	FALSE	Absolute silhouette width by exp_name on 50 PCs (14679 eval cells).
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	harmony	batch_mixing	iLISI_median	MS_only	3.6	TRUE	Median inverse Simpson batch diversity (k=30) across exp_name.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	harmony	batch_mixing	ASW_batch_abs	within_celltype_mean	0.056891	FALSE	Mean |ASW_batch| across 6 canonical lineages.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	harmony	celltype_identity	ASW_celltype	all_cells	0.180704	TRUE	Silhouette width by canonical_cell_type (50 PCs).
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	harmony	celltype_identity	cLISI_median	all_cells	1.0	FALSE	Median cell-type inverse Simpson index (ideal = 1.0).
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	harmony	celltype_identity	knn_celltype_accuracy	all_cells	0.949967	TRUE	5-fold stratified kNN (k=15) cell-type accuracy.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	harmony	celltype_identity	pca_oob_knn_celltype_accuracy	all_cells	0.949233	TRUE	Out-of-batch (exp_name) kNN cell-type accuracy.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	harmony	marker_preservation	marker_specificity_auroc	6_major_lineages	NA	TRUE	NA: harmonypy operates in PCA embedding space only (no gene-level expression matrix).
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	harmony	marker_preservation	marker_target_vs_nontarget_z	6_major_lineages	NA	TRUE	NA: harmonypy operates in PCA embedding space only (no gene-level expression matrix).
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	harmony	marker_preservation	marker_lineage_mean_corr	6_major_lineages	NA	TRUE	NA: harmonypy operates in PCA embedding space only (no gene-level expression matrix).
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	harmony	control_representativeness	batch_var_r2_top10pcs	HI_only	0.023472	FALSE	Variance-weighted R^2 of exp_name across top 10 PCs in HI.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	harmony	control_representativeness	batch_var_r2_top10pcs	MS_only	0.024074	FALSE	Variance-weighted R^2 of exp_name across top 10 PCs in MS.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	cellanova	batch_mixing	ASW_batch_abs	all_cells	0.065179	FALSE	Absolute silhouette width by exp_name on 50 PCs (30000 eval cells).
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	cellanova	batch_mixing	iLISI_median	all_cells	4.6875	TRUE	Median inverse Simpson batch diversity (k=30) across exp_name.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	cellanova	batch_mixing	ASW_batch_abs	HI_only	0.076531	FALSE	Absolute silhouette width by exp_name on 50 PCs (15321 eval cells).
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	cellanova	batch_mixing	iLISI_median	HI_only	5.232558	TRUE	Median inverse Simpson batch diversity (k=30) across exp_name.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	cellanova	batch_mixing	ASW_batch_abs	MS_only	0.061371	FALSE	Absolute silhouette width by exp_name on 50 PCs (14679 eval cells).
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	cellanova	batch_mixing	iLISI_median	MS_only	3.781513	TRUE	Median inverse Simpson batch diversity (k=30) across exp_name.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	cellanova	batch_mixing	ASW_batch_abs	within_celltype_mean	0.050528	FALSE	Mean |ASW_batch| across 6 canonical lineages.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	cellanova	celltype_identity	ASW_celltype	all_cells	0.172728	TRUE	Silhouette width by canonical_cell_type (50 PCs).
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	cellanova	celltype_identity	cLISI_median	all_cells	1.0	FALSE	Median cell-type inverse Simpson index (ideal = 1.0).
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	cellanova	celltype_identity	knn_celltype_accuracy	all_cells	0.9443	TRUE	5-fold stratified kNN (k=15) cell-type accuracy.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	cellanova	celltype_identity	pca_oob_knn_celltype_accuracy	all_cells	0.944633	TRUE	Out-of-batch (exp_name) kNN cell-type accuracy.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	cellanova	marker_preservation	marker_specificity_auroc	6_major_lineages	0.899507	TRUE	Mean AUROC across canonical lineage markers (6 lineages).
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	cellanova	marker_preservation	marker_target_vs_nontarget_z	6_major_lineages	2.358842	TRUE	Mean standardized gap (target vs non-target lineage).
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	cellanova	marker_preservation	marker_lineage_mean_corr	6_major_lineages	0.437829	TRUE	Spearman corr of 6-lineage x marker means vs uncorrected.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	cellanova	control_representativeness	batch_var_r2_top10pcs	HI_only	0.020749	FALSE	Variance-weighted R^2 of exp_name across top 10 PCs in HI.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	cellanova	control_representativeness	batch_var_r2_top10pcs	MS_only	0.023834	FALSE	Variance-weighted R^2 of exp_name across top 10 PCs in MS.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	cellanova	control_representativeness	control_pool_var_explained_be	HI_pool	0.972006	TRUE	Fraction of control-pool residual variance captured by V_BE_basis.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	cellanova	control_representativeness	min_controls_per_batch	exp_name	1.0	TRUE	Minimum healthy control donors in any included exp_name stratum.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	uncorrected	control_representativeness	oobnn_same_group_prop	all_cells	0.500326	TRUE	cellanova.utils.calc_oobNN out-of-batch same-condition neighbor proportion.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	cellanova	control_representativeness	oobnn_same_group_prop	all_cells	0.49576	TRUE	cellanova.utils.calc_oobNN out-of-batch same-condition neighbor proportion.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	uncorrected	celltype_identity	cellanova_oobnn_celltype_acc	all_cells	0.9267	TRUE	cellanova.utils.calc_oobNN out-of-batch cell-type classification accuracy.
+GSE144744	secondary_MS1_MS2_vs_HI1_HI2	cellanova	celltype_identity	cellanova_oobnn_celltype_acc	all_cells	0.938933	TRUE	cellanova.utils.calc_oobNN out-of-batch cell-type classification accuracy.
