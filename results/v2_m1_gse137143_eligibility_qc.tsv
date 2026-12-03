@@ -1,0 +1,10 @@
+cell_type	diagnosis_arm	n_gsm_samples	n_unique_donors	n_technical_replicates_resolved	n_eligible_primary_profiles	n_female	n_male	n_age_nonmissing	median_library_size	min_library_size	hgnc_mapping_rate	count_conservation_diff	notes
+CD4+ T cells	RR_Primary	63	63	1	63	36	27	62	49155229.0	34667144	1.000000	0	Treatment-naive RRMS primary arm
+CD4+ T cells	HC_Primary	18	18	0	18	7	11	17	46690745.5	33545596	1.000000	0	Healthy control primary arm
+CD4+ T cells	Excluded_NonRR_or_QC	60	60	0	0	45	15	59	50311961.5	36792560	1.000000	0	CIS/PP/RIS/SP/Unknown, missing NCBI counts, or marker-purity failure
+CD8+ T cells	RR_Primary	62	62	0	62	37	25	61	49901238.0	32612943	1.000000	0	Treatment-naive RRMS primary arm
+CD8+ T cells	HC_Primary	20	20	0	20	10	10	19	46506921.0	35752874	1.000000	0	Healthy control primary arm
+CD8+ T cells	Excluded_NonRR_or_QC	60	59	0	0	41	19	59	51288675.0	35411353	1.000000	0	CIS/PP/RIS/SP/Unknown, missing NCBI counts, or marker-purity failure
+CD14+ monocytes	RR_Primary	64	64	2	64	36	28	63	52938055.0	31656917	1.000000	0	Treatment-naive RRMS primary arm
+CD14+ monocytes	HC_Primary	20	20	0	20	9	11	18	51003438.5	30840932	1.000000	0	Healthy control primary arm
+CD14+ monocytes	Excluded_NonRR_or_QC	60	60	0	0	44	16	59	55472940.0	39305383	1.000000	0	CIS/PP/RIS/SP/Unknown, missing NCBI counts, or marker-purity failure

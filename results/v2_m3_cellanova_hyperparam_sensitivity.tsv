@@ -1,0 +1,13 @@
+dataset	run_scope	param_set_id	n_pcs	n_neighbors_or_me_dim	batch_asw	celltype_asw	pseudobulk_logfc_spearman	ifn_sig_preserved	notes
+E-MTAB-10026	feasibility_subsample	pcs30_me30_be0.90_te0.70	30	30	0.016003	0.109754	0.452147	TRUE	var_cutoff_BE=0.9, var_cutoff_TE=0.7, ifn_mean_diff=0.0323; evaluated on 15k balanced subsample without DEG tuning.
+E-MTAB-10026	feasibility_subsample	pcs50_me50_be0.90_te0.70	50	50	0.057628	0.053177	0.418937	TRUE	var_cutoff_BE=0.9, var_cutoff_TE=0.7, ifn_mean_diff=0.0287; evaluated on 15k balanced subsample without DEG tuning.
+E-MTAB-10026	feasibility_subsample	pcs70_me70_be0.90_te0.70	70	70	0.064665	-0.00428	0.322587	TRUE	var_cutoff_BE=0.9, var_cutoff_TE=0.7, ifn_mean_diff=0.0262; evaluated on 15k balanced subsample without DEG tuning.
+E-MTAB-10026	feasibility_subsample	pcs50_me30_be0.90_te0.70	50	30	0.042309	0.105896	0.448523	TRUE	var_cutoff_BE=0.9, var_cutoff_TE=0.7, ifn_mean_diff=0.0301; evaluated on 15k balanced subsample without DEG tuning.
+E-MTAB-10026	feasibility_subsample	pcs50_me50_be0.80_te0.60	50	50	0.056014	0.059163	0.446287	TRUE	var_cutoff_BE=0.8, var_cutoff_TE=0.6, ifn_mean_diff=0.0362; evaluated on 15k balanced subsample without DEG tuning.
+E-MTAB-10026	feasibility_subsample	pcs50_me50_be0.95_te0.80	50	50	0.05841	0.048107	0.416883	TRUE	var_cutoff_BE=0.95, var_cutoff_TE=0.8, ifn_mean_diff=0.0259; evaluated on 15k balanced subsample without DEG tuning.
+GSE144744	feasibility_subsample	pcs30_me30_be0.90_te0.70	30	30	-0.090247	0.201175	0.290949	TRUE	var_cutoff_BE=0.9, var_cutoff_TE=0.7, ifn_mean_diff=0.0039; evaluated on 15k balanced subsample without DEG tuning.
+GSE144744	feasibility_subsample	pcs50_me50_be0.90_te0.70	50	50	-0.075194	0.156674	0.312433	TRUE	var_cutoff_BE=0.9, var_cutoff_TE=0.7, ifn_mean_diff=0.0043; evaluated on 15k balanced subsample without DEG tuning.
+GSE144744	feasibility_subsample	pcs70_me70_be0.90_te0.70	70	70	-0.075863	0.14804	0.290907	TRUE	var_cutoff_BE=0.9, var_cutoff_TE=0.7, ifn_mean_diff=0.0034; evaluated on 15k balanced subsample without DEG tuning.
+GSE144744	feasibility_subsample	pcs50_me30_be0.90_te0.70	50	30	-0.073069	0.174619	0.288655	TRUE	var_cutoff_BE=0.9, var_cutoff_TE=0.7, ifn_mean_diff=0.0034; evaluated on 15k balanced subsample without DEG tuning.
+GSE144744	feasibility_subsample	pcs50_me50_be0.80_te0.60	50	50	-0.074814	0.15742	0.308496	TRUE	var_cutoff_BE=0.8, var_cutoff_TE=0.6, ifn_mean_diff=0.0041; evaluated on 15k balanced subsample without DEG tuning.
+GSE144744	feasibility_subsample	pcs50_me50_be0.95_te0.80	50	50	-0.075077	0.155862	0.299678	TRUE	var_cutoff_BE=0.95, var_cutoff_TE=0.8, ifn_mean_diff=0.0039; evaluated on 15k balanced subsample without DEG tuning.

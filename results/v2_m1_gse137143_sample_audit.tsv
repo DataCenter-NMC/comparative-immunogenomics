@@ -1,0 +1,428 @@
+gsm_id	sample_title	donor_id	cell_type	disease_state	disease_subtype	treatment_naive	sex	age_at_exam	disease_duration	edss	instrument_model	is_technical_replicate	replicate_action	included_primary_rrms_vs_hc	exclusion_reason	ncbi_total_counts	rsem_expected_count_sum
+GSM4071521	Healthy controls, 13311d-CD14	13311d	CD14+ monocytes	Healthy control	NA	NA	M	NA	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	53033670	48972384.99
+GSM4071522	Healthy controls, 13311d-CD4	13311d	CD4+ T cells	Healthy control	NA	NA	M	NA	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	43798018	33250160.37
+GSM4071523	Healthy controls, 13311d-CD8	13311d	CD8+ T cells	Healthy control	NA	NA	M	NA	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	40490269	29597321.94
+GSM4071524	Healthy controls, 22012b-CD14	22012b	CD14+ monocytes	Healthy control	NA	NA	M	NA	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	45401315	35804735.89
+GSM4071525	Treatment naïve MS patients, 43213b-CD14	43213b	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	F	34	0	2	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	53688536	41956410.76
+GSM4071526	Treatment naïve MS patients, 43213b-CD4	43213b	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	F	34	0	2	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	49750392	31371264.20
+GSM4071527	Treatment naïve MS patients, 43213b-CD8	43213b	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	F	34	0	2	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	49709016	29360102.00
+GSM4071528	Treatment naïve MS patients, 46913b-CD14	46913b	CD14+ monocytes	Multiple sclerosis (MS)	SP	Yes	F	72	28	2.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:SP	43147105	38315443.63
+GSM4071529	Treatment naïve MS patients, 46913b-CD4	46913b	CD4+ T cells	Multiple sclerosis (MS)	SP	Yes	F	72	28	2.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:SP	43432125	27160114.89
+GSM4071530	Treatment naïve MS patients, 46913b-CD8	46913b	CD8+ T cells	Multiple sclerosis (MS)	SP	Yes	F	72	28	2.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:SP	38464457	27677410.35
+GSM4071531	Treatment naïve MS patients, 47313a-CD14	47313a	CD14+ monocytes	Multiple sclerosis (MS)	RIS	Yes	M	33	3	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:RIS	87064423	68127517.51
+GSM4071532	Treatment naïve MS patients, 47313a-CD4	47313a	CD4+ T cells	Multiple sclerosis (MS)	RIS	Yes	M	33	3	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:RIS	60927286	37862670.90
+GSM4071533	Treatment naïve MS patients, 47313a-CD8	47313a	CD8+ T cells	Multiple sclerosis (MS)	RIS	Yes	M	33	3	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:RIS	62654848	32440478.00
+GSM4071534	Treatment naïve MS patients, 47413a-CD14	47413a	CD14+ monocytes	Multiple sclerosis (MS)	PP	Yes	M	44	2	4	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:PP	61216810	47521006.74
+GSM4071535	Treatment naïve MS patients, 47413a-CD4	47413a	CD4+ T cells	Multiple sclerosis (MS)	PP	Yes	M	44	2	4	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:PP	60453074	33870732.94
+GSM4071536	Treatment naïve MS patients, 47413a-CD8	47413a	CD8+ T cells	Multiple sclerosis (MS)	PP	Yes	M	44	2	4	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:PP	47162093	23860682.87
+GSM4071537	Treatment naïve MS patients, 47513a-CD14	47513a	CD14+ monocytes	Multiple sclerosis (MS)	PP	Yes	F	63	2	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:PP	61036073	47540370.38
+GSM4071538	Treatment naïve MS patients, 47513a-CD4	47513a	CD4+ T cells	Multiple sclerosis (MS)	PP	Yes	F	63	2	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:PP	59247872	29027663.75
+GSM4071539	Treatment naïve MS patients, 47513a-CD8	47513a	CD8+ T cells	Multiple sclerosis (MS)	PP	Yes	F	63	2	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:PP	56603767	27875225.15
+GSM4071540	Treatment naïve MS patients, 47713b-CD14	47713b	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	M	24	0	2.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	56283017	47824144.38
+GSM4071541	Treatment naïve MS patients, 47713b-CD4	47713b	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	M	24	0	2.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	45417017	33751954.99
+GSM4071542	Treatment naïve MS patients, 47713b-CD8	47713b	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	M	24	0	2.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	42163722	29794784.71
+GSM4071543	Treatment naïve MS patients, 48413b-CD14	48413b	CD14+ monocytes	Multiple sclerosis (MS)	CIS	Yes	F	47	4	0	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	47327630	40668965.87
+GSM4071544	Treatment naïve MS patients, 48413b-CD4	48413b	CD4+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	47	4	0	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	61882465	42809197.39
+GSM4071545	Treatment naïve MS patients, 48413b-CD8	48413b	CD8+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	47	4	0	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	46262669	32080267.23
+GSM4071546	Treatment naïve MS patients, 48813b-CD14	48813b	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	F	41	1	2.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	55196599	54002790.53
+GSM4071547	Treatment naïve MS patients, 48813b-CD4	48813b	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	F	41	1	2.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	56845196	32274325.29
+GSM4071548	Treatment naïve MS patients, 48813b-CD8	48813b	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	F	41	1	2.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	61877644	29412810.37
+GSM4071549	Treatment naïve MS patients, 48913b-CD14	48913b	CD14+ monocytes	Multiple sclerosis (MS)	CIS	Yes	F	21	0	1.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	50285474	42392613.68
+GSM4071550	Treatment naïve MS patients, 48913b-CD4	48913b	CD4+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	21	0	1.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	46774430	40456733.75
+GSM4071551	Treatment naïve MS patients, 48913b-CD8	48913b	CD8+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	21	0	1.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	49971486	42754877.41
+GSM4071552	Treatment naïve MS patients, 49013a-CD14	49013a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	F	31	1	1	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	58386128	47595848.92
+GSM4071553	Treatment naïve MS patients, 49013a-CD4	49013a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	F	31	1	1	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	54786820	42506532.82
+GSM4071554	Treatment naïve MS patients, 49013a-CD8	49013a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	F	31	1	1	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	56828655	42894805.24
+GSM4071555	Treatment naïve MS patients, 49313a-CD14	49313a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	F	21	0	0	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	70565441	57200360.62
+GSM4071556	Treatment naïve MS patients, 49713a-CD14	49713a	CD14+ monocytes	Multiple sclerosis (MS)	CIS	Yes	F	23	0	1.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	66730502	49560039.21
+GSM4071557	Treatment naïve MS patients, 49713a-CD4	49713a	CD4+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	23	0	1.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	66367277	40031214.28
+GSM4071558	Treatment naïve MS patients, 49713a-CD8	49713a	CD8+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	23	0	1.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	60396595	35379804.72
+GSM4071559	Treatment naïve MS patients, 50913b-CD14	50913b	CD14+ monocytes	Multiple sclerosis (MS)	CIS	Yes	F	51	0	3	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	49137734	39641102.74
+GSM4071560	Treatment naïve MS patients, 50913b-CD4	50913b	CD4+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	51	0	3	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	38929545	27034778.64
+GSM4071561	Treatment naïve MS patients, 50913b-CD8	50913b	CD8+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	51	0	3	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	39549522	27280587.04
+GSM4071562	Treatment naïve MS patients, 51013a-CD14	51013a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	M	35	10	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	62777846	50941431.11
+GSM4071563	Treatment naïve MS patients, 51013a-CD4	51013a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	M	35	10	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	46986593	36487249.48
+GSM4071564	Treatment naïve MS patients, 51013a-CD8	51013a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	M	35	10	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	52146938	34552019.42
+GSM4071565	Treatment naïve MS patients, 51113a-CD14	51113a	CD14+ monocytes	Multiple sclerosis (MS)	CIS	Yes	F	36	0	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	62613610	52688100.31
+GSM4071566	Treatment naïve MS patients, 51113a-CD4	51113a	CD4+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	36	0	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	52532618	39710350.44
+GSM4071567	Treatment naïve MS patients, 51113a-CD8	51113a	CD8+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	36	0	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	55960242	37413538.10
+GSM4071568	Treatment naïve MS patients, 51314a-CD14	51314a	CD14+ monocytes	Multiple sclerosis (MS)	CIS	Yes	F	37	0	1.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	55925195	44046964.86
+GSM4071569	Treatment naïve MS patients, 51314a-CD4	51314a	CD4+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	37	0	1.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	46729655	30707622.88
+GSM4071570	Treatment naïve MS patients, 51314a-CD8	51314a	CD8+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	37	0	1.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	70962610	43023759.61
+GSM4071571	Treatment naïve MS patients, 51814a-CD14	51814a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	F	23	1	3.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	62481444	52962957.36
+GSM4071572	Treatment naïve MS patients, 51814a-CD4	51814a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	F	23	1	3.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	40472508	26613940.39
+GSM4071573	Treatment naïve MS patients, 51814a-CD8	51814a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	F	23	1	3.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	41940255	26187615.39
+GSM4071574	Treatment naïve MS patients, 51914a-CD14	51914a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	F	36	0	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	100672439	89090361.67
+GSM4071575	Treatment naïve MS patients, 51914a-CD4	51914a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	F	36	0	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	57202476	37220175.96
+GSM4071576	Treatment naïve MS patients, 51914a-CD8	51914a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	F	36	0	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	49735267	35431187.29
+GSM4071577	Treatment naïve MS patients, 52214a-CD14rep	52214a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	F	55	10	4.5	Illumina NovaSeq 6000	TRUE	RETAINED_SOLE_PROFILE	TRUE	NONE	57833945	49141099.20
+GSM4071578	Treatment naïve MS patients, 52214a-CD4rep	52214a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	F	55	10	4.5	Illumina NovaSeq 6000	TRUE	RETAINED_SOLE_PROFILE	TRUE	NONE	55824609	34150484.61
+GSM4071579	Treatment naïve MS patients, 52214a-CD8	52214a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	F	55	10	4.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	46022699	31777705.00
+GSM4071580	Treatment naïve MS patients, 52314a-CD14	52314a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	F	37	2	4.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	49339871	40040892.99
+GSM4071581	Treatment naïve MS patients, 52314a-CD4	52314a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	F	37	2	4.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	34894289	21741631.42
+GSM4071582	Treatment naïve MS patients, 52314a-CD8	52314a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	F	37	2	4.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	53908540	31079110.41
+GSM4071583	Treatment naïve MS patients, 52814a-CD14	52814a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	F	39	6	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	40974870	32764060.79
+GSM4071584	Treatment naïve MS patients, 52814a-CD4	52814a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	F	39	6	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	38406013	24746846.90
+GSM4071585	Treatment naïve MS patients, 52814a-CD8	52814a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	F	39	6	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	38741995	24321982.43
+GSM4071586	Treatment naïve MS patients, 53114b-CD14	53114b	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	M	26	7	1	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	51099007	41388209.76
+GSM4071587	Treatment naïve MS patients, 53114b-CD4	53114b	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	M	26	7	1	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	44586430	29409368.43
+GSM4071588	Treatment naïve MS patients, 53114b-CD8	53114b	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	M	26	7	1	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	67229530	45399041.37
+GSM4071589	Treatment naïve MS patients, 55914a-CD14rep	55914a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	F	40	0	4.5	Illumina NovaSeq 6000	TRUE	RETAINED_SOLE_PROFILE	TRUE	NONE	55984852	48118185.37
+GSM4071590	Treatment naïve MS patients, 55914a-CD4	55914a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	F	40	0	4.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	44322247	29198131.18
+GSM4071591	Treatment naïve MS patients, 55914a-CD8	55914a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	F	40	0	4.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	65510295	47645512.35
+GSM4071592	Treatment naïve MS patients, 56014a-CD14	56014a	CD14+ monocytes	Multiple sclerosis (MS)	CIS	Yes	F	30	0	3	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	48064365	40053941.25
+GSM4071593	Treatment naïve MS patients, 56014a-CD4	56014a	CD4+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	30	0	3	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	49678912	32567014.62
+GSM4071594	Treatment naïve MS patients, 56014a-CD8	56014a	CD8+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	30	0	3	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	41599701	29766282.49
+GSM4071595	Treatment naïve MS patients, 56314a-CD14	56314a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	M	38	3	3	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	58519601	51799799.70
+GSM4071596	Treatment naïve MS patients, 56314a-CD4	56314a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	M	38	3	3	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	52165290	36855675.94
+GSM4071597	Treatment naïve MS patients, 56314a-CD8	56314a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	M	38	3	3	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	46292406	31675458.05
+GSM4071598	Treatment naïve MS patients, 56414a-CD14	56414a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	F	31	3	3.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	45805913	36891149.15
+GSM4071599	Treatment naïve MS patients, 56414a-CD4	56414a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	F	31	3	3.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	52863025	32650279.80
+GSM4071600	Treatment naïve MS patients, 56414a-CD8	56414a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	F	31	3	3.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	57817744	35062473.15
+GSM4071601	Treatment naïve MS patients, 56514a-CD14	56514a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	F	29	2	6	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	59891201	50754199.06
+GSM4071602	Treatment naïve MS patients, 56514a-CD4	56514a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	F	29	2	6	Illumina NovaSeq 6000	FALSE	NONE	FALSE	MISSING_FROM_NCBI_COUNTS	NA	49512530.88
+GSM4071603	Treatment naïve MS patients, 56514a-CD8	56514a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	F	29	2	6	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	64515426	38724081.16
+GSM4071604	Treatment naïve MS patients, 56914a-CD14	56914a	CD14+ monocytes	Multiple sclerosis (MS)	CIS	Yes	F	38	0	3.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	77579656	66129121.48
+GSM4071605	Treatment naïve MS patients, 56914a-CD4	56914a	CD4+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	38	0	3.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	72460241	45933814.68
+GSM4071606	Treatment naïve MS patients, 56914a-CD8	56914a	CD8+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	38	0	3.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	45063834	25704606.75
+GSM4071607	Treatment naïve MS patients, 57114a-CD14	57114a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	F	40	1	2	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	61879073	49152463.90
+GSM4071608	Treatment naïve MS patients, 57114a-CD4	57114a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	F	40	1	2	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	46057512	27188698.30
+GSM4071609	Treatment naïve MS patients, 57114a-CD8	57114a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	F	40	1	2	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	44399057	27639508.85
+GSM4071610	Treatment naïve MS patients, 57314a-CD14	57314a	CD14+ monocytes	Multiple sclerosis (MS)	CIS	Yes	M	48	1	1	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	60098056	50425817.13
+GSM4071611	Treatment naïve MS patients, 57314a-CD4	57314a	CD4+ T cells	Multiple sclerosis (MS)	CIS	Yes	M	48	1	1	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	57807359	39495379.06
+GSM4071612	Treatment naïve MS patients, 57314a-CD8	57314a	CD8+ T cells	Multiple sclerosis (MS)	CIS	Yes	M	48	1	1	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	60361593	43216442.80
+GSM4071613	Treatment naïve MS patients, 57414a-CD14	57414a	CD14+ monocytes	Multiple sclerosis (MS)	CIS	Yes	F	31	0	2.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	60457599	52228099.80
+GSM4071614	Treatment naïve MS patients, 57414a-CD4	57414a	CD4+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	31	0	2.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	55800071	37273379.48
+GSM4071615	Treatment naïve MS patients, 57414a-CD8	57414a	CD8+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	31	0	2.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	51581427	35497199.89
+GSM4071616	Treatment naïve MS patients, 57714a-CD14	57714a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	F	31	0	3.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	MARKER_PURITY_FAIL:marker_discordant_or_mixed (annotated=CD14+ monocytes, inferred=CD8+ T cells)	47166978	26997489.46
+GSM4071617	Treatment naïve MS patients, 57714a-CD4	57714a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	F	31	0	3.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	54210052	32767089.92
+GSM4071618	Treatment naïve MS patients, 57714a-CD8	57714a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	F	31	0	3.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	MARKER_PURITY_FAIL:marker_discordant_or_mixed (annotated=CD8+ T cells, inferred=CD14+ monocytes)	53500693	46437843.33
+GSM4071619	Treatment naïve MS patients, 57814a-CD14	57814a	CD14+ monocytes	Multiple sclerosis (MS)	PP	Yes	M	59	4	2.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:PP	51091594	40952346.37
+GSM4071620	Treatment naïve MS patients, 57814a-CD4	57814a	CD4+ T cells	Multiple sclerosis (MS)	PP	Yes	M	59	4	2.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:PP	47295310	27891571.84
+GSM4071621	Treatment naïve MS patients, 57814a-CD8	57814a	CD8+ T cells	Multiple sclerosis (MS)	PP	Yes	M	59	4	2.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:PP	56337404	37224607.72
+GSM4071622	Treatment naïve MS patients, 57915a-CD14	57915a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	F	44	7	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	43368360	36083447.56
+GSM4071623	Treatment naïve MS patients, 57915a-CD4	57915a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	F	44	7	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	34667144	24074329.77
+GSM4071624	Treatment naïve MS patients, 57915a-CD8	57915a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	F	44	7	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	41036168	29124146.18
+GSM4071625	Treatment naïve MS patients, 58015a-CD14	58015a	CD14+ monocytes	Multiple sclerosis (MS)	PP	Yes	M	54	13	3.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:PP	53298350	45159211.76
+GSM4071626	Treatment naïve MS patients, 58015a-CD4	58015a	CD4+ T cells	Multiple sclerosis (MS)	PP	Yes	M	54	13	3.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:PP	53199483	34269299.93
+GSM4071627	Treatment naïve MS patients, 58015a-CD8	58015a	CD8+ T cells	Multiple sclerosis (MS)	PP	Yes	M	54	13	3.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:PP	56355164	38848626.67
+GSM4071628	Treatment naïve MS patients, 58415a-CD14	58415a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	F	47	0	3	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	46367208	40625377.04
+GSM4071629	Treatment naïve MS patients, 58415a-CD4	58415a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	F	47	0	3	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	47656197	30971293.82
+GSM4071630	Treatment naïve MS patients, 58415a-CD8	58415a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	F	47	0	3	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	47441496	29246075.24
+GSM4071631	Treatment naïve MS patients, 58515a-CD14	58515a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	F	39	1	2	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	60276536	48275802.07
+GSM4071632	Treatment naïve MS patients, 58515a-CD4	58515a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	F	39	1	2	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	51449346	32234005.73
+GSM4071633	Treatment naïve MS patients, 58515a-CD8	58515a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	F	39	1	2	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	50514319	30477108.20
+GSM4071634	Treatment naïve MS patients, 58915a-CD14	58915a	CD14+ monocytes	Multiple sclerosis (MS)	CIS	Yes	M	28	0	1.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	64056925	53717820.69
+GSM4071635	Treatment naïve MS patients, 58915a-CD4	58915a	CD4+ T cells	Multiple sclerosis (MS)	CIS	Yes	M	28	0	1.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	66106580	43377015.04
+GSM4071636	Treatment naïve MS patients, 58915a-CD8	58915a	CD8+ T cells	Multiple sclerosis (MS)	CIS	Yes	M	28	0	1.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	42890756	30009436.46
+GSM4071637	Treatment naïve MS patients, 59015a-CD14	59015a	CD14+ monocytes	Multiple sclerosis (MS)	CIS	Yes	F	47	1	1	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	58487486	46102717.07
+GSM4071638	Treatment naïve MS patients, 59015a-CD4	59015a	CD4+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	47	1	1	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	58621858	34580336.10
+GSM4071639	Treatment naïve MS patients, 59015a-CD8	59015a	CD8+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	47	1	1	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	54742956	37624589.58
+GSM4071640	Treatment naïve MS patients, 59215a-CD14	59215a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	F	43	0	2	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	45346199	34505445.60
+GSM4071641	Treatment naïve MS patients, 59215a-CD4	59215a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	F	43	0	2	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	46155037	26698895.84
+GSM4071642	Treatment naïve MS patients, 59215a-CD8	59215a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	F	43	0	2	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	66686719	45824120.84
+GSM4071643	Treatment naïve MS patients, 59915a-CD14	59915a	CD14+ monocytes	Multiple sclerosis (MS)	PP	Yes	M	40	3	6	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:PP	47437259	39103674.30
+GSM4071644	Treatment naïve MS patients, 59915a-CD4	59915a	CD4+ T cells	Multiple sclerosis (MS)	PP	Yes	M	40	3	6	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:PP	42342165	27112935.57
+GSM4071645	Treatment naïve MS patients, 59915a-CD8	59915a	CD8+ T cells	Multiple sclerosis (MS)	PP	Yes	M	40	3	6	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:PP	41756897	27273089.69
+GSM4071646	Treatment naïve MS patients, 60615a-CD14	60615a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	M	41	4	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	44028669	35748577.38
+GSM4071647	Treatment naïve MS patients, 60615a-CD4	60615a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	M	41	4	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	47212168	28469342.06
+GSM4071648	Treatment naïve MS patients, 60615a-CD8	60615a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	M	41	4	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	42517328	28589009.52
+GSM4071649	Treatment naïve MS patients, 60815a-CD14	60815a	CD14+ monocytes	Multiple sclerosis (MS)	CIS	Yes	F	24	0	0	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	52790420	45475681.43
+GSM4071650	Treatment naïve MS patients, 60815a-CD4	60815a	CD4+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	24	0	0	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	53554797	32793052.77
+GSM4071651	Treatment naïve MS patients, 60815a-CD8	60815a	CD8+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	24	0	0	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	35411353	18538925.24
+GSM4071652	Treatment naïve MS patients, 61215a-CD14	61215a	CD14+ monocytes	Multiple sclerosis (MS)	CIS	Yes	F	26	1	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	42138032	35784699.24
+GSM4071653	Treatment naïve MS patients, 61215a-CD4	61215a	CD4+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	26	1	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	43069120	26007561.56
+GSM4071654	Treatment naïve MS patients, 61215a-CD8	61215a	CD8+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	26	1	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	37765858	22488410.31
+GSM4071655	Treatment naïve MS patients, 61415a-CD14	61415a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	M	33	0	3	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	40863595	33987719.18
+GSM4071656	Treatment naïve MS patients, 61415a-CD4	61415a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	M	33	0	3	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	45402794	30859769.12
+GSM4071657	Treatment naïve MS patients, 61415a-CD8	61415a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	M	33	0	3	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	50067209	33545936.50
+GSM4071658	Treatment naïve MS patients, 61515a-CD14	61515a	CD14+ monocytes	Multiple sclerosis (MS)	CIS	Yes	F	37	1	1	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	51789708	44753612.90
+GSM4071659	Treatment naïve MS patients, 61515a-CD4	61515a	CD4+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	37	1	1	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	49196879	28359324.47
+GSM4071660	Treatment naïve MS patients, 61515a-CD8	61515a	CD8+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	37	1	1	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	49347035	29968384.27
+GSM4071661	Treatment naïve MS patients, 62115a-CD14	62115a	CD14+ monocytes	Multiple sclerosis (MS)	CIS	Yes	F	43	0	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	58216902	48717291.78
+GSM4071662	Treatment naïve MS patients, 62115a-CD4	62115a	CD4+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	43	0	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	48254554	27703739.05
+GSM4071663	Treatment naïve MS patients, 62115a-CD8	62115a	CD8+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	43	0	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	54597363	31555555.78
+GSM4071664	Treatment naïve MS patients, 62315a-CD14	62315a	CD14+ monocytes	Multiple sclerosis (MS)	CIS	Yes	F	34	0	1	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	55562348	46187854.23
+GSM4071665	Treatment naïve MS patients, 62315a-CD4	62315a	CD4+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	34	0	1	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	53577926	33575904.18
+GSM4071666	Treatment naïve MS patients, 62315a-CD8	62315a	CD8+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	34	0	1	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	65320792	36346052.02
+GSM4071667	Treatment naïve MS patients, 63315a-CD14	63315a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	M	25	0	3	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	48526668	44126166.90
+GSM4071668	Treatment naïve MS patients, 63315a-CD4	63315a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	M	25	0	3	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	50253076	32459100.75
+GSM4071669	Treatment naïve MS patients, 63315a-CD8	63315a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	M	25	0	3	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	49561199	31006606.15
+GSM4071670	Treatment naïve MS patients, 63815a-CD14	63815a	CD14+ monocytes	Multiple sclerosis (MS)	PP	Yes	F	55	9	5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:PP	50659165	45009733.39
+GSM4071671	Treatment naïve MS patients, 63815a-CD4	63815a	CD4+ T cells	Multiple sclerosis (MS)	PP	Yes	F	55	9	5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:PP	44711330	31103312.12
+GSM4071672	Treatment naïve MS patients, 63815a-CD8	63815a	CD8+ T cells	Multiple sclerosis (MS)	PP	Yes	F	55	9	5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:PP	41101508	28132786.60
+GSM4071673	Treatment naïve MS patients, 64215a-CD14	64215a	CD14+ monocytes	Multiple sclerosis (MS)	CIS	Yes	M	36	0	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	71681853	54920046.50
+GSM4071674	Treatment naïve MS patients, 64215a-CD4	64215a	CD4+ T cells	Multiple sclerosis (MS)	CIS	Yes	M	36	0	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	46771663	30841904.55
+GSM4071675	Treatment naïve MS patients, 64215a-CD8	64215a	CD8+ T cells	Multiple sclerosis (MS)	CIS	Yes	M	36	0	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	66671872	44446491.61
+GSM4071676	Treatment naïve MS patients, 65015a-CD14	65015a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	M	44	7	6	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	57688878	46617006.10
+GSM4071677	Treatment naïve MS patients, 65015a-CD4	65015a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	M	44	7	6	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	49951327	30334331.18
+GSM4071678	Treatment naïve MS patients, 65015a-CD8	65015a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	M	44	7	6	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	51273902	30912305.22
+GSM4071679	Treatment naïve MS patients, 65415a-CD14	65415a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	M	32	0	5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	70699348	59219621.12
+GSM4071680	Treatment naïve MS patients, 65415a-CD4	65415a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	M	32	0	5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	53426619	30074492.63
+GSM4071681	Treatment naïve MS patients, 65415a-CD8	65415a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	M	32	0	5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	51114053	29454151.56
+GSM4071682	Treatment naïve MS patients, 65615a-CD14	65615a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	M	30	0	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	46242879	37029613.64
+GSM4071683	Treatment naïve MS patients, 65615a-CD4	65615a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	M	30	0	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	45034849	27236400.91
+GSM4071684	Treatment naïve MS patients, 65615a-CD8	65615a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	M	30	0	1.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	MISSING_FROM_NCBI_COUNTS	NA	35256355.45
+GSM4071685	Treatment naïve MS patients, 65715a-CD14	65715a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	M	23	4	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	40496324	34032416.98
+GSM4071686	Treatment naïve MS patients, 65715a-CD4	65715a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	M	23	4	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	55241031	35384836.51
+GSM4071687	Treatment naïve MS patients, 65715a-CD8	65715a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	M	23	4	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	49575106	31015229.65
+GSM4071688	Treatment naïve MS patients, 65815a-CD14	65815a	CD14+ monocytes	Multiple sclerosis (MS)	CIS	Yes	F	24	0	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	50326611	45241897.16
+GSM4071689	Treatment naïve MS patients, 65815a-CD4	65815a	CD4+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	24	0	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	62412478	41889588.89
+GSM4071690	Treatment naïve MS patients, 65815a-CD8	65815a	CD8+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	24	0	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	46961418	29312453.23
+GSM4071691	Treatment naïve MS patients, 66215a-CD14	66215a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	F	41	0	5.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	46959259	39091452.64
+GSM4071692	Treatment naïve MS patients, 66215a-CD4	66215a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	F	41	0	5.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	52474415	33128984.42
+GSM4071693	Treatment naïve MS patients, 66215a-CD8	66215a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	F	41	0	5.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	54825826	32235780.81
+GSM4071694	Treatment naïve MS patients, 66415a-CD14	66415a	CD14+ monocytes	Multiple sclerosis (MS)	CIS	Yes	F	32	12	1.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	47066539	40206761.09
+GSM4071695	Treatment naïve MS patients, 66415a-CD4	66415a	CD4+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	32	12	1.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	45906015	32620402.91
+GSM4071696	Treatment naïve MS patients, 66415a-CD8	66415a	CD8+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	32	12	1.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	57012686	35465973.38
+GSM4071697	Treatment naïve MS patients, 66915a-CD14	66915a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	M	32	1	1	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	52567371	45238909.05
+GSM4071698	Treatment naïve MS patients, 66915a-CD4	66915a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	M	32	1	1	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	59966897	38729868.09
+GSM4071699	Treatment naïve MS patients, 66915a-CD8	66915a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	M	32	1	1	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	81089059	46673111.05
+GSM4071700	Treatment naïve MS patients, 67415a-CD14	67415a	CD14+ monocytes	Multiple sclerosis (MS)	PP	Yes	M	66	11	6.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:PP	66511977	59200941.27
+GSM4071701	Treatment naïve MS patients, 67415a-CD4	67415a	CD4+ T cells	Multiple sclerosis (MS)	PP	Yes	M	66	11	6.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:PP	50412893	32813064.41
+GSM4071702	Treatment naïve MS patients, 67415a-CD8	67415a	CD8+ T cells	Multiple sclerosis (MS)	PP	Yes	M	66	11	6.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:PP	42084287	28950373.97
+GSM4071703	Treatment naïve MS patients, 67515a-CD14	67515a	CD14+ monocytes	Multiple sclerosis (MS)	CIS	Yes	F	37	1	4	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	53336594	45798767.90
+GSM4071704	Treatment naïve MS patients, 67515a-CD4	67515a	CD4+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	37	1	4	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	57868128	37841824.61
+GSM4071705	Treatment naïve MS patients, 67515a-CD8	67515a	CD8+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	37	1	4	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	36135881	23050190.65
+GSM4071706	Treatment naïve MS patients, 67815a-CD14	67815a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	M	36	3	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	66016618	52583343.28
+GSM4071707	Treatment naïve MS patients, 67815a-CD4	67815a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	M	36	3	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	54005413	34090356.60
+GSM4071708	Treatment naïve MS patients, 67815a-CD8	67815a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	M	36	3	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	41071667	23626778.47
+GSM4071709	Treatment naïve MS patients, 68116a-CD14	68116a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	F	38	1	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	44128068	40284531.82
+GSM4071710	Treatment naïve MS patients, 68116a-CD4	68116a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	F	38	1	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	52060388	34821318.74
+GSM4071711	Treatment naïve MS patients, 68116a-CD8	68116a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	F	38	1	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	45686593	28146448.79
+GSM4071712	Treatment naïve MS patients, 69016a-CD14	69016a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	M	35	1	2.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	57114896	45659072.98
+GSM4071713	Treatment naïve MS patients, 69016a-CD8-	69016a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	M	35	1	2.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	MARKER_PURITY_FAIL:marker_discordant_or_mixed (annotated=CD8+ T cells, inferred=CD4+ T cells)	56867985	37931892.17
+GSM4071714	Treatment naïve MS patients, 69016a-CD8plus	69016a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	M	35	1	2.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	MISSING_FROM_NCBI_COUNTS	NA	41209052.41
+GSM4071715	Treatment naïve MS patients, 69316a-CD14	69316a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	M	29	1	0	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	50169427	41397838.70
+GSM4071716	Treatment naïve MS patients, 69316a-CD4	69316a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	M	29	1	0	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	62989799	39266099.18
+GSM4071717	Treatment naïve MS patients, 69316a-CD8	69316a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	M	29	1	0	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	65816344	42377197.40
+GSM4071718	Treatment naïve MS patients, 69516a-CD14	69516a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	F	28	0	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	80874960	68729833.44
+GSM4071719	Treatment naïve MS patients, 69516a-CD4	69516a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	F	28	0	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	49392843	37007248.25
+GSM4071720	Treatment naïve MS patients, 69516a-CD8	69516a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	F	28	0	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	50908455	28751577.61
+GSM4071721	Treatment naïve MS patients, 69716a-CD14	69716a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	F	35	5	3	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	64441293	52592479.04
+GSM4071722	Treatment naïve MS patients, 69716a-CD4	69716a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	F	35	5	3	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	49143399	34060137.40
+GSM4071723	Treatment naïve MS patients, 69716a-CD8	69716a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	F	35	5	3	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	51763065	34370579.84
+GSM4071724	Treatment naïve MS patients, 70216a-CD14	70216a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	M	39	1	3.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	60705232	49575241.72
+GSM4071725	Treatment naïve MS patients, 70216a-CD4	70216a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	M	39	1	3.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	66809471	41835826.36
+GSM4071726	Treatment naïve MS patients, 70216a-CD8	70216a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	M	39	1	3.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	59391080	39635027.75
+GSM4071727	Treatment naïve MS patients, 70616a-CD14	70616a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	F	43	3	4	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	51020004	41394443.40
+GSM4071728	Treatment naïve MS patients, 70616a-CD4	70616a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	F	43	3	4	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	47003875	29106738.12
+GSM4071729	Treatment naïve MS patients, 70616a-CD8	70616a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	F	43	3	4	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	44421156	28062419.09
+GSM4071730	Treatment naïve MS patients, 70916a-CD14	70916a	CD14+ monocytes	Multiple sclerosis (MS)	CIS	Yes	F	35	0	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	57182891	47691848.49
+GSM4071731	Treatment naïve MS patients, 70916a-CD4	70916a	CD4+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	35	0	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	49686770	31004397.98
+GSM4071732	Treatment naïve MS patients, 70916a-CD8	70916a	CD8+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	35	0	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	51445864	34434187.13
+GSM4071733	Treatment naïve MS patients, 71016a-CD14	71016a	CD14+ monocytes	Multiple sclerosis (MS)	CIS	Yes	F	29	1	1.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	56029886	49765458.47
+GSM4071734	Treatment naïve MS patients, 71016a-CD4	71016a	CD4+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	29	1	1.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	47733868	29687917.04
+GSM4071735	Treatment naïve MS patients, 71016a-CD8	71016a	CD8+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	29	1	1.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	48597391	32812376.53
+GSM4071736	Treatment naïve MS patients, 71416a-CD14	71416a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	F	27	1	1	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	71537487	61647543.05
+GSM4071737	Treatment naïve MS patients, 71416a-CD4	71416a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	F	27	1	1	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	56682067	36894067.28
+GSM4071738	Treatment naïve MS patients, 71416a-CD8	71416a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	F	27	1	1	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	47991312	28955847.91
+GSM4071739	Treatment naïve MS patients, 71616a-CD14	71616a	CD14+ monocytes	Multiple sclerosis (MS)	CIS	Yes	M	40	0	2.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	49800496	44035731.20
+GSM4071740	Treatment naïve MS patients, 71616a-CD4	71616a	CD4+ T cells	Multiple sclerosis (MS)	CIS	Yes	M	40	0	2.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	50211030	35790979.77
+GSM4071741	Treatment naïve MS patients, 71616a-CD8	71616a	CD8+ T cells	Multiple sclerosis (MS)	CIS	Yes	M	40	0	2.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	52500399	33720812.58
+GSM4071742	Treatment naïve MS patients, 71916a-CD14	71916a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	F	29	1	2.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	71334914	63385113.22
+GSM4071743	Treatment naïve MS patients, 71916a-CD4	71916a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	F	29	1	2.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	47500837	31945824.96
+GSM4071744	Treatment naïve MS patients, 71916a-CD8	71916a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	F	29	1	2.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	46227723	30537954.72
+GSM4071745	Treatment naïve MS patients, 72116a-CD14	72116a	CD14+ monocytes	Multiple sclerosis (MS)	PP	Yes	M	45	5	4	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:PP	56108133	45216957.82
+GSM4071746	Treatment naïve MS patients, 72116a-CD4	72116a	CD4+ T cells	Multiple sclerosis (MS)	PP	Yes	M	45	5	4	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:PP	50072673	32630717.24
+GSM4071747	Treatment naïve MS patients, 72116a-CD8	72116a	CD8+ T cells	Multiple sclerosis (MS)	PP	Yes	M	45	5	4	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:PP	58950788	39884849.62
+GSM4071748	Treatment naïve MS patients, 72516a-CD14	72516a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	M	29	0	4.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	56781446	49464177.25
+GSM4071749	Treatment naïve MS patients, 72516a-CD4	72516a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	M	29	0	4.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	53073993	35631791.39
+GSM4071750	Treatment naïve MS patients, 72516a-CD8	72516a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	M	29	0	4.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	52603415	34503168.80
+GSM4071751	Treatment naïve MS patients, 73216a-CD14	73216a	CD14+ monocytes	Multiple sclerosis (MS)	CIS	Yes	F	37	0	2.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	55472940	49476231.80
+GSM4071752	Treatment naïve MS patients, 73216a-CD4	73216a	CD4+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	37	0	2.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	59068093	37512538.73
+GSM4071753	Treatment naïve MS patients, 73216a-CD8	73216a	CD8+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	37	0	2.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	56364478	41228824.92
+GSM4071754	Treatment naïve MS patients, 73416a-CD14	73416a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	F	21	0	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	48721292	42666760.15
+GSM4071755	Treatment naïve MS patients, 73416a-CD4	73416a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	F	21	0	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	44919562	32641368.09
+GSM4071756	Treatment naïve MS patients, 73416a-CD8	73416a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	F	21	0	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	48630883	33542045.84
+GSM4071757	Treatment naïve MS patients, 73916a-CD14	73916a	CD14+ monocytes	Multiple sclerosis (MS)	CIS	Yes	F	36	0	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	46453196	39386885.08
+GSM4071758	Treatment naïve MS patients, 73916a-CD4	73916a	CD4+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	36	0	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	67013617	45360933.41
+GSM4071759	Treatment naïve MS patients, 73916a-CD8	73916a	CD8+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	36	0	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	50448570	30964239.11
+GSM4071760	Treatment naïve MS patients, 74116a-CD14	74116a	CD14+ monocytes	Multiple sclerosis (MS)	CIS	Yes	F	32	0	1	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	50683619	42913136.67
+GSM4071761	Treatment naïve MS patients, 74116a-CD4	74116a	CD4+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	32	0	1	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	48726864	31633609.77
+GSM4071762	Treatment naïve MS patients, 74116a-CD8	74116a	CD8+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	32	0	1	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	47989777	29800836.35
+GSM4071763	Treatment naïve MS patients, 74216a-CD14	74216a	CD14+ monocytes	Multiple sclerosis (MS)	CIS	Yes	F	37	0	1	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	48616507	40335816.75
+GSM4071764	Treatment naïve MS patients, 74216a-CD4	74216a	CD4+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	37	0	1	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	56096003	34348760.78
+GSM4071765	Treatment naïve MS patients, 74216a-CD8	74216a	CD8+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	37	0	1	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	51317855	28853608.00
+GSM4071766	Treatment naïve MS patients, 75016a-CD14	75016a	CD14+ monocytes	Multiple sclerosis (MS)	RIS	Yes	M	49	0	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:RIS	59125801	49145888.22
+GSM4071767	Treatment naïve MS patients, 75016a-CD4	75016a	CD4+ T cells	Multiple sclerosis (MS)	RIS	Yes	M	49	0	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:RIS	44672386	28961017.96
+GSM4071768	Treatment naïve MS patients, 75016a-CD8	75016a	CD8+ T cells	Multiple sclerosis (MS)	RIS	Yes	M	49	0	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:RIS	64829722	40381450.28
+GSM4071769	Treatment naïve MS patients, 75216a-CD14	75216a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	F	32	1	1.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	MARKER_PURITY_FAIL:marker_discordant_or_mixed (annotated=CD14+ monocytes, inferred=CD4+ T cells)	52183581	32544813.94
+GSM4071770	Treatment naïve MS patients, 75216a-CD4	75216a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	F	32	1	1.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	MARKER_PURITY_FAIL:monocyte_contamination (CD14/CD3E=2.82)	49482430	36326551.15
+GSM4071771	Treatment naïve MS patients, 75216a-CD8	75216a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	F	32	1	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	46971564	27453127.31
+GSM4071772	Treatment naïve MS patients, 75416a-CD14	75416a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	F	33	2	1	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	51940394	42916986.88
+GSM4071773	Treatment naïve MS patients, 75416a-CD4	75416a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	F	33	2	1	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	57138403	34074549.69
+GSM4071774	Treatment naïve MS patients, 75416a-CD8	75416a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	F	33	2	1	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	54139461	33727512.60
+GSM4071775	Treatment naïve MS patients, 75616a-CD14	75616a	CD14+ monocytes	Multiple sclerosis (MS)	CIS	Yes	F	25	0	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	58035494	48429069.08
+GSM4071776	Treatment naïve MS patients, 75616a-CD4	75616a	CD4+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	25	0	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	47738623	29783221.95
+GSM4071777	Treatment naïve MS patients, 75616a-CD8	75616a	CD8+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	25	0	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	55673657	33965834.72
+GSM4071778	Treatment naïve MS patients, 75816a-CD14	75816a	CD14+ monocytes	Multiple sclerosis (MS)	CIS	Yes	F	31	0	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	56173643	46078188.65
+GSM4071779	Treatment naïve MS patients, 75816a-CD4	75816a	CD4+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	31	0	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	51203253	31386126.73
+GSM4071780	Treatment naïve MS patients, 75816a-CD8	75816a	CD8+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	31	0	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	45129377	28518329.05
+GSM4071781	Treatment naïve MS patients, 76016a-CD14	76016a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	M	24	0	1	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	54823368	43625204.05
+GSM4071782	Treatment naïve MS patients, 76016a-CD4	76016a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	M	24	0	1	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	49155229	30951699.01
+GSM4071783	Treatment naïve MS patients, 76016a-CD8	76016a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	M	24	0	1	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	81415622	46971941.88
+GSM4071784	Treatment naïve MS patients, 76116a-CD14	76116a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	F	44	0	0	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	49618445	41158696.59
+GSM4071785	Treatment naïve MS patients, 76116a-CD4	76116a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	F	44	0	0	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	52386402	31099006.02
+GSM4071786	Treatment naïve MS patients, 76116a-CD8	76116a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	F	44	0	0	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	56094548	34259995.68
+GSM4071787	Treatment naïve MS patients, 77616a-CD14	77616a	CD14+ monocytes	Multiple sclerosis (MS)	CIS	Yes	F	33	0	1.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	59230424	49013224.97
+GSM4071788	Treatment naïve MS patients, 77616a-CD4	77616a	CD4+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	33	0	1.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	48369147	32582738.74
+GSM4071789	Treatment naïve MS patients, 77616a-CD8	77616a	CD8+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	33	0	1.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	45398598	28873902.12
+GSM4071790	Treatment naïve MS patients, 78417a-CD14	78417a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	M	27	1	1	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	60634075	51913809.60
+GSM4071791	Treatment naïve MS patients, 78417a-CD4	78417a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	M	27	1	1	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	49078366	32355780.24
+GSM4071792	Treatment naïve MS patients, 78417a-CD8	78417a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	M	27	1	1	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	58963271	36983076.53
+GSM4071793	Treatment naïve MS patients, 78617a-CD14	78617a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	F	NA	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	60652167	49846225.94
+GSM4071794	Treatment naïve MS patients, 78617a-CD4	78617a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	F	NA	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	47611298	31128556.58
+GSM4071795	Treatment naïve MS patients, 78617a-CD8	78617a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	F	NA	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	40888193	26677911.48
+GSM4071796	Treatment naïve MS patients, 78817a-CD14	78817a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	M	36	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	66933970	54235977.33
+GSM4071797	Treatment naïve MS patients, 78817a-CD4	78817a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	M	36	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	52079171	33328451.28
+GSM4071798	Treatment naïve MS patients, 78817a-CD8	78817a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	M	36	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	47493138	29643201.47
+GSM4071799	Treatment naïve MS patients, 78917a-CD14	78917a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	F	24	1	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	53765278	44981526.26
+GSM4071800	Treatment naïve MS patients, 78917a-CD4	78917a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	F	24	1	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	51260142	15293895.02
+GSM4071801	Treatment naïve MS patients, 78917a-CD8	78917a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	F	24	1	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	47619042	31796835.33
+GSM4071802	Treatment naïve MS patients, 79017a-CD14	79017a	CD14+ monocytes	Multiple sclerosis (MS)	CIS	Yes	F	33	0	1	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	56514941	51322172.36
+GSM4071803	Treatment naïve MS patients, 79017a-CD4	79017a	CD4+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	33	0	1	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS;MISSING_FROM_NCBI_COUNTS	NA	37517441.22
+GSM4071804	Treatment naïve MS patients, 79017a-CD8	79017a	CD8+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	33	0	1	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	39606543	25690518.41
+GSM4071805	Treatment naïve MS patients, 79317a-CD14	79317a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	F	36	1	3	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	51072692	44739547.26
+GSM4071806	Treatment naïve MS patients, 79317a-CD4	79317a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	F	36	1	3	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	53609922	33531830.65
+GSM4071807	Treatment naïve MS patients, 79317a-CD8	79317a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	F	36	1	3	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	40218929	25615910.34
+GSM4071808	Treatment naïve MS patients, 79617a-CD14	79617a	CD14+ monocytes	Multiple sclerosis (MS)	CIS	Yes	F	29	0	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	56560189	49761182.30
+GSM4071809	Treatment naïve MS patients, 79617a-CD4	79617a	CD4+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	29	0	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	52417695	31116482.56
+GSM4071810	Treatment naïve MS patients, 79617a-CD8	79617a	CD8+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	29	0	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	47344604	32376304.44
+GSM4071811	Treatment naïve MS patients, 79717a-CD14	79717a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	M	36	0	2	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	51777827	46755698.73
+GSM4071812	Treatment naïve MS patients, 79717a-CD4	79717a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	M	36	0	2	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	50512323	34254098.17
+GSM4071813	Treatment naïve MS patients, 79717a-CD8	79717a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	M	36	0	2	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	58715962	37774459.15
+GSM4071814	Treatment naïve MS patients, 80017a-CD14	80017a	CD14+ monocytes	Multiple sclerosis (MS)	CIS	Yes	F	32	0	1.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	75311645	63694398.31
+GSM4071815	Treatment naïve MS patients, 80017a-CD4	80017a	CD4+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	32	0	1.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	56676809	33470243.77
+GSM4071816	Treatment naïve MS patients, 80017a-CD8	80017a	CD8+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	32	0	1.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	47215056	26848612.25
+GSM4071817	Treatment naïve MS patients, 80217a-CD14	80217a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	M	42	19	3	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	53308739	43327419.70
+GSM4071818	Treatment naïve MS patients, 80217a-CD4	80217a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	M	42	19	3	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	40623039	24364844.63
+GSM4071819	Treatment naïve MS patients, 80217a-CD8	80217a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	M	42	19	3	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	34396998	24501651.35
+GSM4071820	Treatment naïve MS patients, 80317a-CD14	80317a	CD14+ monocytes	Multiple sclerosis (MS)	PP	Yes	F	55	4	4	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:PP	62384089	50027758.18
+GSM4071821	Treatment naïve MS patients, 80317a-CD4	80317a	CD4+ T cells	Multiple sclerosis (MS)	PP	Yes	F	55	4	4	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:PP	41874087	26241947.72
+GSM4071822	Treatment naïve MS patients, 80317a-CD8	80317a	CD8+ T cells	Multiple sclerosis (MS)	PP	Yes	F	55	4	4	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:PP	53903594	35315153.02
+GSM4071823	Treatment naïve MS patients, 80417a-CD14	80417a	CD14+ monocytes	Multiple sclerosis (MS)	PP	Yes	F	59	NA	3.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:PP	48960081	40038934.68
+GSM4071824	Treatment naïve MS patients, 80417a-CD4	80417a	CD4+ T cells	Multiple sclerosis (MS)	PP	Yes	F	59	NA	3.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:PP	50562086	30317902.39
+GSM4071825	Treatment naïve MS patients, 80417a-CD8	80417a	CD8+ T cells	Multiple sclerosis (MS)	PP	Yes	F	59	NA	3.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:PP	51288675	34953098.94
+GSM4071826	Treatment naïve MS patients, 80617a-CD14	80617a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	F	44	0	0	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	31656917	25370285.90
+GSM4071827	Treatment naïve MS patients, 80617a-CD4	80617a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	F	44	0	0	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	39431704	27557356.64
+GSM4071828	Treatment naïve MS patients, 80617a-CD8	80617a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	F	44	0	0	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	50464162	28460817.72
+GSM4071829	Treatment naïve MS patients, 80917a-CD14	80917a	CD14+ monocytes	Multiple sclerosis (MS)	Unknown	Yes	F	NA	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:Unknown	56005031	45457624.28
+GSM4071830	Treatment naïve MS patients, 80917a-CD4	80917a	CD4+ T cells	Multiple sclerosis (MS)	Unknown	Yes	F	NA	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:Unknown	52258418	33173834.49
+GSM4071831	Treatment naïve MS patients, 80917a-CD8	80917a	CD8+ T cells	Multiple sclerosis (MS)	Unknown	Yes	F	NA	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:Unknown	53651065	37083015.85
+GSM4071832	Treatment naïve MS patients, 81017a-CD14	81017a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	M	40	7	2.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	51722298	42361450.88
+GSM4071833	Treatment naïve MS patients, 81017a-CD4	81017a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	M	40	7	2.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	38917349	23611674.06
+GSM4071834	Treatment naïve MS patients, 81917a-CD14	81917a	CD14+ monocytes	Multiple sclerosis (MS)	CIS	Yes	M	19	0	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	50107627	42512521.79
+GSM4071835	Treatment naïve MS patients, 81917a-CD4	81917a	CD4+ T cells	Multiple sclerosis (MS)	CIS	Yes	M	19	0	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	55039479	35822684.26
+GSM4071836	Treatment naïve MS patients, 81917a-CD8	81917a	CD8+ T cells	Multiple sclerosis (MS)	CIS	Yes	M	19	0	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	38822974	24012387.28
+GSM4071837	Treatment naïve MS patients, 82317a-CD14	82317a	CD14+ monocytes	Multiple sclerosis (MS)	PP	Yes	M	44	8	3.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:PP	62684330	55621265.38
+GSM4071838	Treatment naïve MS patients, 82317a-CD4	82317a	CD4+ T cells	Multiple sclerosis (MS)	PP	Yes	M	44	8	3.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:PP	67818705	47972291.44
+GSM4071839	Treatment naïve MS patients, 82317a-CD8	82317a	CD8+ T cells	Multiple sclerosis (MS)	PP	Yes	M	44	8	3.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:PP	57004284	38014214.06
+GSM4071840	Treatment naïve MS patients, 82417a-CD14	82417a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	F	48	2	2	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	60225022	49376793.66
+GSM4071841	Treatment naïve MS patients, 82417a-CD4	82417a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	F	48	2	2	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	47466843	32202624.70
+GSM4071842	Treatment naïve MS patients, 82417a-CD8	82417a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	F	48	2	2	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	32612943	19343859.32
+GSM4071843	Healthy controls, 82817a-CD14	82817a	CD14+ monocytes	Healthy control	NA	NA	F	43	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	43909644	36664672.93
+GSM4071844	Healthy controls, 82817a-CD4	82817a	CD4+ T cells	Healthy control	NA	NA	F	43	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	33545596	20776020.69
+GSM4071845	Healthy controls, 82817a-CD8	82817a	CD8+ T cells	Healthy control	NA	NA	F	43	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	35752874	21373947.23
+GSM4071846	Treatment naïve MS patients, 82917a-CD14	82917a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	M	29	2	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	40212870	36789550.32
+GSM4071847	Treatment naïve MS patients, 82917a-CD4	82917a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	M	29	2	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	40318721	25250583.25
+GSM4071848	Treatment naïve MS patients, 82917a-CD8	82917a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	M	29	2	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	51148490	31414924.99
+GSM4071849	Healthy controls, 83117a-CD14	83117a	CD14+ monocytes	Healthy control	NA	NA	M	32	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	30840932	25260588.05
+GSM4071850	Healthy controls, 83117a-CD4	83117a	CD4+ T cells	Healthy control	NA	NA	M	32	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	41065909	25419176.35
+GSM4071851	Healthy controls, 83117a-CD8	83117a	CD8+ T cells	Healthy control	NA	NA	M	32	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	44654687	30718240.38
+GSM4071852	Healthy controls, 83217a-CD14	83217a	CD14+ monocytes	Healthy control	NA	NA	M	48	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	50399220	43631263.79
+GSM4071853	Healthy controls, 83217a-CD4	83217a	CD4+ T cells	Healthy control	NA	NA	M	48	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	48662475	31645357.31
+GSM4071854	Healthy controls, 83217a-CD8	83217a	CD8+ T cells	Healthy control	NA	NA	M	48	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	48160298	31354685.59
+GSM4071855	Healthy controls, 83317a-CD14	83317a	CD14+ monocytes	Healthy control	NA	NA	F	31	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	54833905	47091208.95
+GSM4071856	Healthy controls, 83317a-CD4	83317a	CD4+ T cells	Healthy control	NA	NA	F	31	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	51425939	30038423.88
+GSM4071857	Healthy controls, 83317a-CD8	83317a	CD8+ T cells	Healthy control	NA	NA	F	31	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	50775162	28861366.34
+GSM4071858	Healthy controls, 83417a-CD14	83417a	CD14+ monocytes	Healthy control	NA	NA	F	23	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	53934904	45253042.50
+GSM4071859	Healthy controls, 83417a-CD4	83417a	CD4+ T cells	Healthy control	NA	NA	F	23	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	FALSE	MISSING_FROM_NCBI_COUNTS	NA	26414366.17
+GSM4071860	Healthy controls, 83417a-CD8	83417a	CD8+ T cells	Healthy control	NA	NA	F	23	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	44367780	29018699.85
+GSM4071861	Treatment naïve MS patients, 83517a-CD14	83517a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	M	35	0	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	50688390	43379711.18
+GSM4071862	Treatment naïve MS patients, 83517a-CD4	83517a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	M	35	0	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	55442421	35963649.89
+GSM4071863	Treatment naïve MS patients, 83517a-CD8	83517a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	M	35	0	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	65337955	44747752.33
+GSM4071864	Treatment naïve MS patients, 84017a-CD14	84017a	CD14+ monocytes	Multiple sclerosis (MS)	PP	Yes	M	61	1	5.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:PP	52705311	44447929.78
+GSM4071865	Treatment naïve MS patients, 84017a-CD4	84017a	CD4+ T cells	Multiple sclerosis (MS)	PP	Yes	M	61	1	5.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:PP	54334805	33306252.46
+GSM4071866	Treatment naïve MS patients, 84017a-CD8	84017a	CD8+ T cells	Multiple sclerosis (MS)	PP	Yes	M	61	1	5.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:PP;MISSING_FROM_NCBI_COUNTS	NA	27608315.72
+GSM4071867	Healthy controls, 84117a-CD14	84117a	CD14+ monocytes	Healthy control	NA	NA	M	35	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	56996422	48355956.61
+GSM4071868	Healthy controls, 84117a-CD4	84117a	CD4+ T cells	Healthy control	NA	NA	M	35	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	50332552	29700014.53
+GSM4071869	Healthy controls, 84117a-CD8	84117a	CD8+ T cells	Healthy control	NA	NA	M	35	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	56490448	39725007.68
+GSM4071870	Healthy controls, 84217a-CD14	84217a	CD14+ monocytes	Healthy control	NA	NA	F	24	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	55708875	45824774.68
+GSM4071871	Healthy controls, 84217a-CD4	84217a	CD4+ T cells	Healthy control	NA	NA	F	24	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	60951039	41505329.33
+GSM4071872	Healthy controls, 84217a-CD8	84217a	CD8+ T cells	Healthy control	NA	NA	F	24	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	52424284	31749730.47
+GSM4071873	Treatment naïve MS patients, 84317a-CD14	84317a	CD14+ monocytes	Multiple sclerosis (MS)	CIS	Yes	F	38	1	3.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	57998379	49489702.51
+GSM4071874	Treatment naïve MS patients, 84317a-CD4	84317a	CD4+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	38	1	3.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	49347643	30374183.38
+GSM4071875	Treatment naïve MS patients, 84317a-CD8	84317a	CD8+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	38	1	3.5	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	52750112	28314279.95
+GSM4071876	Treatment naïve MS patients, 84517a-CD14	84517a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	M	21	0	4	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	58995667	48972153.42
+GSM4071877	Treatment naïve MS patients, 84517a-CD4	84517a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	M	21	0	4	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	41051083	27476604.44
+GSM4071878	Treatment naïve MS patients, 84517a-CD8	84517a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	M	21	0	4	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	56917994	40136880.91
+GSM4071879	Healthy controls, 84617a-CD14	84617a	CD14+ monocytes	Healthy control	NA	NA	M	23	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	49207678	41086963.17
+GSM4071880	Healthy controls, 84617a-CD4	84617a	CD4+ T cells	Healthy control	NA	NA	M	23	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	47670323	29971404.41
+GSM4071881	Healthy controls, 84617a-CD8	84617a	CD8+ T cells	Healthy control	NA	NA	M	23	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	48698652	30983925.49
+GSM4071882	Healthy controls, 84717a-CD14	84717a	CD14+ monocytes	Healthy control	NA	NA	F	32	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	43384864	37343761.21
+GSM4071883	Healthy controls, 84717a-CD4	84717a	CD4+ T cells	Healthy control	NA	NA	F	32	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	38262821	25074947.34
+GSM4071884	Healthy controls, 84717a-CD8	84717a	CD8+ T cells	Healthy control	NA	NA	F	32	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	46867410	31168873.51
+GSM4071885	Healthy controls, 84817a-CD14	84817a	CD14+ monocytes	Healthy control	NA	NA	M	23	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	55804808	47372792.34
+GSM4071886	Healthy controls, 84817a-CD4	84817a	CD4+ T cells	Healthy control	NA	NA	M	23	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	36786989	24207353.12
+GSM4071887	Healthy controls, 84817a-CD8	84817a	CD8+ T cells	Healthy control	NA	NA	M	23	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	46146432	29267950.21
+GSM4071888	Healthy controls, 84917a-CD14	84917a	CD14+ monocytes	Healthy control	NA	NA	F	26	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	FALSE	MARKER_PURITY_FAIL:marker_discordant_or_mixed (annotated=CD14+ monocytes, inferred=CD4+ T cells)	52047585	32723992.24
+GSM4071889	Healthy controls, 84917a-CD4	84917a	CD4+ T cells	Healthy control	NA	NA	F	26	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	FALSE	MARKER_PURITY_FAIL:marker_discordant_or_mixed (annotated=CD4+ T cells, inferred=CD14+ monocytes)	44736285	36932975.98
+GSM4071890	Healthy controls, 84917a-CD8	84917a	CD8+ T cells	Healthy control	NA	NA	F	26	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	49370906	30836429.95
+GSM4071891	Healthy controls, 85117a-CD14	85117a	CD14+ monocytes	Healthy control	NA	NA	F	26	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	57839733	48833814.09
+GSM4071892	Healthy controls, 85117a-CD4	85117a	CD4+ T cells	Healthy control	NA	NA	F	26	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	63114561	40059283.60
+GSM4071893	Healthy controls, 85117a-CD8	85117a	CD8+ T cells	Healthy control	NA	NA	F	26	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	38697622	23734824.14
+GSM4071894	Treatment naïve MS patients, 85217a-CD14	85217a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	F	29	2	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	52093114	43959603.36
+GSM4071895	Treatment naïve MS patients, 85217a-CD4	85217a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	F	29	2	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	53153170	30308285.16
+GSM4071896	Treatment naïve MS patients, 85217a-CD8	85217a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	F	29	2	1.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	47736852	27646969.87
+GSM4071897	Healthy controls, 85317a-CD14	85317a	CD14+ monocytes	Healthy control	NA	NA	M	32	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	58447524	50701083.43
+GSM4071898	Healthy controls, 85317a-CD4	85317a	CD4+ T cells	Healthy control	NA	NA	M	32	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	45711168	27827358.61
+GSM4071899	Healthy controls, 85317a-CD8	85317a	CD8+ T cells	Healthy control	NA	NA	M	32	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	55065313	39349559.80
+GSM4071900	Treatment naïve MS patients, 85517a-CD14	85517a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	F	32	0	2.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	46402322	40684476.25
+GSM4071901	Treatment naïve MS patients, 85517a-CD4	85517a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	F	32	0	2.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	45932832	31097674.98
+GSM4071902	Treatment naïve MS patients, 85517a-CD8	85517a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	F	32	0	2.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	50744955	34521684.22
+GSM4071903	Treatment naïve MS patients, 85617a-CD14	85617a	CD14+ monocytes	Multiple sclerosis (MS)	CIS	Yes	F	58	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	39305383	35003867.69
+GSM4071904	Treatment naïve MS patients, 85617a-CD4	85617a	CD4+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	58	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	49478697	29743558.99
+GSM4071905	Treatment naïve MS patients, 85617a-CD8	85617a	CD8+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	58	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	48472645	37024301.84
+GSM4071906	Treatment naïve MS patients, 85917a-CD14	85917a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	M	37	0	3.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	42773693	37153077.46
+GSM4071907	Treatment naïve MS patients, 85917a-CD4	85917a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	M	37	0	3.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	44992289	28801791.10
+GSM4071908	Treatment naïve MS patients, 85917a-CD8	85917a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	M	37	0	3.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	65922026	45385958.16
+GSM4071909	Healthy controls, 86117a-CD14	86117a	CD14+ monocytes	Healthy control	NA	NA	M	24	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	51607657	44342146.11
+GSM4071910	Healthy controls, 86117a-CD4	86117a	CD4+ T cells	Healthy control	NA	NA	M	24	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	42721394	27289416.51
+GSM4071911	Healthy controls, 86117a-CD8	86117a	CD8+ T cells	Healthy control	NA	NA	M	24	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	42818945	23871106.99
+GSM4071912	Healthy controls, 86217a-CD14	86217a	CD14+ monocytes	Healthy control	NA	NA	F	25	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	40225618	36016289.22
+GSM4071913	Healthy controls, 86217a-CD4	86217a	CD4+ T cells	Healthy control	NA	NA	F	25	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	52381296	34578155.65
+GSM4071914	Healthy controls, 86217a-CD8	86217a	CD8+ T cells	Healthy control	NA	NA	F	25	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	48337902	29667411.47
+GSM4071915	Healthy controls, 86417a-CD14	86417a	CD14+ monocytes	Healthy control	NA	NA	F	26	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	38264373	34223852.48
+GSM4071916	Healthy controls, 86417a-CD4	86417a	CD4+ T cells	Healthy control	NA	NA	F	26	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	47940637	31926793.27
+GSM4071917	Healthy controls, 86417a-CD8	86417a	CD8+ T cells	Healthy control	NA	NA	F	26	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	38885231	26087190.39
+GSM4071918	Treatment naïve MS patients, 86517a-CD14	86517a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	F	32	1	1	Illumina NovaSeq 6000	FALSE	NONE	FALSE	MISSING_FROM_NCBI_COUNTS	NA	48592587.22
+GSM4071919	Treatment naïve MS patients, 86517a-CD4	86517a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	F	32	1	1	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	39096882	24876210.60
+GSM4071920	Treatment naïve MS patients, 86517a-CD8	86517a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	F	32	1	1	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	42441317	28037786.50
+GSM4071921	Healthy controls, 86617a-CD14	86617a	CD14+ monocytes	Healthy control	NA	NA	F	29	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	47051382	38134647.85
+GSM4071922	Healthy controls, 86617a-CD4	86617a	CD4+ T cells	Healthy control	NA	NA	F	29	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	FALSE	MISSING_FROM_NCBI_COUNTS	NA	32443203.87
+GSM4071923	Healthy controls, 86617a-CD8	86617a	CD8+ T cells	Healthy control	NA	NA	F	29	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	43908211	27468517.43
+GSM4071924	Healthy controls, 86717a-CD14	86717a	CD14+ monocytes	Healthy control	NA	NA	M	37	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	55961138	46524179.04
+GSM4071925	Healthy controls, 86717a-CD4	86717a	CD4+ T cells	Healthy control	NA	NA	M	37	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	36798156	25160687.92
+GSM4071926	Healthy controls, 86717a-CD8	86717a	CD8+ T cells	Healthy control	NA	NA	M	37	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	44951687	28290153.83
+GSM4071927	Treatment naïve MS patients, 87017a-CD14	87017a	CD14+ monocytes	Multiple sclerosis (MS)	CIS	Yes	F	36	0	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	42018082	35688010.09
+GSM4071928	Treatment naïve MS patients, 87017a-CD4	87017a	CD4+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	36	0	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	36792560	23301531.81
+GSM4071929	Treatment naïve MS patients, 87017a-CD8	87017a	CD8+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	36	0	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	42246213	25734915.46
+GSM4071930	Treatment naïve MS patients, 87117a-CD14	87117a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	F	39	1	3	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	52095699	43190685.81
+GSM4071931	Treatment naïve MS patients, 87117a-CD4	87117a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	F	39	1	3	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	37527412	25268714.23
+GSM4071932	Treatment naïve MS patients, 87117a-CD8	87117a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	F	39	1	3	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	38530120	27263371.54
+GSM4071933	Healthy controls, 87317a-CD14	87317a	CD14+ monocytes	Healthy control	NA	NA	M	26	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	FALSE	MARKER_PURITY_FAIL:marker_discordant_or_mixed (annotated=CD14+ monocytes, inferred=CD8+ T cells)	44495928	30833314.44
+GSM4071934	Healthy controls, 87317a-CD4	87317a	CD4+ T cells	Healthy control	NA	NA	M	26	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	40892896	28324586.37
+GSM4071935	Healthy controls, 87317a-CD8	87317a	CD8+ T cells	Healthy control	NA	NA	M	26	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	FALSE	MARKER_PURITY_FAIL:marker_discordant_or_mixed (annotated=CD8+ T cells, inferred=CD14+ monocytes)	55880949	48343888.79
+GSM4071936	Healthy controls, 87417a-CD14	87417a	CD14+ monocytes	Healthy control	NA	NA	M	32	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	46745122	39785963.38
+GSM4071937	Healthy controls, 87417a-CD4	87417a	CD4+ T cells	Healthy control	NA	NA	M	32	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	54359984	35553503.10
+GSM4071938	Healthy controls, 87417a-CD8	87417a	CD8+ T cells	Healthy control	NA	NA	M	32	NA	NA	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	54092384	36394000.42
+GSM4071939	Treatment naïve MS patients, 87617a-CD14	87617a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	M	43	0	0	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	40717441	36582324.85
+GSM4071940	Treatment naïve MS patients, 87617a-CD4	87617a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	M	43	0	0	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	43445411	30440981.83
+GSM4071941	Treatment naïve MS patients, 87617a-CD8	87617a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	M	43	0	0	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	49304987	33332065.11
+GSM4071942	Treatment naïve MS patients, 87717a-CD14	87717a	CD14+ monocytes	Multiple sclerosis (MS)	CIS	Yes	F	45	0	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	43659392	38072840.89
+GSM4071943	Treatment naïve MS patients, 87717a-CD4	87717a	CD4+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	45	0	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	45440318	32912349.26
+GSM4071944	Treatment naïve MS patients, 87717a-CD8	87717a	CD8+ T cells	Multiple sclerosis (MS)	CIS	Yes	F	45	0	2	Illumina NovaSeq 6000	FALSE	NONE	FALSE	NON_RR_SUBTYPE:CIS	49201772	32196485.09
+GSM4071945	Treatment naïve MS patients, 87817a-CD14	87817a	CD14+ monocytes	Multiple sclerosis (MS)	RR	Yes	F	29	0	3.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	45109245	37993252.21
+GSM4071946	Treatment naïve MS patients, 87817a-CD4	87817a	CD4+ T cells	Multiple sclerosis (MS)	RR	Yes	F	29	0	3.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	60503954	41118647.28
+GSM4071947	Treatment naïve MS patients, 87817a-CD8	87817a	CD8+ T cells	Multiple sclerosis (MS)	RR	Yes	F	29	0	3.5	Illumina NovaSeq 6000	FALSE	NONE	TRUE	NONE	43387367	29408996.54

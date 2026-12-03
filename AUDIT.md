@@ -1,6 +1,6 @@
 # Independent Scientific Audit Instructions (`AUDIT.md`)
 
-This document provides step-by-step, reproducible verification commands for an independent reviewer to audit **M0 through M6**, including **M3B (Seurat v5 Reference Mapping)**, **M3C (`UCell` Cellular Scoring)**, **M3D (`MetaNeighbor`)**, and the **M6 Scientific Remediation & Presentation** deliverables against `PROTOCOL.md`.
+This document provides step-by-step, reproducible verification commands for an independent reviewer to audit both the preserved **V1.0 baseline (M0 through M6)** against `PROTOCOL.md` and the **V2.0 Three-Cohort Comparative Synthesis (V2-M0 through V2-M8)** against `V2_PROTOCOL.md`, including **M3B (Seurat v5 Reference Mapping)**, **M3C (`UCell` Cellular Scoring)**, **M3D (`MetaNeighbor`)**, `CAMERA`, `GSE137143` sorted bulk MS validation, fine `K=24` MS subclusters, control-pool `CellANOVA`, `GSVA`, `PROGENy`/`CollecTRI`, and the 5-tier synthesis.
 
 All audit commands below are lightweight, portable (configurable via `REPO_ROOT` and `SCRATCH_ROOT`), and safe to run locally or on an HPC login node using tracked `results/*.tsv`, Git history, source scripts, and `make test`.
 
@@ -125,4 +125,58 @@ pdftoppm -png -r 150 report/executive_brief.pdf /tmp/brief_page
 pdftoppm -png -r 150 report/report.pdf /tmp/report_page
 COMP_IMMUNO_STRICT=1 make test
 column -t -s $'\t' logs/execution_summary.tsv
+```
+
+---
+
+## 7. V2.0 Three-Cohort Extensions, Multi-Method Synthesis & Release Verification (`V2-M0`–`V2-M8`)
+
+1. **V1 Preservation & Git Discipline**: Confirm V1 artifacts (`results/m0..m6_*.tsv`, `PROTOCOL.md`, `figures/main/`, `figures/supplementary/`, `report/executive_brief.*`, `report/report.*`, `logs/execution_summary.tsv`) remain bit-identical to `v1.0-release`, with `V2_PROTOCOL.md` and `V2-M0..V2-M8` tracked cleanly under `research/immunogenomics-v2`.
+2. **`GSE137143` Human Sorted Bulk MS Audit (`results/v2_m1_*.tsv`)**:
+   - Confirm strictly human scope (`144` unique donors across `CD4_T` `63v18`, `CD8_T` `62v20`, `CD14_Mono` `64v20`), exclusion of `9` marker-discordant/contaminated GSMs and `8` missing-NCBI samples (`results/v2_m1_gse137143_eligibility_qc.tsv`), pipeline concordance (`edgeR` vs `limma-voom` $\rho = 0.94\text{--}0.96$; `NCBI` vs `RSEM` $\rho = 0.81\text{--}0.85$), and `Kim et al. 2021` neddylation/`NAE1` comparison (`results/v2_m1_gse137143_kim2021_comparison.tsv`).
+3. **Fine MS Subclusters (`results/v2_m2_*.tsv`)**:
+   - Verify `K=24` clusters, `19` DE-eligible (`>=30` median cells/donor and `>=5` donors/group), whole-PBMC and within-parent-lineage CLR composition (`0/24` `FDR < 0.05`), and donor-level `UCell` (`0` shifts `FDR < 0.05`).
+4. **Control-Pool `CellANOVA` (`results/v2_m3_*.tsv`)**:
+   - Verify Sanger (`11 COVID / 0 CTRL`) is excluded from primary `CellANOVA` control pools (`results/v2_m3_cellanova_batch_audit.tsv`), `Harmony` gene-level recovery is explicitly `NA`, continuous expression concordance vs raw pseudobulks is evaluated alongside IFN amplitude attenuation (`results/v2_m3_cellanova_eval_expression_signatures.tsv`), and `GSE137143` was never used for tuning (`used_for_tuning = FALSE` in `results/v2_m3_cellanova_ms_gse137143_corroboration.tsv`).
+5. **Donor `GSVA` (`2.0.0`) & Regulatory Inference (`results/v2_m4_*.tsv`, `results/v2_m5_*.tsv`)**:
+   - Verify `71` pathways (`minSize=10, maxSize=500`, Gaussian kernel), raw-count inputs only, and explicit prior-knowledge footprint caveats on `PROGENy` (`top 500`) and `CollecTRI` (`1,186` TFs).
+6. **Cross-Modality Replication, 5-Tier Synthesis & Presentation (`results/v2_m6_*.tsv`, `figures/v2_*`, `report/v2_*`)**:
+   - Verify zero `COVID_Specific` or `MS_Specific` labels (`results/v2_m6_five_tier_evidence_synthesis.tsv`), `ARHGEF25` non-replication across `GSE144744` + `GSE137143` (`results/v2_m6_arhgef25_replication_check.tsv`), `figures/v2_main/fig{1..7}_*.{pdf,svg,png}` (`7.40 in` / `188 mm`), hierarchical `figures/v2_supplementary/<topic>/` (`7` topic folders, zero flat files), `2–4` page `report/v2_executive_brief.pdf`, clean scientific prose in `report/v2_{executive_brief,report}.{qmd,pdf,html}`, and `standard`-partition runs across `V2-M0`..`V2-M7` in `logs/v2_execution_summary.tsv`.
+
+```bash
+ls -lh figures/v2_main/
+find figures/v2_supplementary -type f | sort
+pdfinfo report/v2_executive_brief.pdf | grep Pages
+pdfinfo report/v2_report.pdf | grep Pages
+COMP_IMMUNO_STRICT=1 make test
+COMP_IMMUNO_STRICT=1 make v2_test
+column -t -s $'\t' logs/v2_execution_summary.tsv
+```
+
+---
+
+## 8. V2.1 Bounded Remediation Audit (`V2.1-M1`–`V2.1-M4`)
+
+1. **Git Chronology & Baseline Protection**:
+   - `v1.0-release` (`a2b4f3182d58f6cddba71ae96c135de4da42e57e`, `2026-12-02 15:34:43 -0500`) is the frozen V1 baseline and ancestor of `research/immunogenomics-v2`.
+   - `main` / `origin/main` (`8a068679fdcfd44d6210b7605d8db744a25d74c5`, `2026-12-02 16:19:36 -0500`, `"Editorial: Refine brief and report prose to focus on methodology without coding jargon"`) modifies **only** 8 V1 editorial/log files (`README.md`, `logs/execution_summary.tsv`, `report/executive_brief.*`, `report/report.*`) with zero V2 files or analytical changes; `main` remains untouched.
+   - `research/immunogenomics-v2` advances chronologically from V2.0 (`476296a01db0b3048e2271b606361984011a235b`) through V2.1 remediation commits.
+2. **Reconciled Unique Donor Accounting (`results/v2_donor_accounting_reconciled.tsv`)**:
+   - Confirm `primary_unique_donors + secondary_only_unique_donors + purely_excluded_unique_donors == total_unique_donors_audited`: `104 + 0 + 26 = 130` (`E-MTAB-10026`, `143` samples, `10` repeat draws), `22 + 19 + 21 = 62` (`GSE144744`, `71` samples, `204` lanes, `9` repeat draws), `89 + 0 + 55 = 144` (`GSE137143`, `427` libraries, `247` eligible profiles across `76`/`6`/`7` donors contributing `3`/`2`/`1` compartments) = `215` primary / `336` total unique donors audited.
+3. **Cross-Modality Replication & Two-Dimensional Synthesis (`results/v2_m6_*.tsv`)**:
+   - Confirm `results/v2_m6_exploratory_candidate_highlights.tsv` matches `intermediates/v2/m6/v2_m6_candidate_replication_detail.tsv` (`BRD4` primary CD4/CD8; `TNFRSF9`, `RNF26`, `FBXO7` secondary CD8; `DAG1` secondary Mono; `ARHGEF25` nonsignificant in tested `CD4` `FDR = 0.739` and `CD8` `FDR = 0.977` vs `filterByExpr`-excluded/untested `CD14`).
+   - Confirm `results/v2_m6_five_tier_evidence_synthesis.tsv` includes non-empty `within_cohort_support` and `cross_cohort_corroboration` columns across all 12 rows (`F01`–`F12`), keeping robust within-cohort `GSE137143` DE and `CD14+` GSVA separate from `Tier_4_Preliminary` and `Tier_3_Method_Dependent` neddylation.
+4. **CellANOVA Equivalence & Scale-Matched IFN (`results/v2_m3_cellanova_equivalence_check.tsv`, `results/v2_m3_cellanova_scale_matched_ifn.tsv`)**:
+   - Confirm Slurm job `V2.1-M2` (`v2_m3_verify_equivalence.sbatch`) completed with `EXIT 0` in `logs/v2_execution_summary.tsv` and `equivalence_verdict = PASS_EQUIVALENT` (`main_effect_pearson >= 0.9999999`, `denoised_pearson >= 0.9999999`, subspace `max_sin_theta <= 1.99e-4`).
+   - Confirm scale-matched IFN evaluation distinguishes `lognorm` vs `scale` (`~1.6x`) from standardized `denoised` attenuation (`~2.2x`; `75.0%–86.5%` gene direction concordance) and documents transductive held-out donor participation.
+5. **Reference Mapping Reconciliation & V2.1 Release Checksums**:
+   - Confirm `results/m3b_mapping_metrics.tsv`, `results/m6_m3b_donor_uncertainty.tsv`, and `results/m6_m3b_other_pbmc_routing.tsv` reconcile `93.5%–94.7%` matched vs `91.4%`/`86.1%` all-qualifying (`98.5%` MS / `93.7%` COVID `Other_PBMC` open-set routing).
+   - Verify V1, V2.0, and V2.1 release checksums:
+
+```bash
+git rev-parse main origin/main v1.0-release HEAD
+git show --stat 8a068679fdcfd44d6210b7605d8db744a25d74c5
+(cd /dartfs-hpc/scratch/f008hzc/comparative-immunogenomics/releases/v1.0-collaborator-release && sha256sum -c SHA256SUMS.txt)
+(cd /dartfs-hpc/scratch/f008hzc/comparative-immunogenomics/releases/v2.0-collaborator-release && sha256sum -c SHA256SUMS.txt)
+(cd /dartfs-hpc/scratch/f008hzc/comparative-immunogenomics/releases/v2.1-collaborator-release && sha256sum -c SHA256SUMS.txt)
 ```

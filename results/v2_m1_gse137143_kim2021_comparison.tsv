@@ -1,0 +1,31 @@
+cell_type	feature_or_axis	feature_type	kim2021_reported_summary	v2_observed_effect	v2_pval	v2_fdr	concordance_status	notes
+CD4_T	Total_DEGs_FDR05	DEG_count	479 DEGs in Brain 2021 main text (464 in GEO summary); CIS+RR (n=106) vs HC (n=22), RSEM+DESeq2	edgeR=288; voom=253; RSEM_edgeR=174; age_adj_edgeR=527	NA	NA	PARTIAL_COHORT_AND_METHOD_DIFFERENCES	V2 restricts to treatment-naive RRMS only (excluding 39 CIS); age_adj rho=0.937, RSEM rho=0.813
+CD4_T	Noncoding_and_ProteinCoding_Direction	RNA_biotype_bias	~39% ncRNA/pseudogene DEGs (91.9% downregulated in MS); ~63% protein-coding upregulated in CD4/CD14 (32% in CD8)	ncRNA_DEGs=96/288 (33.3%), ncRNA_down=92/96; protein_coding_up=75/192	NA	NA	DIRECTIONALLY_CONCORDANT	GeneType classified via Human.GRCh38.p13.annot.tsv.gz
+CD4_T	NAE1	gene	Significantly upregulated in MS CD4+ T cells (headline finding)	logFC=0.1240	0.00518140990813229	0.122701641320951	NOMINAL_SAME_DIRECTION_UP	age_adj: logFC=0.137 FDR=0.0867; RSEM: logFC=0.121 FDR=0.0744
+CD4_T	UBA3	gene	Neddylation pathway component (Kim et al. Fig. 3)	logFC=0.0189	0.53172536429018	0.801464785468852	NULL_NS	GeneType=protein-coding
+CD4_T	NEDD8	gene	Neddylation pathway component (Kim et al. Fig. 3)	logFC=0.0429	0.318193017103271	0.655251352730824	NULL_NS	GeneType=protein-coding
+CD4_T	UBE2M	gene	Neddylation pathway component (Kim et al. Fig. 3)	logFC=-0.0485	0.296182942852181	0.636667445790508	NULL_NS	GeneType=protein-coding
+CD4_T	RBX1	gene	Neddylation pathway component (Kim et al. Fig. 3)	logFC=0.0092	0.801348402616469	0.928324890885635	NULL_NS	GeneType=protein-coding
+CD4_T	CUL1	gene	Neddylation pathway component (Kim et al. Fig. 3)	logFC=0.0318	0.319946862068768	0.657109231688721	NULL_NS	GeneType=protein-coding
+CD4_T	ARHGEF25	gene	Not reported as DEG in Kim et al. 2021	logFC=-0.1320	0.433306425918681	0.738569601540478	NULL_NS	GeneType=protein-coding
+CD4_T	REACTOME_NEDDYLATION	pathway	Neddylation pathway highlighted as dysregulated/activated in MS CD4+ T cells	fgsea_NES=2.2785; camera_dir=Up (rho_ig=0.0822)	1.32514561035983e-12	2.12677911530482e-11	FGSEA_FDR05	camera_emp_p=0.0743, camera_emp_fdr=0.6507, camera_01_fdr=0.0002513
+CD8_T	Total_DEGs_FDR05	DEG_count	54 DEGs in Brain 2021 main text (93 in GEO summary); CIS+RR (n=106) vs HC (n=22), RSEM+DESeq2	edgeR=322; voom=190; RSEM_edgeR=59; age_adj_edgeR=950	NA	NA	PARTIAL_COHORT_AND_METHOD_DIFFERENCES	V2 restricts to treatment-naive RRMS only (excluding 39 CIS); age_adj rho=0.915, RSEM rho=0.847
+CD8_T	Noncoding_and_ProteinCoding_Direction	RNA_biotype_bias	~39% ncRNA/pseudogene DEGs (91.9% downregulated in MS); ~63% protein-coding upregulated in CD4/CD14 (32% in CD8)	ncRNA_DEGs=95/322 (29.5%), ncRNA_down=89/95; protein_coding_up=86/227	NA	NA	DIRECTIONALLY_CONCORDANT	GeneType classified via Human.GRCh38.p13.annot.tsv.gz
+CD8_T	NAE1	gene	Not highlighted as primary CD4 NAE1 target	logFC=0.1179	0.000446964337940107	0.039354843591415	REPLICATED_FDR05_UP	age_adj: logFC=0.142 FDR=0.00764; RSEM: logFC=0.110 FDR=0.0789
+CD8_T	UBA3	gene	Neddylation pathway component (Kim et al. Fig. 3)	logFC=0.0060	0.791660093246815	0.911127950035602	NULL_NS	GeneType=protein-coding
+CD8_T	NEDD8	gene	Neddylation pathway component (Kim et al. Fig. 3)	logFC=0.0440	0.363709988903079	0.65489626283482	NULL_NS	GeneType=protein-coding
+CD8_T	UBE2M	gene	Neddylation pathway component (Kim et al. Fig. 3)	logFC=0.0229	0.648884626743005	0.836986660360591	NULL_NS	GeneType=protein-coding
+CD8_T	RBX1	gene	Neddylation pathway component (Kim et al. Fig. 3)	logFC=0.0673	0.0731610915794202	0.335709716252085	NULL_NS	GeneType=protein-coding
+CD8_T	CUL1	gene	Neddylation pathway component (Kim et al. Fig. 3)	logFC=0.0379	0.0661499996726852	0.321745177124792	NULL_NS	GeneType=protein-coding
+CD8_T	ARHGEF25	gene	Not reported as DEG in Kim et al. 2021	logFC=-0.0105	0.940769495768622	0.976619677969316	NULL_NS	GeneType=protein-coding
+CD8_T	REACTOME_NEDDYLATION	pathway	Pathway sensitivity comparator	fgsea_NES=2.3130; camera_dir=Up (rho_ig=0.1146)	1.27777934474528e-12	1.00802592752128e-11	FGSEA_FDR05	camera_emp_p=0.09644, camera_emp_fdr=0.4157, camera_01_fdr=1.619e-05
+CD14_Mono	Total_DEGs_FDR05	DEG_count	435 DEGs in Brain 2021 main text (612 in GEO summary); CIS+RR (n=106) vs HC (n=22), RSEM+DESeq2	edgeR=767; voom=557; RSEM_edgeR=175; age_adj_edgeR=2404	NA	NA	PARTIAL_COHORT_AND_METHOD_DIFFERENCES	V2 restricts to treatment-naive RRMS only (excluding 39 CIS); age_adj rho=0.954, RSEM rho=0.833
+CD14_Mono	Noncoding_and_ProteinCoding_Direction	RNA_biotype_bias	~39% ncRNA/pseudogene DEGs (91.9% downregulated in MS); ~63% protein-coding upregulated in CD4/CD14 (32% in CD8)	ncRNA_DEGs=257/767 (33.5%), ncRNA_down=238/257; protein_coding_up=235/510	NA	NA	DIRECTIONALLY_CONCORDANT	GeneType classified via Human.GRCh38.p13.annot.tsv.gz
+CD14_Mono	NAE1	gene	Not highlighted as primary CD4 NAE1 target	logFC=0.0863	0.0483473406828567	0.234678708000436	NOMINAL_SAME_DIRECTION_UP	age_adj: logFC=0.073 FDR=0.285; RSEM: logFC=0.062 FDR=0.533
+CD14_Mono	UBA3	gene	Neddylation pathway component (Kim et al. Fig. 3)	logFC=0.0043	0.881076850905398	0.950206701368206	NULL_NS	GeneType=protein-coding
+CD14_Mono	NEDD8	gene	Neddylation pathway component (Kim et al. Fig. 3)	logFC=0.0079	0.878800037419435	0.949582021455966	NULL_NS	GeneType=protein-coding
+CD14_Mono	UBE2M	gene	Neddylation pathway component (Kim et al. Fig. 3)	logFC=0.0486	0.203469895652072	0.47313878607744	NULL_NS	GeneType=protein-coding
+CD14_Mono	RBX1	gene	Neddylation pathway component (Kim et al. Fig. 3)	logFC=0.0363	0.4072262063925	0.664147012247255	NULL_NS	GeneType=protein-coding
+CD14_Mono	CUL1	gene	Neddylation pathway component (Kim et al. Fig. 3)	logFC=-0.0359	0.712645101414403	0.866782173906232	NULL_NS	GeneType=protein-coding
+CD14_Mono	ARHGEF25	gene	Not reported as DEG in Kim et al. 2021	FILTERED_LOW_EXPR	NA	NA	NOT_TESTED_FILTERED	GeneType=protein-coding
+CD14_Mono	REACTOME_NEDDYLATION	pathway	Pathway sensitivity comparator	fgsea_NES=2.2499; camera_dir=Up (rho_ig=0.1200)	1.11617081000744e-11	7.92481275105285e-11	FGSEA_FDR05	camera_emp_p=0.1382, camera_emp_fdr=0.3256, camera_01_fdr=8.266e-05

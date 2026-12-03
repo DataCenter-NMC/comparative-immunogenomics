@@ -5,6 +5,11 @@ envs/*
 !envs/environment.yml
 !envs/environment.explicit.txt
 !envs/renv.lock
+!envs/v2_environment.yml
+!envs/v2_environment.explicit.txt
+!envs/v2_renv.lock
+!envs/v2_cellanova_environment.yml
+!envs/v2_cellanova_pip_freeze.txt
 cache/
 *.h5ad
 *.h5
@@ -28,6 +33,8 @@ cache/
 # Raw logs except execution summary
 logs/*
 !logs/execution_summary.tsv
+!logs/v2_execution_summary.tsv
+omnipathr-log/
 
 # Quarto / Python / R build artifacts
 .quarto/
@@ -35,6 +42,7 @@ _freeze/
 *_files/
 report/*.tex
 !report/header.tex
+!report/v2_header.tex
 report/*.aux
 report/*.log
 report/*.out

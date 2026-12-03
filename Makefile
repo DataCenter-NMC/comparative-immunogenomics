@@ -102,3 +102,64 @@ report: m5
 
 clean_tmp:
 	rm -rf $(SCRATCH_ROOT)/cache/tmp/*
+
+# ==============================================================================
+# V2 Extension Targets (Preserving all V1 targets above untouched)
+# ==============================================================================
+V2_R_ENV ?= $(SCRATCH_ROOT)/envs/comp-immuno-v2
+V2_CELLANOVA_ENV ?= $(SCRATCH_ROOT)/envs/py-cellanova
+V2_RSCRIPT_BIN ?= $(if $(wildcard $(V2_R_ENV)/bin/Rscript),$(V2_R_ENV)/bin/Rscript,$(RSCRIPT_BIN))
+V2_QUARTO_BIN ?= $(if $(wildcard $(V2_R_ENV)/bin/quarto),$(V2_R_ENV)/bin/quarto,$(QUARTO_BIN))
+V2_R_LIBS_ENV := $(if $(wildcard $(V2_R_ENV)/lib/R/library),R_LIBS_USER=$(V2_R_ENV)/lib/R/library,$(R_LIBS_ENV))
+
+.PHONY: v2_test v2_m0_envs v2_m0_download_audit v2_m0 v2_m1 v2_m2 v2_m3 v2_m4 v2_m5 v2_m6 v2_m7 v2_m8 v2_local_figures v2_local_reports
+
+v2_test:
+	@REPO_ROOT=$(REPO_ROOT) SCRATCH_ROOT=$(SCRATCH_ROOT) \
+	XDG_CACHE_HOME=$(SCRATCH_ROOT)/cache/xdg \
+	MPLCONFIGDIR=$(SCRATCH_ROOT)/cache/xdg/matplotlib \
+	TMPDIR=$(SCRATCH_ROOT)/cache/tmp \
+	PYTHONNOUSERSITE=1 $(PYTEST_BIN) -v tests/v2_pytest && \
+	REPO_ROOT=$(REPO_ROOT) SCRATCH_ROOT=$(SCRATCH_ROOT) \
+	XDG_CACHE_HOME=$(SCRATCH_ROOT)/cache/xdg \
+	TMPDIR=$(SCRATCH_ROOT)/cache/tmp \
+	$(V2_R_LIBS_ENV) $(V2_RSCRIPT_BIN) -e "testthat::test_dir('tests/v2_testthat', stop_on_failure = TRUE)"
+
+v2_m0_envs:
+	REPO_ROOT=$(REPO_ROOT) SCRATCH_ROOT=$(SCRATCH_ROOT) sbatch slurm/v2_m0_envs.sbatch
+
+v2_m0_download_audit:
+	REPO_ROOT=$(REPO_ROOT) SCRATCH_ROOT=$(SCRATCH_ROOT) sbatch slurm/v2_m0_download_audit.sbatch
+
+v2_m0: v2_m0_envs v2_m0_download_audit
+
+v2_m1:
+	REPO_ROOT=$(REPO_ROOT) SCRATCH_ROOT=$(SCRATCH_ROOT) sbatch slurm/v2_m1_gse137143.sbatch
+
+v2_m2:
+	REPO_ROOT=$(REPO_ROOT) SCRATCH_ROOT=$(SCRATCH_ROOT) sbatch slurm/v2_m2_ms_fine.sbatch
+
+v2_m3:
+	REPO_ROOT=$(REPO_ROOT) SCRATCH_ROOT=$(SCRATCH_ROOT) sbatch slurm/v2_m3_cellanova.sbatch
+
+v2_m4:
+	REPO_ROOT=$(REPO_ROOT) SCRATCH_ROOT=$(SCRATCH_ROOT) sbatch slurm/v2_m4_gsva.sbatch
+
+v2_m5:
+	REPO_ROOT=$(REPO_ROOT) SCRATCH_ROOT=$(SCRATCH_ROOT) sbatch slurm/v2_m5_decoupler.sbatch
+
+v2_m6:
+	REPO_ROOT=$(REPO_ROOT) SCRATCH_ROOT=$(SCRATCH_ROOT) sbatch slurm/v2_m6_replication.sbatch
+
+v2_m7:
+	REPO_ROOT=$(REPO_ROOT) SCRATCH_ROOT=$(SCRATCH_ROOT) sbatch slurm/v2_m7_figures_report.sbatch
+
+v2_m8: v2_m7
+
+v2_local_figures:
+	REPO_ROOT=$(REPO_ROOT) SCRATCH_ROOT=$(SCRATCH_ROOT) $(V2_R_LIBS_ENV) $(V2_RSCRIPT_BIN) R/v2_m7_figures.R
+
+v2_local_reports:
+	cd report && REPO_ROOT=$(REPO_ROOT) SCRATCH_ROOT=$(SCRATCH_ROOT) $(V2_R_LIBS_ENV) $(V2_QUARTO_BIN) render v2_executive_brief.qmd --to html,pdf
+	cd report && REPO_ROOT=$(REPO_ROOT) SCRATCH_ROOT=$(SCRATCH_ROOT) $(V2_R_LIBS_ENV) $(V2_QUARTO_BIN) render v2_report.qmd --to html,pdf
+

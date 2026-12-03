@@ -1,0 +1,25 @@
+cluster_name	basictype	canonical_broad_lineage	biological_label	defining_markers	n_cells_primary_ms2	n_cells_primary_hi2	n_cells_secondary_ms1	n_cells_secondary_hi1	included_in_pb_de_primary	included_in_pb_de_secondary
+B01	b_cells	B	Kaufmann B01 [b_cells -> B: HLA-DRA+CD79A+MS4A1]	HLA-DRA(99%);CD79A(93%);MS4A1(85%);JCHAIN(44%);TCF4(49%)	1097	1221	530	868	TRUE	TRUE
+CDC01	cdc	Other_PBMC	Kaufmann CDC01 [cdc -> Other_PBMC: HLA-DRA+S100A9+FCER1A]	HLA-DRA(100%);S100A9(86%);FCER1A(85%);LST1(97%);LYZ(89%)	547	769	429	372	TRUE	TRUE
+M01	monocytes	Classical_Mono	Kaufmann M01 [monocytes -> Classical_Mono: S100A9+S100A8+LST1]	S100A9(100%);S100A8(100%);LST1(92%);HLA-DRA(87%);VCAN(84%)	4829	5482	2592	2583	TRUE	TRUE
+M02	monocytes	Classical_Mono	Kaufmann M02 [monocytes -> Classical_Mono: S100A9+S100A8+HLA-DRA]	S100A9(100%);S100A8(100%);HLA-DRA(98%);LST1(96%);CD14(88%)	4849	5860	2787	2646	TRUE	TRUE
+M03	monocytes	Nonclassical_Mono	Kaufmann M03 [monocytes -> Nonclassical_Mono: LST1+HLA-DRA+FCGR3A]	LST1(100%);HLA-DRA(97%);FCGR3A(96%);S100A9(88%);S100A8(66%)	1201	1010	664	560	TRUE	TRUE
+M04	monocytes	Classical_Mono	Kaufmann M04 [monocytes -> Classical_Mono: S100A8+S100A9+HLA-DRA]	S100A8(88%);S100A9(86%);HLA-DRA(74%);LST1(74%);NKG7(58%)	538	680	104	155	TRUE	TRUE
+M05	monocytes	Classical_Mono	Kaufmann M05 [monocytes -> Classical_Mono: S100A9+S100A8+HLA-DRA]	S100A9(100%);S100A8(99%);HLA-DRA(98%);CD14(96%);LST1(99%)	136	206	122	132	FALSE	FALSE
+M06	monocytes	Classical_Mono	Kaufmann M06 [monocytes -> Classical_Mono: HLA-DRA+S100A9+S100A8]	HLA-DRA(100%);S100A9(98%);S100A8(97%);LST1(98%);CD14(86%)	1710	2072	1244	1103	TRUE	TRUE
+M07	monocytes	Classical_Mono	Kaufmann M07 [monocytes -> Classical_Mono: S100A9+S100A8+HLA-DRA]	S100A9(100%);S100A8(100%);HLA-DRA(100%);LST1(93%);CD14(80%)	12	12	5	12	FALSE	FALSE
+NK01	nk_cells	NK	Kaufmann NK01 [nk_cells -> NK: GNLY+NKG7+GZMB]	GNLY(98%);NKG7(100%);GZMB(96%);PRF1(94%);CCL5(79%)	3319	2802	2065	2520	TRUE	TRUE
+NK02	nk_cells	NK	Kaufmann NK02 [nk_cells -> NK: GNLY+NKG7+KLRD1]	GNLY(98%);NKG7(97%);KLRD1(86%);KLRB1(78%);CCL5(69%)	1195	955	764	740	TRUE	TRUE
+PDC01	pdc	Other_PBMC	Kaufmann PDC01 [pdc -> Other_PBMC: HLA-DRA+GZMB+JCHAIN]	HLA-DRA(98%);GZMB(97%);JCHAIN(98%);TCF4(97%);MZB1(86%)	520	806	199	166	TRUE	TRUE
+PLC01	plasma_cells	Other_PBMC	Kaufmann PLC01 [plasma_cells -> Other_PBMC: JCHAIN+MZB1+CD79A]	JCHAIN(99%);MZB1(99%);CD79A(91%);HLA-DRA(81%);CD27(56%)	40	67	23	29	FALSE	FALSE
+T01	t_cells	CD8_T	Kaufmann T01 [t_cells -> CD8_T: CCL5+CD3D+NKG7]	CCL5(94%);CD3D(82%);NKG7(63%);IL7R(67%);CD3E(73%)	2908	2113	1503	1821	TRUE	TRUE
+T02	t_cells	CD4_T	Kaufmann T02 [t_cells -> CD4_T: IL7R+CD3D+CD3E]	IL7R(77%);CD3D(79%);CD3E(76%);CCR7(66%);LEF1(49%)	15713	15757	6800	9820	TRUE	TRUE
+T03	t_cells	CD8_T	Kaufmann T03 [t_cells -> CD8_T: KLRB1+CCL5+NKG7]	KLRB1(99%);CCL5(94%);NKG7(93%);IL7R(83%);CD3D(81%)	2441	2034	1249	1748	TRUE	TRUE
+T04	t_cells	CD8_T	Kaufmann T04 [t_cells -> CD8_T: NKG7+CCL5+GNLY]	NKG7(98%);CCL5(95%);GNLY(66%);CD3D(78%);CD3E(66%)	2166	1467	924	1025	TRUE	TRUE
+T05	t_cells	CD8_T	Kaufmann T05 [t_cells -> CD8_T: CD3D+CD8B+IL7R]	CD3D(83%);CD8B(84%);IL7R(76%);CD3E(80%);CCR7(67%)	5454	4483	1900	2408	TRUE	TRUE
+T06	t_cells	CD4_T	Kaufmann T06 [t_cells -> CD4_T: IL7R+CD3D+CD3E]	IL7R(70%);CD3D(75%);CD3E(68%);CCR7(37%);LEF1(35%)	5691	5825	2904	4000	TRUE	TRUE
+T07	t_cells	CD4_T	Kaufmann T07 [t_cells -> CD4_T: IL7R+CD3D+CD3E]	IL7R(91%);CD3D(84%);CD3E(78%);KLRB1(30%);LEF1(28%)	2908	2330	1672	2158	TRUE	TRUE
+T08	t_cells	CD8_T	Kaufmann T08 [t_cells -> CD8_T: GNLY+NKG7+CCL5]	GNLY(100%);NKG7(98%);CCL5(98%);GZMB(77%);CD3D(76%)	2497	2008	2135	2039	TRUE	TRUE
+T09	t_cells	CD4_T	Kaufmann T09 [t_cells -> CD4_T: KLRB1+IL7R+CD3D]	KLRB1(99%);IL7R(87%);CD3D(85%);CD3E(80%);CCR7(32%)	2207	1979	1689	1784	TRUE	TRUE
+T10	t_cells	CD4_T	Kaufmann T10 [t_cells -> CD4_T: CD3D+IL7R+CD3E]	CD3D(83%);IL7R(75%);CD3E(80%);CCR7(55%);LEF1(42%)	330	231	139	175	FALSE	FALSE
+T11	t_cells	CD8_T	Kaufmann T11 [t_cells -> CD8_T: IL7R+CD8B+CD3D]	IL7R(86%);CD8B(87%);CD3D(85%);CD3E(76%);CD8A(64%)	218	111	96	81	FALSE	FALSE
