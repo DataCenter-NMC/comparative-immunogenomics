@@ -500,9 +500,9 @@ build_fig2 <- function() {
       "MS Primary PBMC scRNA-seq (11 vs 11)" = "#7C3AED"
     ), name = NULL) +
     scale_x_discrete(labels = c("CD4+ T", "CD8+ T", "CD14+/Cl.\nMono", "Noncl.\nMono", "NK", "B")) +
-    labs(title = "Compartment DEGs (BH FDR < 0.05)", x = NULL, y = "Significant DEGs") +
+    labs(title = "Compartment DEGs (FDR < 0.05)", x = NULL, y = "Significant DEGs") +
     theme_pub_v2() +
-    theme(plot.title = element_text(size = 9.4), axis.text.x = element_text(size = 7.2, angle = 18, hjust = 1), legend.position = "bottom", legend.text = element_text(size = 6.9)) +
+    theme(plot.title = element_text(size = 9.4), plot.margin = margin(3, 8, 3, 3), axis.text.x = element_text(size = 7.2, angle = 18, hjust = 1), legend.position = "bottom", legend.text = element_text(size = 6.9)) +
     guides(fill = guide_legend(ncol = 1))
 
   fig2 <- (p_a | p_b) / (p_c | p_d) +
@@ -1131,16 +1131,16 @@ build_fig5 <- function() {
   m3d <- read_tsv_strict(file.path(res_dir, "m3d_metaneighbor_auroc.tsv"))
   diag_mn <- m3d[sub("^[^|]+\\|", "", m3d$ref_dataset_cell_type) == sub("^[^|]+\\|", "", m3d$query_dataset_cell_type), , drop = FALSE]
   diag_mn$ct <- format_celltype(sub("^[^|]+\\|", "", diag_mn$ref_dataset_cell_type))
-  diag_mn$dir_lbl <- ifelse(grepl("COVID", diag_mn$ref_dataset_cell_type), "COVID -> MS", "MS -> COVID")
+  diag_mn$dir_lbl <- "COVID <-> MS"
   diag_mn$auroc <- as.numeric(diag_mn$auroc)
   diag_mn$ct <- factor(diag_mn$ct, levels = rev(CELLTYPE_ORDER[1:6]))
 
   p_d <- ggplot(diag_mn, aes(x = auroc, y = ct, color = dir_lbl)) +
     geom_vline(xintercept = 0.90, linetype = "dashed", color = "#CBD5E1", linewidth = 0.35) +
-    geom_point(size = 2.3, position = position_dodge(width = 0.45)) +
+    geom_point(size = 2.3) +
     geom_text(aes(label = sprintf("%.3f", auroc)),
-              position = position_dodge(width = 0.45), hjust = -0.25, size = 1.95, show.legend = FALSE) +
-    scale_color_manual(values = c("COVID -> MS" = "#C43E2F", "MS -> COVID" = "#6B4C9A"), name = NULL) +
+              hjust = -0.25, size = 1.95, show.legend = FALSE) +
+    scale_color_manual(values = c("COVID <-> MS" = "#C43E2F"), name = NULL) +
     scale_x_continuous(limits = c(0.88, 1.035), breaks = c(0.90, 0.95, 1.00)) +
     labs(title = "MetaNeighbor diagonal AUROC", subtitle = "Range: 0.907-1.000 across 6 lineages", x = "AUROC", y = NULL) +
     theme_pub_v2() +
@@ -1287,7 +1287,7 @@ build_fig6_if_ready <- function() {
     scale_shape_manual(values = c("COVID-19" = 16, "MS (GSE144744)" = 17), name = NULL) +
     labs(
       title = "Held-out healthy control donors",
-      subtitle = "Excluded from calc_BE only; transductive HVG/scaling/ME/TE",
+      subtitle = "Excluded from control-pool basis (transductive ME/TE)",
       x = "Batch ASW", y = "Cell-type ASW"
     ) +
     theme_pub_v2() +

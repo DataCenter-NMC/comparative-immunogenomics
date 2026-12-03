@@ -78,8 +78,8 @@ m3_cor    <- fread(file.path(res_dir, "v2_m3_cellanova_ms_gse137143_corroboratio
 humanize_codes <- function(x) {
   x <- as.character(x)
   arm_map <- c(
-    "COVID_Acute_Symptomatic" = "Acute symptomatic COVID-19 (Primary)",
-    "CTRL_Unstimulated_Primary" = "Unstimulated healthy controls (Primary)",
+    "Symptomatic_Acute_COVID19" = "Acute symptomatic COVID-19 (Primary)",
+    "Unstimulated_Healthy_Control" = "Unstimulated healthy controls (Primary)",
     "Excluded_NonCOVID_LPS_Asymptomatic_RepeatSamples" = "Excluded (non-COVID, LPS, asymptomatic, repeats)",
     "MS2_RRMS_TreatmentNaive_Female_Primary" = "Treatment-naive female RRMS (Primary)",
     "HI2_HealthyControl_Female_Primary" = "Matched female healthy controls (Primary)",
@@ -90,9 +90,13 @@ humanize_codes <- function(x) {
     "MS1_PostNatalizumab_Excluded" = "Post-natalizumab RRMS (Excluded)"
   )
   x <- ifelse(x %in% names(arm_map), unname(arm_map[x]), x)
+  x <- gsub("RR_TreatmentNaive_Primary", "Treatment-naive RRMS (Primary)", x)
+  x <- gsub("HealthyControl_Primary", "Healthy controls (Primary)", x)
+  x <- gsub("Excluded_CIS_PP_RIS_SP_Unknown_MissingOrMarkerFail", "Excluded (CIS/PP/RIS/SP/Unknown or QC)", x)
   x <- gsub("MS1\\+MS2 vs HI1\\+HI2", "Combined RRMS vs controls", x)
   x <- gsub("MS2 vs HI2", "Treatment-naive female RRMS vs controls", x)
   x <- gsub("MS1_vs_HI1|MS1 vs HI1", "Previously treated RRMS vs controls", x)
+  x <- gsub("\\bHI2 donors\\b", "matched female control donors", x)
   x <- gsub("\\bMS1_nat\\b", "post-natalizumab RRMS", x)
   x <- gsub("\\bMS2\\b", "treatment-naive female RRMS", x)
   x <- gsub("\\bHI2\\b", "matched female controls", x)
@@ -114,13 +118,9 @@ humanize_codes <- function(x) {
   x <- gsub("\\bexploratory_top50_p05\\b", "Exploratory top-50 (P < 0.05)", x)
   x <- gsub("\\bprimary_fdr05\\b", "Primary (FDR < 0.05)", x)
   x <- gsub("\\bnot_tested_filterByExpr\\b", "Filtered (not formally tested)", x)
-  x <- gsub("calc_BE|calc_ME|calc_TE|control_dict|filterByExpr|edgeR_QL_only|edgeR_QL_NCBI", "statistical model", x)
+  x <- gsub("\\bfilterByExpr\\b", "low-expression filter", x)
+  x <- gsub("calc_BE|calc_ME|calc_TE|control_dict|edgeR_QL_only|edgeR_QL_NCBI", "statistical model", x)
   x <- gsub("_", " ", x)
-  x <- gsub("([a-z0-9])([A-Z])", "\\1 \\2", x)
-  x <- gsub("Treatment Naive", "Naive", x)
-  x <- gsub("Healthy Control", "Control", x)
-  x <- gsub("Missing Or Marker Fail", "Excluded QC", x)
-  x <- gsub("CIS PP RIS SP Unknown", "CIS/PP/RIS/SP/Unknown", x)
   x <- gsub("PROGENy/CollecTRI/UCell/singscore", "PROGENy / CollecTRI / UCell / singscore", x)
   x
 }
@@ -364,7 +364,7 @@ if (knitr::is_latex_output()) {
 }
 ```
 
-```{r fig-main-4, out.width="100%", fig.align="center", fig.cap="Pathway landscapes across all three human cohorts: donor-level GSVA standardized pathway effects (a), PROGENy signaling footprints (b), top sorted CD14+ monocyte GSVA elevations in treatment-naive RRMS (c), and two-dimensional evidence synthesis separating within-cohort support from cross-cohort corroboration (d)."}
+```{r fig-main-4, out.width="84%", fig.align="center", fig.cap="Pathway landscapes across all three human cohorts: donor-level GSVA standardized pathway effects (a), PROGENy signaling footprints (b), top sorted CD14+ monocyte GSVA elevations in treatment-naive RRMS (c), and two-dimensional evidence synthesis separating within-cohort support from cross-cohort corroboration (d)."}
 if (knitr::is_latex_output()) {
   knitr::include_graphics("../figures/v2_main/fig4_v2_pathway_landscapes_gsva_progeny.pdf")
 } else {
@@ -388,7 +388,7 @@ if (knitr::is_latex_output()) {
 
 Numerical equivalence between the memory-efficient QR-SVD main-effect solver and the official `CellANOVA` package implementation passed across all five evaluated quantities on both `15,000`-cell feasibility subsets (**Table 7** in Technical Appendix): main-effect Pearson correlation `> 0.9999999999`, `denoised` Pearson `> 0.9999999999`, subspace $\max\sin\theta \le 1.99 \times 10^{-4}$, and downstream donor OLS Spearman `> 0.99999998`, validating all full-cohort `CellANOVA` outputs.
 
-Excluding the control-free Sanger recruitment site (`11` COVID-19 cases, `0` controls), both `Harmony` (PCA embedding only) and `CellANOVA` improve batch mixing while preserving cell-type identity (**Figure 6a–b**). Crucially, scale-matched evaluation resolves the apparent `7.1x` COVID-19 whole-PBMC interferon-alpha drop (`raw OLS beta = +` `r sprintf("%.3f", sm_wp_log$raw_ols_beta)` uncorrected versus `+` `r sprintf("%.3f", sm_wp_den$raw_ols_beta)` `CellANOVA`): uncorrected donor aggregation originally operated on `log1p(CP100K)` units (`donor SD = ` `r sprintf("%.3f", sm_wp_log$donor_pooled_sd)`), whereas `CellANOVA` `denoised` operates in gene-wise z-scored `scale` space (`donor SD = ` `r sprintf("%.3f", sm_wp_den$donor_pooled_sd)`). On compatible scales (**Figure 6c**), z-score scaling alone accounts for `~1.6x` reduction (`+` `r sprintf("%.3f", sm_wp_scl$raw_ols_beta)`), while standardized donor OLS effects shift from **`r sprintf("+%.3f", sm_wp_log$std_ols_beta)`** (uncorrected) to **`r sprintf("+%.3f", sm_wp_den$std_ols_beta)`** (`CellANOVA`, `~2.2x` standardized denoising attenuation) with **`r sprintf("%.1f%%", 100 * sm_wp_den$gene_dir_concordance_vs_uncorr)`** gene-level direction concordance ($\rho = `r sprintf("%.3f", sm_wp_den$gene_beta_spearman_vs_uncorr)`$; `75.0%` in classical monocytes, `78.1%` in `CD4+` T cells). Regarding held-out healthy control donors (**Figure 6d**), those donors were excluded from the control-pool batch-effect estimation dictionary but remained transductively present during highly variable gene selection, gene-wise scaling, main-effect SVD, and treatment-effect SVD; thus, held-out results evaluate **out-of-control-pool batch-basis generalization** rather than fully external donor generalization. Finally, `CellANOVA` does not rescue MS cross-modality concordance against `GSE137143` ($\rho = `r sprintf("%.3f", ca_cor_rho)`$ versus `r sprintf("%.3f", unc_cor_rho)` uncorrected; **Figure 6e**).
+Excluding the control-free Sanger recruitment site (`11` COVID-19 cases, `0` controls), both `Harmony` (PCA embedding only) and `CellANOVA` improve batch mixing while preserving cell-type identity (**Figure 6a–b**). Crucially, scale-matched evaluation resolves the apparent `7.1x` COVID-19 whole-PBMC interferon-alpha drop (`raw OLS beta` `r sprintf("= %+.3f", sm_wp_log$raw_ols_beta)` uncorrected versus `r sprintf("%+.3f", sm_wp_den$raw_ols_beta)` `CellANOVA`): uncorrected donor aggregation originally operated on `log1p(CP100K)` units (`donor SD` `r sprintf("= %.3f", sm_wp_log$donor_pooled_sd)`), whereas `CellANOVA` `denoised` operates in gene-wise z-scored `scale` space (`donor SD` `r sprintf("= %.3f", sm_wp_den$donor_pooled_sd)`). On compatible scales (**Figure 6c**), z-score scaling alone accounts for `~1.6x` reduction (`r sprintf("%+.3f", sm_wp_scl$raw_ols_beta)`), while standardized donor OLS effects shift from **`r sprintf("%+.3f", sm_wp_log$std_ols_beta)`** (uncorrected) to **`r sprintf("%+.3f", sm_wp_den$std_ols_beta)`** (`CellANOVA`, `~2.2x` standardized denoising attenuation) with **`r sprintf("%.1f%%", 100 * sm_wp_den$gene_dir_concordance_vs_uncorr)`** gene-level direction concordance ($\rho = `r sprintf("%.3f", sm_wp_den$gene_beta_spearman_vs_uncorr)`$; `75.0%` in classical monocytes, `78.1%` in `CD4+` T cells). Regarding held-out healthy control donors (**Figure 6d**), those donors were excluded from the control-pool batch-effect estimation dictionary but remained transductively present during highly variable gene selection, gene-wise scaling, main-effect SVD, and treatment-effect SVD; thus, held-out results evaluate **out-of-control-pool batch-basis generalization** rather than fully external donor generalization. Finally, `CellANOVA` does not rescue MS cross-modality concordance against `GSE137143` ($\rho = `r sprintf("%.3f", ca_cor_rho)`$ versus `r sprintf("%.3f", unc_cor_rho)` uncorrected; **Figure 6e**).
 
 ```{r fig-main-6, out.width="100%", fig.align="center", fig.cap="Control-pool batch integration evaluation (Sanger excluded due to zero controls): consistent 3,500-cell UMAP comparisons per cohort across uncorrected, Harmony, and CellANOVA embeddings (a), batch-mixing and cell-identity metrics (b), scale-matched and standardized COVID-19 IFN-alpha evaluation with gene direction concordance (c), held-out control donor out-of-control-pool generalization (d), and absence of improved MS cross-modality agreement (e)."}
 if (knitr::is_latex_output()) {
