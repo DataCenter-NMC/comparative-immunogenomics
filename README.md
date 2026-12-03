@@ -2,26 +2,25 @@
 
 <h1>Comparative Immune Transcriptional and Regulatory Landscapes in COVID-19 and Multiple Sclerosis</h1>
 
-<p><em>A donor-resolved, three-cohort human comparative immunogenomics synthesis spanning acute symptomatic COVID-19 PBMC scRNA-seq (<code>E-MTAB-10026</code>), relapsing-remitting multiple sclerosis PBMC scRNA-seq (<code>GSE144744</code>), and independent sorted-cell bulk RNA-seq (<code>GSE137143</code>) — V2.1 promoted to <code>main</code>, with the accepted V1 baseline preserved on branch <code>v1</code> and tag <code>v1.0-release</code>.</em></p>
+<p><em>A donor-resolved, three-cohort human comparative immunogenomics study spanning acute symptomatic COVID-19 PBMC scRNA-seq (<code>E-MTAB-10026</code>), relapsing-remitting multiple sclerosis PBMC scRNA-seq (<code>GSE144744</code>), and independent sorted-cell bulk RNA-seq (<code>GSE137143</code>).</em></p>
 
 <p>
   <img src="https://img.shields.io/badge/Datasets-E--MTAB--10026%20%C2%B7%20GSE144744%20%C2%B7%20GSE137143-2b4c7e?style=flat-square" alt="Datasets: E-MTAB-10026, GSE144744, and GSE137143" />
-  <img src="https://img.shields.io/badge/Release-V2.1%20on%20main%20%C2%B7%20V1%20on%20v1-1b7f6e?style=flat-square" alt="Release: V2.1 on main, V1 on v1 branch" />
-  <img src="https://img.shields.io/badge/Protocol-Versioned%20V1%20%2B%20V2-1f2937?style=flat-square" alt="Protocol: Versioned V1 and V2" />
+  <img src="https://img.shields.io/badge/Cohorts-336%20Donors%20%C2%B7%20215%20Primary-1b7f6e?style=flat-square" alt="Cohorts: 336 Donors, 215 Primary" />
   <img src="https://img.shields.io/badge/Stack-Python%20%C2%B7%20R%204.4%20%C2%B7%20Seurat%20v5%20%C2%B7%20GSVA%20%C2%B7%20decoupleR%20%C2%B7%20CellANOVA-6b3fa0?style=flat-square" alt="Stack: Python, R 4.4, Seurat v5, GSVA, decoupleR, CellANOVA" />
-  <img src="https://img.shields.io/badge/Verification-V1%20%2B%20V2.1%20Strict%20Tests-9b2c2c?style=flat-square" alt="Verification: V1 and V2.1 Strict Tests" />
+  <img src="https://img.shields.io/badge/Verification-Strict%20Contract%20Tests-9b2c2c?style=flat-square" alt="Verification: Strict Contract Tests" />
 </p>
 
 <p>
   <a href="#summary-tldr">Summary</a> &middot;
-  <a href="#study-design-and-reconciled-donor-accounting">Study Design</a> &middot;
   <a href="#principal-findings">Principal Findings</a> &middot;
+  <a href="#study-design-and-reconciled-donor-accounting">Study Design</a> &middot;
   <a href="#main-figures-atlas-figuresv2_main">Main Figures</a> &middot;
   <a href="#setup-quick-start-guide--script-reference">Quick Start &amp; Scripts</a> &middot;
-  <a href="#supplementary-results-figures--preserved-v1-atlas">Supplementary Results &amp; Figures</a> &middot;
-  <a href="report/v2_executive_brief.pdf">V2.1 Brief (PDF)</a> &middot;
-  <a href="report/v2_report.pdf">V2.1 Report (PDF)</a> &middot;
-  <a href="V2_PROTOCOL.md">V2 Protocol</a> &middot;
+  <a href="#supplementary-results--figures">Supplementary Results &amp; Figures</a> &middot;
+  <a href="report/v2_executive_brief.pdf">Brief (PDF)</a> &middot;
+  <a href="report/v2_report.pdf">Full Report (PDF)</a> &middot;
+  <a href="V2_PROTOCOL.md">Protocol</a> &middot;
   <a href="AUDIT.md">Audit Guide</a>
 </p>
 
@@ -29,55 +28,38 @@
 
 ---
 
+<p align="center">
+  <img src="figures/v2_main/fig1_v2_study_design_three_cohorts.png" alt="Figure 1: Three-cohort comparative immunogenomics workflow, reconciled unique donor accounting, primary age distributions, and PBMC composition" width="100%" />
+</p>
+
+> **Figure 1 | Three-cohort study design and reconciled unique donor accounting.** Conceptual analytical workflow across the three human datasets (**a**); non-overlapping donor accounting separating primary, secondary-only, and purely excluded participants (**b**); primary donor age distributions (**c**); and mean PBMC composition in the single-cell cohorts alongside eligible sorted-cell bulk sample sizes (**d**). Exports: [PDF](figures/v2_main/fig1_v2_study_design_three_cohorts.pdf) · [SVG](figures/v2_main/fig1_v2_study_design_three_cohorts.svg) · Source tables: [results/v2_donor_accounting_reconciled.tsv](results/v2_donor_accounting_reconciled.tsv), [results/v2_cohort_summary.tsv](results/v2_cohort_summary.tsv), [results/m2_composition_donor.tsv](results/m2_composition_donor.tsv).
+
+---
+
 ## Summary (TL;DR)
 
-> Across **336 unique audited human donors** (**215 primary biological participants**; 748,097 qualifying PBMCs across single-cell cohorts plus 247 eligible sorted-cell bulk RNA-seq profiles), we integrate acute symptomatic COVID-19 PBMC scRNA-seq (`E-MTAB-10026`: 81 COVID-19 vs. 23 controls; 553,807 cells), European relapsing-remitting multiple sclerosis (RRMS) PBMC scRNA-seq (`GSE144744`: 11 vs. 11 treatment-naive female primary cohort, plus 20 vs. 21 combined baseline secondary cohort; 194,290 cells), and an independent UCSF treatment-naive RRMS sorted-cell bulk RNA-seq cohort (`GSE137143`: 89 primary donors contributing 63 vs. 18 CD4+ T, 62 vs. 20 CD8+ T, and 64 vs. 20 CD14+ monocyte profiles) under a versioned exploratory protocol ([V2_PROTOCOL.md](V2_PROTOCOL.md)) extending the Git-frozen V1 baseline ([PROTOCOL.md](PROTOCOL.md)).
+> We integrate **336 unique audited human donors** (**215 primary participants**; 748,097 qualifying PBMCs plus 247 sorted-cell bulk RNA-seq profiles) across acute COVID-19 PBMC scRNA-seq (`E-MTAB-10026`), multiple sclerosis PBMC scRNA-seq (`GSE144744`), and independent sorted-cell MS bulk RNA-seq (`GSE137143`) under a documented donor-level protocol ([V2_PROTOCOL.md](V2_PROTOCOL.md)).
 >
-> **Core scientific findings:**
-> 1. **Acute COVID-19** exhibits broad pan-lineage interferon, JAK–STAT, metabolic, and proliferation remodeling across every analytical modality (**5,736 of 15,218** whole-PBMC DEGs, **40/71** donor-level GSVA pathways, **11/14** PROGENy pathways, and **274/619** CollecTRI transcription factors at FDR < 0.05).
-> 2. **Multiple sclerosis** remains quiet in the underpowered 11 vs. 11 PBMC scRNA-seq arm even across **24 fine-grained author subclusters** (0–5 DEGs per subcluster; 0/24 compositional shifts at FDR < 0.05), whereas the larger independent **sorted-cell bulk cohort (`GSE137143`)** resolves robust within-cohort transcriptional remodeling (**288** CD4+ T, **322** CD8+ T, and **767** CD14+ monocyte DEGs; **22/71** donor-level GSVA pathways in CD14+ monocytes including TLR1/TLR2, TLR9, interleukin, TNF/NF-κB, IL-6/JAK/STAT3, and hypoxia signaling).
-> 3. **Cross-modality MS replication** shows zero global primary gene-level replication (primary 11v11 Spearman *ρ* = 0.026, −0.025, 0.018; zero bulk-to-scRNA gene replications) and no evidence of replication for V1's batch-localized fragile finding *ARHGEF25* (tested nonsignificant in bulk CD4+ FDR = 0.739 and CD8+ FDR = 0.977; filtered and not formally tested in CD14+), while demonstrating **modest pathway-level correspondence in monocytes** (secondary GSVA *ρ* = 0.429, 74.6% directional agreement; PROGENy *ρ* = 0.402; CAMERA *ρ* = 0.363).
-> 4. **Cross-cohort cell-type architecture** is highly transferable across independent laboratories (93.5–94.7% blind bidirectional Seurat v5 agreement on six matched lineages; MetaNeighbor diagonal AUROCs 0.907–1.000, with explicit open-set recognition limits on unsupported PBMCs), while independent **CellANOVA** evaluation (verified numerically equivalent to pinned `cellanova==0.1.0`) reduces batch variance but attenuates standardized COVID-19 IFN-α effects (~2.1×–2.2× after scale matching) and does not rescue MS cross-modality concordance, confirming raw integer UMI counts as primary for differential expression.
+> - **Acute COVID-19** triggers broad pan-lineage interferon, JAK–STAT, metabolic, and proliferation remodeling (**5,736 / 15,218** whole-PBMC DEGs, **40/71** donor GSVA pathways, **11/14** PROGENy pathways, and **274/619** CollecTRI transcription factors at FDR < 0.05).
+> - **Multiple sclerosis** stays quiet in the 11 vs. 11 treatment-naive PBMC scRNA-seq arm even across **24 fine-grained subclusters** (0–5 DEGs; 0/24 CLR shifts), whereas the larger independent **sorted-cell bulk cohort (`GSE137143`)** resolves **288** CD4+ T, **322** CD8+ T, and **767** CD14+ monocyte DEGs plus **22/71** donor-level GSVA pathways in CD14+ monocytes (TLR1/2, TLR9, interleukins, TNF/NF-κB, IL-6/JAK/STAT3, hypoxia).
+> - **Cross-modality MS replication** shows zero global primary gene-level replication (11v11 *ρ* = 0.026, −0.025, 0.018) and no evidence of replication for the batch-localized fragile PBMC finding *ARHGEF25* (CD4+ FDR = 0.739, CD8+ FDR = 0.977; CD14+ filtered/untested), alongside **modest pathway-level correspondence in monocytes** (secondary GSVA *ρ* = 0.429, 74.6% directional agreement).
+> - **Immune cell-type architecture** transfers cleanly across independent labs (**93.5–94.7%** blind bidirectional Seurat v5 agreement on six matched lineages; MetaNeighbor AUROCs **0.907–1.000**, with explicit open-set limits on unsupported PBMCs), while **CellANOVA** mixes batches but attenuates standardized COVID-19 IFN-α effects (~2.1×–2.2× after scale matching) without improving MS bulk concordance, keeping raw UMI counts primary for differential expression.
 
-### Collaborator Deliverables & Version Preservation
+### Reports
 
-- **V2.1 Executive Brief (4 pages):** [report/v2_executive_brief.pdf](report/v2_executive_brief.pdf) · [report/v2_executive_brief.html](report/v2_executive_brief.html) · source [report/v2_executive_brief.qmd](report/v2_executive_brief.qmd)
-- **V2.1 Full Scientific Report (25 pages, with Discussion, Conclusion, Technical Appendix & 20 references):** [report/v2_report.pdf](report/v2_report.pdf) · [report/v2_report.html](report/v2_report.html) · source [report/v2_report.qmd](report/v2_report.qmd) & [report/v2_references.bib](report/v2_references.bib)
-- **Versioned Branches & Tags:**
-  - `main` — Current V2.1 collaborator-ready release (tagged at [`v2.1-release`](https://github.com/DataCenter-NMC/comparative-immunogenomics/tree/v2.1-release))
-  - [`v1`](https://github.com/DataCenter-NMC/comparative-immunogenomics/tree/v1) — Preserved V1 final editorial baseline (`8a068679`; V1 scientific archival tag [`v1.0-release`](https://github.com/DataCenter-NMC/comparative-immunogenomics/tree/v1.0-release) at `a2b4f318`, V1 reports preserved at [report/executive_brief.pdf](report/executive_brief.pdf) and [report/report.pdf](report/report.pdf))
+- **Executive Brief (4 pages):** [PDF](report/v2_executive_brief.pdf) · [HTML](report/v2_executive_brief.html) · [Source](report/v2_executive_brief.qmd)
+- **Full Scientific Report (25 pages, with Discussion, Conclusion, Technical Appendix & 20 references):** [PDF](report/v2_report.pdf) · [HTML](report/v2_report.html) · [Source](report/v2_report.qmd) · [Bibliography](report/v2_references.bib)
 
 ### At a Glance
 
-| Dimension | Verified V2.1 Scale and Key Result |
+| Dimension | Scale and Key Result |
 |---|---|
 | **Three-Cohort Donor Scale** | **336 unique human donors** audited (**215 primary**, 19 secondary-only, 102 purely excluded; 19 repeat draws; 641 biological samples; 774 libraries/lanes): 130 COVID-19 scRNA (`E-MTAB-10026`), 62 MS scRNA (`GSE144744`), and 144 MS sorted-cell bulk (`GSE137143`, 247 eligible compartment profiles) |
 | **Acute COVID-19 Systemic Remodeling** | **5,736 / 15,218** whole-PBMC DEGs (1,632–4,143 per lineage), relative nonclassical monocyte depletion (CLR = −1.11, FDR = 0.0018), **40/71** donor GSVA pathways, **11/14** PROGENy pathways (JAK–STAT), and **274/619** CollecTRI donor-ULM TFs (STAT1, STAT2, IRF9, E2F) |
 | **Independent MS Bulk & Fine scRNA** | Sorted-cell bulk (`GSE137143`): **288** CD4+ T, **322** CD8+ T, **767** CD14+ monocyte DEGs (`edgeR` vs. `limma-voom` *ρ* = 0.94–0.96; NCBI vs. RSEM *ρ* = 0.81–0.85) and **22/71** CD14+ GSVA pathways; fine MS scRNA (`GSE144744`, *K* = 24, 19 DE-eligible): 0–5 DEGs and 0/24 CLR shifts at FDR < 0.05 |
 | **Cross-Modality Replication & 2D Synthesis** | Zero global primary MS gene replication (11v11 *ρ* = 0.026, −0.025, 0.018; 0 bulk-to-scRNA gene replications); modest secondary monocyte pathway concordance (GSVA *ρ* = 0.429, 74.6% directional agreement); 2D evidence synthesis separates within-cohort statistical support from cross-cohort corroboration; *ARHGEF25* shows no evidence of replication (tested NS in CD4/CD8; filtered in CD14+) |
 | **Reference Mapping & CellANOVA** | Blind bidirectional Seurat v5 mapping: **93.5% / 94.7%** matched 6-lineage pooled accepted agreement (91.43% / 86.12% all-qualifying; MetaNeighbor AUROCs 0.907–1.000; open-set `Other PBMC` caveat). CellANOVA (`_fast_calc_ME` verified `PASS_EQUIVALENT`, Pearson ≥ 0.9999999) mixes batches but attenuates standardized COVID IFN-α (~2.1×–2.2×) without rescuing MS bulk agreement |
-| **Reproducibility & Strict Verification** | Versioned protocols ([PROTOCOL.md](PROTOCOL.md), [V2_PROTOCOL.md](V2_PROTOCOL.md)), dual-locked V1/V2 R & Python/CellANOVA environments, tracked Slurm runs (27 V1 + 29 V2/V2.1 jobs), and strict contract suites (`COMP_IMMUNO_STRICT=1 make test && COMP_IMMUNO_STRICT=1 make v2_test`: 46 pytest + 316,013 testthat assertions; 0 fail/warn/skip) |
-
----
-
-## Study Design and Reconciled Donor Accounting
-
-All three approved human datasets were audited strictly from donor-level metadata with non-overlapping donor categories ([results/v2_donor_accounting_reconciled.tsv](results/v2_donor_accounting_reconciled.tsv)) so repeated longitudinal visits, technical sequencing lanes, and multi-compartment sorted profiles are never double-counted as independent participants. Raw integer counts remain untouched for all primary `edgeR` quasi-likelihood models, supplemented by `limma-voom` and correlation-aware `CAMERA` sensitivity checks.
-
-| Dataset (Accession) | Modality & Comparison Arm | Audited Unique Donors | Primary Unique | Secondary-Only | Purely Excluded | Repeat Bio Samples | Total Bio Samples | Libraries / Lanes | Eligible Bulk Profiles (3/2/1-comp) |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---|
-| **COVID-19 PBMC scRNA-seq** (`E-MTAB-10026`) | Acute symptomatic COVID-19 (81) vs. unstimulated controls (23); 553,807 qualifying PBMCs; adjusted for sex, age, site | **130** | **104** | 0 | 26 | 10 *(by primary donors)* | 143 | 143 | N/A |
-| **MS PBMC scRNA-seq** (`GSE144744`) | Primary treatment-naive female RRMS (11 vs. 11; 122,806 cells; age + batch); secondary combined baseline RRMS (20 vs. 21; 194,290 cells; includes 9 previously treated MS1 + 10 HI1) | **62** | **22** | **19** | 21 *(10 PPMS, 10 HI3, 1 nat-only)* | 9 *(post-natalizumab)* | 71 | 204 | N/A |
-| **MS Sorted-Cell Bulk RNA-seq** (`GSE137143`) | Treatment-naive RRMS (67) vs. healthy controls (22) independently in purified CD4+ T (63 vs. 18), CD8+ T (62 vs. 20), and CD14+ monocytes (64 vs. 20); NCBI GRCh38.p13 counts (9 marker-discordant GSMs & 8 missing-count GSMs excluded) | **144** | **89** | 0 | 55 *(39 CIS, 12 PP, 2 RIS, 1 SP, 1 Unk)* | 0 *(3 sole `*rep` kept)* | 427 | 427 | **247** (`81` CD4, `82` CD8, `84` CD14; `76` / `6` / `7` donors) |
-| **Total Across 3 Datasets** | **Human-only, strictly non-overlapping donor accounting** | **336** | **215** | **19** | **102** | **19** | **641** | **774** | **247** |
-
-> **Cohort independence vs. identity proof:** Zero exact donor ID overlap exists across the three cohorts, and geographic/institutional provenance (`E-MTAB-10026` UK multi-center Cambridge/Newcastle/Sanger; `GSE144744` Oxford/Muenster European cohorts; `GSE137143` UCSF EPIC/ORIGINS, San Francisco) provides strong support for cohort independence; however, public de-identified repository IDs are not globally linked cryptographic identity keys.
-
-<p align="center">
-  <img src="figures/v2_main/fig1_v2_study_design_three_cohorts.png" alt="Figure 1: Three-cohort comparative immunogenomics workflow, reconciled unique donor accounting, primary age distributions, and PBMC composition" width="100%" />
-</p>
-
-> **Figure 1 | Three-cohort study design and reconciled unique donor accounting.** Conceptual multi-modal workflow across the three approved human datasets (**a**); non-overlapping unique donor accounting separating primary, secondary-only, and purely excluded participants alongside sample, lane, and sorted-compartment totals (**b**); primary donor age distributions (**c**); and mean seven-compartment PBMC composition in the single-cell cohorts alongside eligible sorted-cell bulk sample sizes (**d**). Vector exports: [PDF](figures/v2_main/fig1_v2_study_design_three_cohorts.pdf) · [SVG](figures/v2_main/fig1_v2_study_design_three_cohorts.svg) · Source tables: [results/v2_donor_accounting_reconciled.tsv](results/v2_donor_accounting_reconciled.tsv), [results/v2_cohort_summary.tsv](results/v2_cohort_summary.tsv), [results/m2_composition_donor.tsv](results/m2_composition_donor.tsv).
+| **Reproducibility & Strict Verification** | Versioned protocols ([V2_PROTOCOL.md](V2_PROTOCOL.md), [PROTOCOL.md](PROTOCOL.md)), locked R & Python/CellANOVA environments, 56 tracked Slurm runs, and strict contract suites (`46` pytest + `316,013` testthat assertions; `0` fail/warn/skip) |
 
 ---
 
@@ -86,7 +68,7 @@ All three approved human datasets were audited strictly from donor-level metadat
 ### 1. Broad Systemic Interferon-Associated Remodeling in Acute COVID-19
 
 - **Differential Expression & Relative Composition:** Acute symptomatic COVID-19 (*n* = 81 vs. 23) broadly alters peripheral blood transcription across whole PBMC (**5,736 / 15,218** genes at FDR < 0.05: 2,782 up, 2,954 down) and every canonical lineage (classical monocytes 4,143; nonclassical monocytes 3,903; NK cells 2,650; CD4+ T 2,444; B cells 1,789; CD8+ T 1,632), accompanied by a significant **relative** depletion of nonclassical monocytes (adjusted CLR = −1.11, FDR = 0.0018).
-- **Multi-Method Convergence:** Type I and II interferon, JAK–STAT, antigen cross-presentation, oxidative phosphorylation, and E2F cell-cycle programs converge across donor-level **GSVA** (**40/71** pathways FDR < 0.05), **PROGENy** (**11/14** pathways, led by JAK–STAT), **CollecTRI** (**274/619** donor-ULM TFs, led by STAT1, STAT2, IRF9, IRF1, and E2F family members), **singscore**, and single-cell **UCell** scoring aggregated to donor medians. Correlation-aware **CAMERA** sensitivity analysis ([results/m6_camera_prioritized_summary.tsv](results/m6_camera_prioritized_summary.tsv)) preserves directional agreement across 66/70 pathways while demonstrating how empirical inter-gene correlation estimation (*r* = 0.03–0.45) attenuates competitive pathway *p*-values relative to rank-based `fgsea` (highlighting the distinction between robust COVID-19 interferon remodeling and method-dependent cross-disease pathway opposition).
+- **Multi-Method Convergence:** Type I and II interferon, JAK–STAT, antigen cross-presentation, oxidative phosphorylation, and E2F cell-cycle programs converge across donor-level **GSVA** (**40/71** pathways FDR < 0.05), **PROGENy** (**11/14** pathways, led by JAK–STAT), **CollecTRI** (**274/619** donor-ULM TFs, led by STAT1, STAT2, IRF9, IRF1, and E2F family members), **singscore**, and single-cell **UCell** scoring aggregated to donor medians. Correlation-aware **CAMERA** sensitivity analysis ([results/m6_camera_prioritized_summary.tsv](results/m6_camera_prioritized_summary.tsv)) preserves directional agreement across 66/70 pathways while demonstrating how empirical inter-gene correlation estimation (*r* = 0.03–0.45) attenuates competitive pathway *p*-values relative to rank-based `fgsea` (distinguishing robust COVID-19 interferon remodeling from method-dependent cross-disease pathway opposition).
 
 ### 2. Cell-Population-Associated MS Alterations (Fine-Grained scRNA-seq & Independent Sorted-Cell Bulk)
 
@@ -119,7 +101,7 @@ All three approved human datasets were audited strictly from donor-level metadat
 | `FBXO7` | CD8+ T | Secondary (20v21) | +0.242 (0.00295 / 0.9998) | +0.109 (0.002317) | **0.03863** |
 | `DAG1` | Classical → CD14+ Mono | Secondary (20v21) | +0.400 (0.00533 / 0.9998) | +0.143 (0.000237) | **0.01187** |
 
-- ***ARHGEF25* Compartment Audit & Two-Dimensional Evidence Synthesis:** *ARHGEF25* (the sole V1 whole-PBMC MS hit, confined to 2/11 healthy controls in batch `HE-MK-003`) shows no evidence of replication in formally tested bulk CD4+ T (log₂FC = −0.132, *P* = 0.433, genome-wide FDR = 0.739) or CD8+ T cells (log₂FC = −0.011, *P* = 0.941, FDR = 0.977) and failed low-expression filtering (`filterByExpr`: 20/64 RR, 6/20 HC nonzero) in CD14+ monocytes (not formally tested). Across all 12 principal study findings ([results/v2_m6_five_tier_evidence_synthesis.tsv](results/v2_m6_five_tier_evidence_synthesis.tsv)), **within-cohort statistical support** is explicitly separated from **cross-cohort corroboration**, distinguishing robust within-cohort bulk DE (`288`/`322`/`767`) and CD14+ GSVA (`22/71`) from method-dependent neddylation enrichment and unsupported primary single-cell hits. Signed Stouffer summaries are reported strictly as descriptive cross-context syntheses rather than pooled estimates of a common disease effect.
+- ***ARHGEF25* Compartment Audit & Two-Dimensional Evidence Synthesis:** *ARHGEF25* (the sole whole-PBMC MS scRNA-seq hit, confined to 2/11 healthy controls in batch `HE-MK-003`) shows no evidence of replication in formally tested bulk CD4+ T (log₂FC = −0.132, *P* = 0.433, genome-wide FDR = 0.739) or CD8+ T cells (log₂FC = −0.011, *P* = 0.941, FDR = 0.977) and failed low-expression filtering (`filterByExpr`: 20/64 RR, 6/20 HC nonzero) in CD14+ monocytes (not formally tested). Across all 12 principal study findings ([results/v2_m6_five_tier_evidence_synthesis.tsv](results/v2_m6_five_tier_evidence_synthesis.tsv)), **within-cohort statistical support** is explicitly separated from **cross-cohort corroboration**, distinguishing robust within-cohort bulk DE (`288`/`322`/`767`) and CD14+ GSVA (`22/71`) from method-dependent neddylation enrichment and unsupported primary single-cell hits. Signed Stouffer summaries are reported strictly as descriptive cross-context syntheses rather than pooled estimates of a common disease effect.
 
 <p align="center">
   <img src="figures/v2_main/fig4_v2_pathway_landscapes_gsva_progeny.png" alt="Figure 4: Cross-cohort GSVA and PROGENy pathway landscapes, CD14+ MS monocyte GSVA highlights, and two-dimensional evidence synthesis" width="100%" />
@@ -162,7 +144,7 @@ All three approved human datasets were audited strictly from donor-level metadat
 
 ### Main Figures Atlas (`figures/v2_main/`)
 
-All seven redesigned Nature-family main figures (`188 mm` / `7.40 in` width) are generated programmatically from tracked tables in [R/v2_m7_figures.R](R/v2_m7_figures.R) and exported in vector (`.pdf`, `.svg` ≤ 13 MB) and `400 DPI .png` formats:
+All seven Nature-family main figures (`188 mm` / `7.40 in` width) are generated programmatically from tracked tables in [R/v2_m7_figures.R](R/v2_m7_figures.R) and exported in vector (`.pdf`, `.svg` ≤ 13 MB) and `400 DPI .png` formats:
 
 | Figure | Analytical Scope | Exports | Primary Source Tables |
 |---|---|---|---|
@@ -170,9 +152,24 @@ All seven redesigned Nature-family main figures (`188 mm` / `7.40 in` width) are
 | **Fig. 2** | Fine-grained MS subclusters (*K* = 24), broad-vs-fine logFC concordance, relative CLR shifts, and compartment DEGs | [PDF](figures/v2_main/fig2_v2_cellular_responses_ms_fine.pdf) · [SVG](figures/v2_main/fig2_v2_cellular_responses_ms_fine.svg) · [PNG](figures/v2_main/fig2_v2_cellular_responses_ms_fine.png) | [`v2_m2_ms_broad_vs_fine_comparison.tsv`](results/v2_m2_ms_broad_vs_fine_comparison.tsv), [`v2_m2_ms_subcluster_composition_tests.tsv`](results/v2_m2_ms_subcluster_composition_tests.tsv), [`v2_m1_gse137143_de_summary.tsv`](results/v2_m1_gse137143_de_summary.tsv) |
 | **Fig. 3** | Primary & secondary MS cross-modality scatters, sorted-cell bulk volcano plots, exploratory candidates, and *ARHGEF25* audit | [PDF](figures/v2_main/fig3_v2_ms_cross_modality_replication.pdf) · [SVG](figures/v2_main/fig3_v2_ms_cross_modality_replication.svg) · [PNG](figures/v2_main/fig3_v2_ms_cross_modality_replication.png) | [`v2_m1_gse137143_de_cd4.tsv`](results/v2_m1_gse137143_de_cd4.tsv), [`v2_m1_gse137143_de_cd8.tsv`](results/v2_m1_gse137143_de_cd8.tsv), [`v2_m1_gse137143_de_cd14.tsv`](results/v2_m1_gse137143_de_cd14.tsv), [`v2_m6_exploratory_candidate_highlights.tsv`](results/v2_m6_exploratory_candidate_highlights.tsv), [`v2_m6_arhgef25_replication_check.tsv`](results/v2_m6_arhgef25_replication_check.tsv) |
 | **Fig. 4** | Cross-cohort GSVA and PROGENy pathway landscapes, CD14+ monocyte GSVA highlights, and 2D 12-finding synthesis | [PDF](figures/v2_main/fig4_v2_pathway_landscapes_gsva_progeny.pdf) · [SVG](figures/v2_main/fig4_v2_pathway_landscapes_gsva_progeny.svg) · [PNG](figures/v2_main/fig4_v2_pathway_landscapes_gsva_progeny.png) | [`v2_m4_gsva_disease_effects.tsv`](results/v2_m4_gsva_disease_effects.tsv), [`v2_m5_progeny_disease_effects.tsv`](results/v2_m5_progeny_disease_effects.tsv), [`v2_m6_five_tier_evidence_synthesis.tsv`](results/v2_m6_five_tier_evidence_synthesis.tsv) |
-| **Fig. 5** | Restored bidirectional Seurat v5 UMAPs, confusion matrices (`Other PBMC` & rejected cells), donor bootstrap CIs, and MetaNeighbor AUROC | [PDF](figures/v2_main/fig5_v2_cross_cohort_replicability_ucell.pdf) · [SVG](figures/v2_main/fig5_v2_cross_cohort_replicability_ucell.svg) · [PNG](figures/v2_main/fig5_v2_cross_cohort_replicability_ucell.png) | [`m3b_mapping_metrics.tsv`](results/m3b_mapping_metrics.tsv), [`m6_m3b_donor_uncertainty.tsv`](results/m6_m3b_donor_uncertainty.tsv), [`m3d_metaneighbor_auroc.tsv`](results/m3d_metaneighbor_auroc.tsv) |
+| **Fig. 5** | Bidirectional Seurat v5 UMAPs, confusion matrices (`Other PBMC` & rejected cells), donor bootstrap CIs, and MetaNeighbor AUROC | [PDF](figures/v2_main/fig5_v2_cross_cohort_replicability_ucell.pdf) · [SVG](figures/v2_main/fig5_v2_cross_cohort_replicability_ucell.svg) · [PNG](figures/v2_main/fig5_v2_cross_cohort_replicability_ucell.png) | [`m3b_mapping_metrics.tsv`](results/m3b_mapping_metrics.tsv), [`m6_m3b_donor_uncertainty.tsv`](results/m6_m3b_donor_uncertainty.tsv), [`m3d_metaneighbor_auroc.tsv`](results/m3d_metaneighbor_auroc.tsv) |
 | **Fig. 6** | Uncorrected / Harmony / CellANOVA UMAPs, batch-mixing and cell-identity metrics, scale-matched IFN, and MS bulk concordance | [PDF](figures/v2_main/fig6_v2_cellanova_recovery_evaluation.pdf) · [SVG](figures/v2_main/fig6_v2_cellanova_recovery_evaluation.svg) · [PNG](figures/v2_main/fig6_v2_cellanova_recovery_evaluation.png) | [`v2_m3_cellanova_equivalence_check.tsv`](results/v2_m3_cellanova_equivalence_check.tsv), [`v2_m3_cellanova_eval_batch_identity.tsv`](results/v2_m3_cellanova_eval_batch_identity.tsv), [`v2_m3_cellanova_scale_matched_ifn.tsv`](results/v2_m3_cellanova_scale_matched_ifn.tsv), [`v2_m3_cellanova_ms_gse137143_corroboration.tsv`](results/v2_m3_cellanova_ms_gse137143_corroboration.tsv) |
 | **Fig. 7** | CollecTRI donor-ULM TF activity heatmap, TF activity vs. mRNA scatter, and crossing-minimized curated regulatory networks | [PDF](figures/v2_main/fig7_v2_tf_activity_regulatory_networks.pdf) · [SVG](figures/v2_main/fig7_v2_tf_activity_regulatory_networks.svg) · [PNG](figures/v2_main/fig7_v2_tf_activity_regulatory_networks.png) | [`v2_m5_collectri_tf_activities.tsv`](results/v2_m5_collectri_tf_activities.tsv), [`v2_m5_regulatory_network_nodes.tsv`](results/v2_m5_regulatory_network_nodes.tsv), [`v2_m5_regulatory_network_edges.tsv`](results/v2_m5_regulatory_network_edges.tsv) |
+
+---
+
+## Study Design and Reconciled Donor Accounting
+
+See **Figure 1** at the top of this page for the conceptual three-cohort workflow, reconciled donor counts, primary donor age distributions, and PBMC composition. All three approved human datasets were audited directly from donor-level metadata with strictly non-overlapping donor categories ([results/v2_donor_accounting_reconciled.tsv](results/v2_donor_accounting_reconciled.tsv)) so repeated longitudinal visits, technical sequencing lanes, and multi-compartment sorted profiles are never double-counted as independent participants. Raw integer counts remain untouched for all primary `edgeR` quasi-likelihood models, supplemented by `limma-voom` and correlation-aware `CAMERA` sensitivity checks.
+
+| Dataset (Accession) | Modality & Comparison Arm | Audited Unique Donors | Primary Unique | Secondary-Only | Purely Excluded | Repeat Bio Samples | Total Bio Samples | Libraries / Lanes | Eligible Bulk Profiles (3/2/1-comp) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| **COVID-19 PBMC scRNA-seq** (`E-MTAB-10026`) | Acute symptomatic COVID-19 (81) vs. unstimulated controls (23); 553,807 qualifying PBMCs; adjusted for sex, age, site | **130** | **104** | 0 | 26 | 10 *(by primary donors)* | 143 | 143 | N/A |
+| **MS PBMC scRNA-seq** (`GSE144744`) | Primary treatment-naive female RRMS (11 vs. 11; 122,806 cells; age + batch); secondary combined baseline RRMS (20 vs. 21; 194,290 cells; includes 9 previously treated MS1 + 10 HI1) | **62** | **22** | **19** | 21 *(10 PPMS, 10 HI3, 1 nat-only)* | 9 *(post-natalizumab)* | 71 | 204 | N/A |
+| **MS Sorted-Cell Bulk RNA-seq** (`GSE137143`) | Treatment-naive RRMS (67) vs. healthy controls (22) independently in purified CD4+ T (63 vs. 18), CD8+ T (62 vs. 20), and CD14+ monocytes (64 vs. 20); NCBI GRCh38.p13 counts (9 marker-discordant GSMs & 8 missing-count GSMs excluded) | **144** | **89** | 0 | 55 *(39 CIS, 12 PP, 2 RIS, 1 SP, 1 Unk)* | 0 *(3 sole `*rep` kept)* | 427 | 427 | **247** (`81` CD4, `82` CD8, `84` CD14; `76` / `6` / `7` donors) |
+| **Total Across 3 Datasets** | **Human-only, strictly non-overlapping donor accounting** | **336** | **215** | **19** | **102** | **19** | **641** | **774** | **247** |
+
+> **Cohort independence vs. identity proof:** Zero exact donor ID overlap exists across the three cohorts, and geographic/institutional provenance (`E-MTAB-10026` UK multi-center Cambridge/Newcastle/Sanger; `GSE144744` Oxford/Muenster European cohorts; `GSE137143` UCSF EPIC/ORIGINS, San Francisco) provides strong support for cohort independence; however, public de-identified repository IDs are not globally linked cryptographic identity keys.
 
 ---
 
@@ -207,31 +204,31 @@ Build the isolated locked environments locally (outside version control under `$
 # 1. Primary Python environment (uv; Python 3.12)
 UV_PROJECT_ENVIRONMENT="$SCRATCH_ROOT/envs/py-uv" uv sync --frozen
 
-# 2. V2 R / Bioconductor / Seurat v5 / GSVA / decoupleR / Quarto environment (Conda/Mamba)
+# 2. Primary R / Bioconductor / Seurat v5 / GSVA / decoupleR / Quarto environment (Conda/Mamba)
 mamba env create -p "$SCRATCH_ROOT/envs/comp-immuno-v2" -f envs/v2_environment.yml
 
 # 3. Isolated CellANOVA / Harmony Python environment (Python 3.11)
 mamba env create -p "$SCRATCH_ROOT/envs/py-cellanova" -f envs/v2_cellanova_environment.yml
 
-# 4. Optional: preserved V1 R / Quarto environment (for V1 testthat / V1 figure reproduction)
+# 4. Optional: baseline R / Quarto environment (for baseline testthat / figure reproduction)
 mamba env create -p "$SCRATCH_ROOT/envs/comp-immuno" -f envs/environment.yml
 ```
 
 ### Step 2: Quick Start (Local Audit, Figures & Reports Without Raw Downloads)
 
-Because all compact result tables (`results/*.tsv`), Slurm logs (`logs/*.tsv`), and automated test suites (`tests/`) are tracked in Git, you can audit every V1 and V2.1 claim and rebuild publication reports locally without downloading raw expression archives:
+Because all compact result tables (`results/*.tsv`), Slurm logs (`logs/*.tsv`), and automated test suites (`tests/`) are tracked in Git, you can audit every numerical claim and rebuild publication reports locally without downloading raw expression archives:
 
 ```bash
-# 1. Run strict automated verification for BOTH V1 and V2.1 (46 pytest + 316,013 testthat assertions)
+# 1. Run strict automated verification suites (46 pytest + 316,013 testthat assertions)
 COMP_IMMUNO_STRICT=1 make test && COMP_IMMUNO_STRICT=1 make v2_test
 
-# 2. Recompile V2.1 Executive Brief and Full Scientific Report (HTML + PDF)
+# 2. Recompile Executive Brief and Full Scientific Report (HTML + PDF)
 make v2_local_reports
 
-# 3. Regenerate V2.1 main (Figs 1–7) and supplementary (13 suites) figures (requires scratch intermediates for UMAP/marker panels)
+# 3. Regenerate Main (Figs 1–7) and Supplementary (13 suites) figures (requires scratch intermediates for UMAP/marker panels)
 make v2_local_figures
 
-# 4. Optional: regenerate preserved V1 figures and reports
+# 4. Optional: regenerate archived baseline figures and reports
 make local_figures && make local_reports
 ```
 
@@ -240,19 +237,19 @@ make local_figures && make local_reports
 To reproduce the complete study from raw public archives (`E-MTAB-10026`, `GSE144744`, `GSE137143`) on a Slurm HPC cluster:
 
 ```bash
-# --- V1 Baseline (M0–M6): E-MTAB-10026 & GSE144744 ---
+# --- Stage 1: Single-Cell PBMC Cohorts (E-MTAB-10026 & GSE144744) ---
 make m0_uv_sync              # Lock & sync isolated Python uv environment
-make m0_env_download         # Build V1 R/Quarto Conda env & download E-MTAB-10026 + GSE144744
+make m0_env_download         # Build baseline R/Quarto Conda env & download E-MTAB-10026 + GSE144744
 make m0_verify               # Verify raw UMI counts, RNA-only filter, lane collapse, and cohorts
 make m1                      # Whole-PBMC edgeR QL DE, singscore & common-universe fgsea
 make m2                      # 7-compartment CLR composition & lineage pseudobulk DE/fgsea
 make m3                      # Blind bidirectional Seurat v5 mapping, UCell & MetaNeighbor
 make m4                      # 4-way taxonomy, LODO stability (104/22 folds) & sensitivities S1–S4
 make m6                      # CAMERA sensitivity, SDRF audit, S5–S6 models, ARHGEF25 & donor CIs
-make m5                      # V1 main/supplementary figures & V1 reports
+make m5                      # Baseline figures & reports
 
-# --- V2 / V2.1 Extension (V2-M0–V2-M8): GSE137143, Fine MS, CellANOVA, GSVA, decoupleR ---
-make v2_m0                   # Build V2 R + CellANOVA envs, download & audit GSE137143, snapshot PROGENy/CollecTRI
+# --- Stage 2: Sorted Bulk MS, Fine Subclusters, CellANOVA, GSVA & Regulatory Networks ---
+make v2_m0                   # Build R + CellANOVA envs, download & audit GSE137143, snapshot PROGENy/CollecTRI
 make v2_m1                   # Independent MS sorted-cell bulk DE (edgeR + limma-voom), fgsea, CAMERA & Kim 2021 check
 make v2_m2                   # Fine-grained GSE144744 K=24 subcluster markers, CLR, DE, pathways & UCell
 sbatch slurm/v2_m3_prepare.sbatch && sbatch slurm/v2_m3_feasibility.sbatch
@@ -262,7 +259,7 @@ sbatch slurm/v2_m3_verify_equivalence.sbatch  # Verify _fast_calc_ME vs official
 make v2_m4                   # Donor-level GSVA across all three cohorts & multi-method comparison
 make v2_m5                   # decoupleR PROGENy, CollecTRI donor/DE-stat ULM & curated regulatory networks
 sbatch slurm/v2_m6_synthesis.sbatch           # Cross-modality replication, exploratory highlights & 2D synthesis
-make v2_m7                   # Generate V2.1 Figs 1–7, 13 supplementary suites & Quarto HTML/PDF reports
+make v2_m7                   # Generate Figs 1–7, 13 supplementary suites & Quarto HTML/PDF reports
 
 # --- Final Strict Verification ---
 COMP_IMMUNO_STRICT=1 make test && COMP_IMMUNO_STRICT=1 make v2_test
@@ -270,41 +267,41 @@ COMP_IMMUNO_STRICT=1 make test && COMP_IMMUNO_STRICT=1 make v2_test
 
 ### Script & Module Reference
 
-#### V2 / V2.1 Python Data Engineering, CellANOVA & Release Scripts (`python/`)
+#### Core Python Data Engineering, CellANOVA & Packaging Scripts (`python/`)
 
-| Script | Stage | Responsibility |
-|---|---|---|
-| [`python/v2_m0_init_and_download.py`](python/v2_m0_init_and_download.py) | V2-M0 | Downloads `GSE137143` NCBI raw counts, series matrix, and author supplements with SHA-256 verification and pre-DE marker-purity auditing (`results/v2_provenance_manifest.tsv`). |
-| [`python/v2_m1_prepare_gse137143.py`](python/v2_m1_prepare_gse137143.py) | V2-M1 | Aligns `GSE137143` donor metadata, enforces eligibility and marker-purity exclusions (9 discordant GSMs, 8 missing-count GSMs), and builds compartment-specific CD4+ T, CD8+ T, and CD14+ count matrices. |
-| [`python/v2_m2_prepare_ms_fine.py`](python/v2_m2_prepare_ms_fine.py) | V2-M2 | Extracts `GSE144744` *K* = 24 original author subclusters, verifies canonical markers, computes whole-PBMC/parent-lineage composition inputs, and aggregates donor subcluster raw UMI pseudobulks. |
-| [`python/v2_m3_prepare_cellanova.py`](python/v2_m3_prepare_cellanova.py) | V2-M3 | Audits control-pool batch overlap (excluding Sanger 0-control site in COVID-19) and prepares HVG-filtered sparse single-cell inputs for independent COVID-19 and MS CellANOVA runs. |
-| [`python/v2_m3_run_cellanova.py`](python/v2_m3_run_cellanova.py) | V2-M3 | Executes independent Uncorrected, Harmony, and control-pool CellANOVA runs (`_fast_calc_ME`), hyperparameter sweeps, and held-out control-pool evaluations. |
-| [`python/v2_m3_eval_cellanova.py`](python/v2_m3_eval_cellanova.py) | V2-M3 | Evaluates batch mixing, cell-type kNN identity preservation, donor-level expression/signature concordance, and UMAP visualization exports across Uncorrected, Harmony, and CellANOVA. |
-| [`python/v2_m3_verify_equivalence.py`](python/v2_m3_verify_equivalence.py) | V2.1 | Verifies numerical equivalence of `_fast_calc_ME` against official `cellanova.model.calc_ME` on 15,000-cell COVID/MS subsets and computes scale-matched (`lognorm`, `scale`, `denoised`) IFN effects. |
-| [`python/v2_1_reconcile_accounting.py`](python/v2_1_reconcile_accounting.py) | V2.1 | Reconciles non-overlapping unique donor accounting across all three cohorts directly from raw donor/cell/sample metadata (`results/v2_donor_accounting_reconciled.tsv`). |
-| [`python/v2_m8_build_release.py`](python/v2_m8_build_release.py) & [`python/v2_1_build_release.py`](python/v2_1_build_release.py) | V2-M8 / V2.1 | Builds checksummed V2.0 and V2.1 collaborator release ZIPs, complete figure bundles, `RELEASE_GUIDE.md`, and `SHA256SUMS.txt`. |
+| Script | Responsibility |
+|---|---|
+| [`python/v2_m0_init_and_download.py`](python/v2_m0_init_and_download.py) | Downloads `GSE137143` NCBI raw counts, series matrix, and author supplements with SHA-256 verification and pre-DE marker-purity auditing (`results/v2_provenance_manifest.tsv`). |
+| [`python/v2_m1_prepare_gse137143.py`](python/v2_m1_prepare_gse137143.py) | Aligns `GSE137143` donor metadata, enforces eligibility and marker-purity exclusions (9 discordant GSMs, 8 missing-count GSMs), and builds compartment-specific CD4+ T, CD8+ T, and CD14+ count matrices. |
+| [`python/v2_m2_prepare_ms_fine.py`](python/v2_m2_prepare_ms_fine.py) | Extracts `GSE144744` *K* = 24 original author subclusters, verifies canonical markers, computes whole-PBMC/parent-lineage composition inputs, and aggregates donor subcluster raw UMI pseudobulks. |
+| [`python/v2_m3_prepare_cellanova.py`](python/v2_m3_prepare_cellanova.py) | Audits control-pool batch overlap (excluding Sanger 0-control site in COVID-19) and prepares HVG-filtered sparse single-cell inputs for independent COVID-19 and MS CellANOVA runs. |
+| [`python/v2_m3_run_cellanova.py`](python/v2_m3_run_cellanova.py) | Executes independent Uncorrected, Harmony, and control-pool CellANOVA runs (`_fast_calc_ME`), hyperparameter sweeps, and held-out control-pool evaluations. |
+| [`python/v2_m3_eval_cellanova.py`](python/v2_m3_eval_cellanova.py) | Evaluates batch mixing, cell-type kNN identity preservation, donor-level expression/signature concordance, and UMAP visualization exports across Uncorrected, Harmony, and CellANOVA. |
+| [`python/v2_m3_verify_equivalence.py`](python/v2_m3_verify_equivalence.py) | Verifies numerical equivalence of `_fast_calc_ME` against official `cellanova.model.calc_ME` on 15,000-cell COVID/MS subsets and computes scale-matched (`lognorm`, `scale`, `denoised`) IFN effects. |
+| [`python/v2_1_reconcile_accounting.py`](python/v2_1_reconcile_accounting.py) | Reconciles non-overlapping unique donor accounting across all three cohorts directly from raw donor/cell/sample metadata (`results/v2_donor_accounting_reconciled.tsv`). |
+| [`python/v2_1_build_release.py`](python/v2_1_build_release.py) & [`python/v2_m8_build_release.py`](python/v2_m8_build_release.py) | Builds checksummed collaborator release ZIPs, complete figure bundles, `RELEASE_GUIDE.md`, and `SHA256SUMS.txt`. |
 
-#### V2 / V2.1 R Statistical Inference, GSVA, Regulatory Networks & Figures (`R/`)
+#### Core R Statistical Inference, GSVA, Regulatory Networks & Figures (`R/`)
 
-| Script | Stage | Responsibility |
-|---|---|---|
-| [`R/v2_m1_gse137143_de_pathway.R`](R/v2_m1_gse137143_de_pathway.R) | V2-M1 | Runs `edgeR` QL (primary), `limma-voom`, age-adjusted, and RSEM concordance models for CD4+ T, CD8+ T, and CD14+ monocytes, plus `fgsea`, `CAMERA`, and Kim *et al.* neddylation comparisons. |
-| [`R/v2_m2_ms_fine_de_pathway.R`](R/v2_m2_ms_fine_de_pathway.R) | V2-M2 | Performs whole-PBMC and parent-lineage CLR composition tests, primary/secondary subcluster `edgeR` QL DE, `fgsea`/`CAMERA`, donor `UCell` signature tests, and broad-vs-fine concordance. |
-| [`R/v2_m3_corroborate_gse137143.R`](R/v2_m3_corroborate_gse137143.R) | V2-M3 | Independently tests whether CellANOVA denoising improves `GSE144744` MS gene/pathway concordance against `GSE137143` sorted bulk profiles (never used for tuning). |
-| [`R/v2_m4_gsva.R`](R/v2_m4_gsva.R) | V2-M4 | Computes donor-level `GSVA` (`2.0.0`) across 71 harmonized pathways (70 V1 panel + `REACTOME_NEDDYLATION`) across all three cohorts and compares against `fgsea`, `CAMERA`, `singscore`, and `UCell`. |
-| [`R/v2_m5_decoupler_networks.R`](R/v2_m5_decoupler_networks.R) | V2-M5 | Infers `PROGENy` signaling footprints, `CollecTRI` `donor_ulm` and `de_stat_ulm` TF activities, and builds signed TF–target regulatory network node/edge tables. |
-| [`R/v2_m6_replication_synthesis.R`](R/v2_m6_replication_synthesis.R) | V2-M6 / V2.1 | Executes bidirectional MS cross-modality gene/pathway replication, exploratory top-50 candidate highlights, *ARHGEF25* compartment audit, descriptive Stouffer/LODO synthesis, and 2D evidence table. |
-| [`R/v2_m7_figures.R`](R/v2_m7_figures.R) | V2-M7 / V2.1 | Generates all 7 V2.1 Nature-family main figures (`figures/v2_main/`) and 13 hierarchical supplementary suites (`figures/v2_supplementary/`) in PDF, SVG, and 400 DPI PNG. |
-| [`R/common/v2_utils.R`](R/common/v2_utils.R) & [`R/common/v2_plot_theme.R`](R/common/v2_plot_theme.R) | Shared | Portable V2 path/I/O/schema helpers and unified Nature-family 188 mm display typography and colorblind-safe palettes. |
+| Script | Responsibility |
+|---|---|
+| [`R/v2_m1_gse137143_de_pathway.R`](R/v2_m1_gse137143_de_pathway.R) | Runs `edgeR` QL (primary), `limma-voom`, age-adjusted, and RSEM concordance models for CD4+ T, CD8+ T, and CD14+ monocytes, plus `fgsea`, `CAMERA`, and Kim *et al.* neddylation comparisons. |
+| [`R/v2_m2_ms_fine_de_pathway.R`](R/v2_m2_ms_fine_de_pathway.R) | Performs whole-PBMC and parent-lineage CLR composition tests, primary/secondary subcluster `edgeR` QL DE, `fgsea`/`CAMERA`, donor `UCell` signature tests, and broad-vs-fine concordance. |
+| [`R/v2_m3_corroborate_gse137143.R`](R/v2_m3_corroborate_gse137143.R) | Independently tests whether CellANOVA denoising improves `GSE144744` MS gene/pathway concordance against `GSE137143` sorted bulk profiles (never used for tuning). |
+| [`R/v2_m4_gsva.R`](R/v2_m4_gsva.R) | Computes donor-level `GSVA` (`2.0.0`) across 71 harmonized pathways across all three cohorts and compares against `fgsea`, `CAMERA`, `singscore`, and `UCell`. |
+| [`R/v2_m5_decoupler_networks.R`](R/v2_m5_decoupler_networks.R) | Infers `PROGENy` signaling footprints, `CollecTRI` `donor_ulm` and `de_stat_ulm` TF activities, and builds signed TF–target regulatory network node/edge tables. |
+| [`R/v2_m6_replication_synthesis.R`](R/v2_m6_replication_synthesis.R) | Executes bidirectional MS cross-modality gene/pathway replication, exploratory top-50 candidate highlights, *ARHGEF25* compartment audit, descriptive Stouffer/LODO synthesis, and 2D evidence table. |
+| [`R/v2_m7_figures.R`](R/v2_m7_figures.R) | Generates all 7 Nature-family main figures (`figures/v2_main/`) and 13 hierarchical supplementary suites (`figures/v2_supplementary/`) in PDF, SVG, and 400 DPI PNG. |
+| [`R/common/v2_utils.R`](R/common/v2_utils.R) & [`R/common/v2_plot_theme.R`](R/common/v2_plot_theme.R) | Portable path/I/O/schema helpers and unified Nature-family 188 mm display typography and colorblind-safe palettes. |
 
-#### V2 / V2.1 Slurm Batch Scripts (`slurm/`)
+#### Slurm Batch Scripts (`slurm/`)
 
 - `slurm/v2_m0_envs.sbatch`, `slurm/v2_m0_download_audit.sbatch`, `slurm/v2_m1_gse137143.sbatch`, `slurm/v2_m2_ms_fine.sbatch`, `slurm/v2_m3_prepare.sbatch`, `slurm/v2_m3_feasibility.sbatch`, `slurm/v2_m3_covid.sbatch`, `slurm/v2_m3_ms.sbatch`, `slurm/v2_m3_eval.sbatch`, `slurm/v2_m3_corroborate.sbatch`, `slurm/v2_m3_verify_equivalence.sbatch`, `slurm/v2_m4_gsva.sbatch`, `slurm/v2_m5_decoupler.sbatch`, `slurm/v2_m6_synthesis.sbatch`, `slurm/v2_m7_figures_report.sbatch` — standardized Slurm HPC wrappers sourcing [`slurm/submit_common.sh`](slurm/submit_common.sh) and recording walltime/RSS to [`logs/v2_execution_summary.tsv`](logs/v2_execution_summary.tsv).
 
 <details>
-<summary><strong>Preserved V1 (<code>M0–M6</code>) Python, R, and Slurm Script Reference</strong></summary>
+<summary><strong>Baseline Single-Cell Pipeline Scripts (<code>M0–M6</code> Python &amp; R)</strong></summary>
 
-#### V1 Python Data Engineering (`python/`)
+#### Baseline Python Data Engineering (`python/`)
 | Script | Stage | Responsibility |
 |---|---|---|
 | [`python/m0_download.py`](python/m0_download.py) | M0 | Resumable SHA-256 downloader for `E-MTAB-10026` and `GSE144744` (`results/provenance_manifest.tsv`). |
@@ -317,7 +314,7 @@ COMP_IMMUNO_STRICT=1 make test && COMP_IMMUNO_STRICT=1 make v2_test
 | [`python/m6_sdrf_audit.py`](python/m6_sdrf_audit.py) | M6 | Audits upstream `BGCV06`/`BGCV13` SDRF sample-ID prefix transpositions (`results/m6_sdrf_sample_audit.tsv`). |
 | [`python/common/io.py`](python/common/io.py), [`cell_types.py`](python/common/cell_types.py), [`record_slurm.py`](python/common/record_slurm.py) | Shared | Portable path/TSV/HDF5 utilities, canonical cell-type harmonizer, and Slurm resource logger. |
 
-#### V1 R Statistical Inference & Figures (`R/`)
+#### Baseline R Statistical Inference & Figures (`R/`)
 | Script | Stage | Responsibility |
 |---|---|---|
 | [`R/m1_de.R`](R/m1_de.R) & [`R/m1_pathway.R`](R/m1_pathway.R) | M1 | Whole-PBMC design diagnostics, `edgeR` QL DE, donor `singscore`, and common-universe `fgseaMultilevel` (12,005 genes / 70 pathways). |
@@ -327,30 +324,30 @@ COMP_IMMUNO_STRICT=1 make test && COMP_IMMUNO_STRICT=1 make v2_test
 | [`R/m3d_metaneighbor.R`](R/m3d_metaneighbor.R) | M3D | Symmetric `MetaNeighborUS` cross-cohort cell-type replicability AUROCs across 2,838 HVGs. |
 | [`R/m4_cross_disease.R`](R/m4_cross_disease.R) | M4 | 4-way gene/pathway taxonomy, full-cohort LODO (104/22 folds), and sensitivities S1–S4. |
 | [`R/m6_remediation.R`](R/m6_remediation.R) | M6 | Correlation-aware `limma-voom`/`CAMERA`, MS matched-stratum (S5), COVID excl.-Sanger (S6), *ARHGEF25* influence, adjusted signatures, and M3B donor CIs. |
-| [`R/m5_figures.R`](R/m5_figures.R) | M5 | Generates preserved V1 main figures (`figures/main/`) and 8 V1 supplementary figures (`figures/supplementary/`). |
-| [`R/common/edgeR_utils.R`](R/common/edgeR_utils.R), [`genesets.R`](R/common/genesets.R), [`io_schemas.R`](R/common/io_schemas.R), [`plot_theme.R`](R/common/plot_theme.R) | Shared | Full-rank `edgeR` QL helpers, locked `msigdbr 26.1.1` gene sets, schemas, and V1 plotting theme. |
+| [`R/m5_figures.R`](R/m5_figures.R) | M5 | Generates archived baseline main figures (`figures/main/`) and supplementary figures (`figures/supplementary/`). |
+| [`R/common/edgeR_utils.R`](R/common/edgeR_utils.R), [`genesets.R`](R/common/genesets.R), [`io_schemas.R`](R/common/io_schemas.R), [`plot_theme.R`](R/common/plot_theme.R) | Shared | Full-rank `edgeR` QL helpers, locked `msigdbr 26.1.1` gene sets, schemas, and baseline plotting theme. |
 
 </details>
 
 ---
 
-## Supplementary Results, Figures & Preserved V1 Atlas
+## Supplementary Results & Figures
 
-### V2.1 Supplementary Results & Tracked Summary Tables (`results/v2_*.tsv`)
+### Supplementary Results & Tracked Summary Tables (`results/v2_*.tsv`)
 
-All compact V2.1 numerical outputs are tracked directly in `results/` for full figure-to-table traceability:
+All compact numerical outputs are tracked directly in `results/` for full figure-to-table traceability:
 
 | Analytical Domain | Key Supplementary Empirical Findings | Primary Tracked Tables |
 |---|---|---|
-| **Independent MS Bulk QC & Kim *et al.* Check (`V2-M1`)** | Audited all 427 GSMs across 144 donors; excluded 9 canonical-marker-discordant GSMs (~1,000-fold lineage mismatch) and 8 missing-count GSMs; confirmed `edgeR` vs. `limma-voom` (*ρ* = 0.939–0.956), age-adjusted (*ρ* = 0.915–0.954), and NCBI vs. RSEM (*ρ* = 0.813–0.847) agreement, ncRNA downregulation skew (92.6%–95.8%), and method-dependent `REACTOME_NEDDYLATION` enrichment (`fgsea` NES = +2.25 to +2.31 vs. GSVA/CAMERA nonsignificant). | [`v2_m1_gse137143_sample_audit.tsv`](results/v2_m1_gse137143_sample_audit.tsv), [`v2_m1_gse137143_eligibility_qc.tsv`](results/v2_m1_gse137143_eligibility_qc.tsv), [`v2_m1_gse137143_de_summary.tsv`](results/v2_m1_gse137143_de_summary.tsv), [`v2_m1_gse137143_pathway_fgsea_camera.tsv`](results/v2_m1_gse137143_pathway_fgsea_camera.tsv), [`v2_m1_gse137143_kim2021_comparison.tsv`](results/v2_m1_gse137143_kim2021_comparison.tsv) |
-| **Fine-Grained MS Subclusters (`V2-M2`, *K* = 24)** | 19/24 subclusters met donor-depth eligibility; canonical markers verified across all 24 clusters; 0/24 CLR compositional shifts and 0/19 donor UCell signature shifts reached FDR < 0.05; primary and secondary subcluster DE tables document intra-lineage heterogeneity (`M01`/`M02`/`M06` vs. `M04`; `NK01` vs. `NK02`). | [`v2_m2_ms_subcluster_taxonomy.tsv`](results/v2_m2_ms_subcluster_taxonomy.tsv), [`v2_m2_ms_subcluster_eligibility.tsv`](results/v2_m2_ms_subcluster_eligibility.tsv), [`v2_m2_ms_subcluster_markers.tsv`](results/v2_m2_ms_subcluster_markers.tsv), [`v2_m2_ms_subcluster_de_primary.tsv`](results/v2_m2_ms_subcluster_de_primary.tsv), [`v2_m2_ms_subcluster_de_secondary.tsv`](results/v2_m2_ms_subcluster_de_secondary.tsv), [`v2_m2_ms_subcluster_signatures.tsv`](results/v2_m2_ms_subcluster_signatures.tsv) |
-| **CellANOVA Diagnostics & Equivalence (`V2-M3`)** | Audited control-pool overlap across COVID-19 sites (Sanger 11 COVID / 0 CTRL excluded) and MS pools; swept `dim_me`/`dim_be`/`dim_te` hyperparameters on 15k subsets; verified `_fast_calc_ME` equivalence (`PASS_EQUIVALENT`, Pearson ≥ 0.99999999); decomposed IFN-α scaling vs. standardized attenuation across 7 signatures and all lineages; documented transductive held-out control evaluation. | [`v2_m3_cellanova_batch_audit.tsv`](results/v2_m3_cellanova_batch_audit.tsv), [`v2_m3_cellanova_equivalence_check.tsv`](results/v2_m3_cellanova_equivalence_check.tsv), [`v2_m3_cellanova_scale_matched_ifn.tsv`](results/v2_m3_cellanova_scale_matched_ifn.tsv), [`v2_m3_cellanova_hyperparam_sensitivity.tsv`](results/v2_m3_cellanova_hyperparam_sensitivity.tsv), [`v2_m3_cellanova_eval_heldout_controls.tsv`](results/v2_m3_cellanova_eval_heldout_controls.tsv), [`v2_m3_cellanova_eval_expression_signatures.tsv`](results/v2_m3_cellanova_eval_expression_signatures.tsv) |
-| **Multi-Method GSVA Pathway Comparison (`V2-M4`)** | Compared donor-level `GSVA` (`2.0.0`, 71 pathways) directly against `fgsea`, `CAMERA`, `singscore`, and `UCell` across all three cohorts and fine MS subclusters, quantifying method-dependence of V1 `fgsea`-only opposite MS pathways vs. convergent COVID-19 interferon and bulk CD14+ monocyte GSVA remodeling. | [`v2_m4_gsva_disease_effects.tsv`](results/v2_m4_gsva_disease_effects.tsv), [`v2_m4_gsva_multimethod_comparison.tsv`](results/v2_m4_gsva_multimethod_comparison.tsv), [`v2_m4_gsva_cross_cohort_concordance.tsv`](results/v2_m4_gsva_cross_cohort_concordance.tsv), [`v2_m4_gsva_geneset_provenance.tsv`](results/v2_m4_gsva_geneset_provenance.tsv) |
-| **PROGENy, CollecTRI & Regulatory Networks (`V2-M5`)** | Benchmarked donor-level `CollecTRI` ULM against complementary DE-statistic ULM (`de_stat_ulm`) across cohorts and published complete node and signed edge tables for all curated regulatory networks. | [`v2_m5_progeny_disease_effects.tsv`](results/v2_m5_progeny_disease_effects.tsv), [`v2_m5_collectri_summary.tsv`](results/v2_m5_collectri_summary.tsv), [`v2_m5_collectri_tf_activities.tsv`](results/v2_m5_collectri_tf_activities.tsv), [`v2_m5_pathway_tf_synthesis.tsv`](results/v2_m5_pathway_tf_synthesis.tsv), [`v2_m5_regulatory_network_nodes.tsv`](results/v2_m5_regulatory_network_nodes.tsv), [`v2_m5_regulatory_network_edges.tsv`](results/v2_m5_regulatory_network_edges.tsv) |
-| **Cross-Modality Replication & 2D Synthesis (`V2-M6`)** | Full bidirectional broad and fine-subcluster gene replication (`GSE144744 <-> GSE137143`), 5-method pathway/TF replication matrix (`GSEA`, `CAMERA`, `GSVA`, `PROGENy`, `CollecTRI`), exploratory candidate highlights, *ARHGEF25* audit, descriptive 3-context Stouffer/LODO tables, and 12-finding 2D synthesis. | [`v2_m6_ms_cross_modality_gene_replication.tsv`](results/v2_m6_ms_cross_modality_gene_replication.tsv), [`v2_m6_ms_cross_modality_pathway_replication.tsv`](results/v2_m6_ms_cross_modality_pathway_replication.tsv), [`v2_m6_exploratory_candidate_highlights.tsv`](results/v2_m6_exploratory_candidate_highlights.tsv), [`v2_m6_arhgef25_replication_check.tsv`](results/v2_m6_arhgef25_replication_check.tsv), [`v2_m6_covid_vs_ms_synthesis.tsv`](results/v2_m6_covid_vs_ms_synthesis.tsv), [`v2_m6_five_tier_evidence_synthesis.tsv`](results/v2_m6_five_tier_evidence_synthesis.tsv) |
-| **Preserved V1 Sensitivities (`S1–S6`)** | COVID-19 unadjusted vs. adjusted (S1, *ρ* = 0.914), combined MS 20v21 (S2, *ρ* = 0.683), female-only COVID-19 (S3, *ρ* = 0.867), COVID-19 mild/moderate & severe/critical vs. controls (S4, *ρ* = 0.979 / 0.907), MS matched processing strata (S5, *ρ* = 0.932 / 0.958), and COVID-19 excluding Sanger (S6, *ρ* = 0.998). | [`m4_sensitivity_summary.tsv`](results/m4_sensitivity_summary.tsv), [`m6_additional_sensitivity_summary.tsv`](results/m6_additional_sensitivity_summary.tsv), [`m6_camera_prioritized_summary.tsv`](results/m6_camera_prioritized_summary.tsv) |
+| **Independent MS Bulk QC & Kim *et al.* Check** | Audited all 427 GSMs across 144 donors; excluded 9 canonical-marker-discordant GSMs (~1,000-fold lineage mismatch) and 8 missing-count GSMs; confirmed `edgeR` vs. `limma-voom` (*ρ* = 0.939–0.956), age-adjusted (*ρ* = 0.915–0.954), and NCBI vs. RSEM (*ρ* = 0.813–0.847) agreement, ncRNA downregulation skew (92.6%–95.8%), and method-dependent `REACTOME_NEDDYLATION` enrichment (`fgsea` NES = +2.25 to +2.31 vs. GSVA/CAMERA nonsignificant). | [`v2_m1_gse137143_sample_audit.tsv`](results/v2_m1_gse137143_sample_audit.tsv), [`v2_m1_gse137143_eligibility_qc.tsv`](results/v2_m1_gse137143_eligibility_qc.tsv), [`v2_m1_gse137143_de_summary.tsv`](results/v2_m1_gse137143_de_summary.tsv), [`v2_m1_gse137143_pathway_fgsea_camera.tsv`](results/v2_m1_gse137143_pathway_fgsea_camera.tsv), [`v2_m1_gse137143_kim2021_comparison.tsv`](results/v2_m1_gse137143_kim2021_comparison.tsv) |
+| **Fine-Grained MS Subclusters (*K* = 24)** | 19/24 subclusters met donor-depth eligibility; canonical markers verified across all 24 clusters; 0/24 CLR compositional shifts and 0/19 donor UCell signature shifts reached FDR < 0.05; primary and secondary subcluster DE tables document intra-lineage heterogeneity (`M01`/`M02`/`M06` vs. `M04`; `NK01` vs. `NK02`). | [`v2_m2_ms_subcluster_taxonomy.tsv`](results/v2_m2_ms_subcluster_taxonomy.tsv), [`v2_m2_ms_subcluster_eligibility.tsv`](results/v2_m2_ms_subcluster_eligibility.tsv), [`v2_m2_ms_subcluster_markers.tsv`](results/v2_m2_ms_subcluster_markers.tsv), [`v2_m2_ms_subcluster_de_primary.tsv`](results/v2_m2_ms_subcluster_de_primary.tsv), [`v2_m2_ms_subcluster_de_secondary.tsv`](results/v2_m2_ms_subcluster_de_secondary.tsv), [`v2_m2_ms_subcluster_signatures.tsv`](results/v2_m2_ms_subcluster_signatures.tsv) |
+| **CellANOVA Diagnostics & Equivalence** | Audited control-pool overlap across COVID-19 sites (Sanger 11 COVID / 0 CTRL excluded) and MS pools; swept `dim_me`/`dim_be`/`dim_te` hyperparameters on 15k subsets; verified `_fast_calc_ME` equivalence (`PASS_EQUIVALENT`, Pearson ≥ 0.99999999); decomposed IFN-α scaling vs. standardized attenuation across 7 signatures and all lineages; documented transductive held-out control evaluation. | [`v2_m3_cellanova_batch_audit.tsv`](results/v2_m3_cellanova_batch_audit.tsv), [`v2_m3_cellanova_equivalence_check.tsv`](results/v2_m3_cellanova_equivalence_check.tsv), [`v2_m3_cellanova_scale_matched_ifn.tsv`](results/v2_m3_cellanova_scale_matched_ifn.tsv), [`v2_m3_cellanova_hyperparam_sensitivity.tsv`](results/v2_m3_cellanova_hyperparam_sensitivity.tsv), [`v2_m3_cellanova_eval_heldout_controls.tsv`](results/v2_m3_cellanova_eval_heldout_controls.tsv), [`v2_m3_cellanova_eval_expression_signatures.tsv`](results/v2_m3_cellanova_eval_expression_signatures.tsv) |
+| **Multi-Method GSVA Pathway Comparison** | Compared donor-level `GSVA` (`2.0.0`, 71 pathways) directly against `fgsea`, `CAMERA`, `singscore`, and `UCell` across all three cohorts and fine MS subclusters, quantifying method-dependence of `fgsea`-only opposite MS pathways vs. convergent COVID-19 interferon and bulk CD14+ monocyte GSVA remodeling. | [`v2_m4_gsva_disease_effects.tsv`](results/v2_m4_gsva_disease_effects.tsv), [`v2_m4_gsva_multimethod_comparison.tsv`](results/v2_m4_gsva_multimethod_comparison.tsv), [`v2_m4_gsva_cross_cohort_concordance.tsv`](results/v2_m4_gsva_cross_cohort_concordance.tsv), [`v2_m4_gsva_geneset_provenance.tsv`](results/v2_m4_gsva_geneset_provenance.tsv) |
+| **PROGENy, CollecTRI & Regulatory Networks** | Benchmarked donor-level `CollecTRI` ULM against complementary DE-statistic ULM (`de_stat_ulm`) across cohorts and published complete node and signed edge tables for all curated regulatory networks. | [`v2_m5_progeny_disease_effects.tsv`](results/v2_m5_progeny_disease_effects.tsv), [`v2_m5_collectri_summary.tsv`](results/v2_m5_collectri_summary.tsv), [`v2_m5_collectri_tf_activities.tsv`](results/v2_m5_collectri_tf_activities.tsv), [`v2_m5_pathway_tf_synthesis.tsv`](results/v2_m5_pathway_tf_synthesis.tsv), [`v2_m5_regulatory_network_nodes.tsv`](results/v2_m5_regulatory_network_nodes.tsv), [`v2_m5_regulatory_network_edges.tsv`](results/v2_m5_regulatory_network_edges.tsv) |
+| **Cross-Modality Replication & 2D Synthesis** | Full bidirectional broad and fine-subcluster gene replication (`GSE144744 <-> GSE137143`), 5-method pathway/TF replication matrix (`GSEA`, `CAMERA`, `GSVA`, `PROGENy`, `CollecTRI`), exploratory candidate highlights, *ARHGEF25* audit, descriptive 3-context Stouffer/LODO tables, and 12-finding 2D synthesis. | [`v2_m6_ms_cross_modality_gene_replication.tsv`](results/v2_m6_ms_cross_modality_gene_replication.tsv), [`v2_m6_ms_cross_modality_pathway_replication.tsv`](results/v2_m6_ms_cross_modality_pathway_replication.tsv), [`v2_m6_exploratory_candidate_highlights.tsv`](results/v2_m6_exploratory_candidate_highlights.tsv), [`v2_m6_arhgef25_replication_check.tsv`](results/v2_m6_arhgef25_replication_check.tsv), [`v2_m6_covid_vs_ms_synthesis.tsv`](results/v2_m6_covid_vs_ms_synthesis.tsv), [`v2_m6_five_tier_evidence_synthesis.tsv`](results/v2_m6_five_tier_evidence_synthesis.tsv) |
+| **Cohort & Model Sensitivity Analyses (`S1–S6`)** | COVID-19 unadjusted vs. adjusted (S1, *ρ* = 0.914), combined MS 20v21 (S2, *ρ* = 0.683), female-only COVID-19 (S3, *ρ* = 0.867), COVID-19 mild/moderate & severe/critical vs. controls (S4, *ρ* = 0.979 / 0.907), MS matched processing strata (S5, *ρ* = 0.932 / 0.958), and COVID-19 excluding Sanger (S6, *ρ* = 0.998). | [`m4_sensitivity_summary.tsv`](results/m4_sensitivity_summary.tsv), [`m6_additional_sensitivity_summary.tsv`](results/m6_additional_sensitivity_summary.tsv), [`m6_camera_prioritized_summary.tsv`](results/m6_camera_prioritized_summary.tsv) |
 
-### V2.1 Supplementary Figure Atlas (13 Figures across 7 Topics: `figures/v2_supplementary/`)
+### Supplementary Figure Atlas (13 Figures across 7 Topics: `figures/v2_supplementary/`)
 
 | Topic Directory | Supplementary Figure & Diagnostic Scope | Exports | Primary Source Tables |
 |---|---|---|---|
@@ -364,12 +361,12 @@ All compact V2.1 numerical outputs are tracked directly in `results/` for full f
 | `replication/` | **Supp. Fig. S5a:** Fine MS subcluster exploratory top-50 gene replication against `GSE137143` sorted bulk profiles | [PDF](figures/v2_supplementary/replication/supp_v2_replication_fine_subclusters.pdf) · [SVG](figures/v2_supplementary/replication/supp_v2_replication_fine_subclusters.svg) · [PNG](figures/v2_supplementary/replication/supp_v2_replication_fine_subclusters.png) | [`v2_m6_ms_cross_modality_gene_replication.tsv`](results/v2_m6_ms_cross_modality_gene_replication.tsv) |
 | `replication/` | **Supp. Fig. S5b:** Bidirectional MS gene replication counts (`sc->Bulk` vs. `Bulk->sc`) and 5-method pathway/TF concordance heatmap | [PDF](figures/v2_supplementary/replication/supp_v2_replication_bidirectional_and_5method.pdf) · [SVG](figures/v2_supplementary/replication/supp_v2_replication_bidirectional_and_5method.svg) · [PNG](figures/v2_supplementary/replication/supp_v2_replication_bidirectional_and_5method.png) | [`v2_m6_ms_cross_modality_gene_replication.tsv`](results/v2_m6_ms_cross_modality_gene_replication.tsv), [`v2_m6_ms_cross_modality_pathway_replication.tsv`](results/v2_m6_ms_cross_modality_pathway_replication.tsv) |
 | `replication/` | **Supp. Fig. S5c:** MS scRNA-vs-bulk GSVA concordance across broad/fine populations and descriptive 3-context Stouffer *Z* & LODO stability | [PDF](figures/v2_supplementary/replication/supp_v2_stouffer_lodo_and_gsva_concordance.pdf) · [SVG](figures/v2_supplementary/replication/supp_v2_stouffer_lodo_and_gsva_concordance.svg) · [PNG](figures/v2_supplementary/replication/supp_v2_stouffer_lodo_and_gsva_concordance.png) | [`v2_m4_gsva_cross_cohort_concordance.tsv`](results/v2_m4_gsva_cross_cohort_concordance.tsv), [`v2_m6_covid_vs_ms_synthesis.tsv`](results/v2_m6_covid_vs_ms_synthesis.tsv) |
-| `v1_preserved/` | **Supp. Fig. S6:** Preserved V1 sensitivity log₂FC Spearman concordance across all six sensitivity suites (`S1–S6`) | [PDF](figures/v2_supplementary/v1_preserved/supp_v2_v1_preserved_sensitivities_s1_s6.pdf) · [SVG](figures/v2_supplementary/v1_preserved/supp_v2_v1_preserved_sensitivities_s1_s6.svg) · [PNG](figures/v2_supplementary/v1_preserved/supp_v2_v1_preserved_sensitivities_s1_s6.png) | [`m4_sensitivity_summary.tsv`](results/m4_sensitivity_summary.tsv), [`m6_additional_sensitivity_summary.tsv`](results/m6_additional_sensitivity_summary.tsv) |
+| `v1_preserved/` | **Supp. Fig. S6:** Cohort and model sensitivity log₂FC Spearman concordance across all six sensitivity suites (`S1–S6`) | [PDF](figures/v2_supplementary/v1_preserved/supp_v2_v1_preserved_sensitivities_s1_s6.pdf) · [SVG](figures/v2_supplementary/v1_preserved/supp_v2_v1_preserved_sensitivities_s1_s6.svg) · [PNG](figures/v2_supplementary/v1_preserved/supp_v2_v1_preserved_sensitivities_s1_s6.png) | [`m4_sensitivity_summary.tsv`](results/m4_sensitivity_summary.tsv), [`m6_additional_sensitivity_summary.tsv`](results/m6_additional_sensitivity_summary.tsv) |
 | `cellanova/` | **Supp. Fig. S7a:** CellANOVA control-pool stratum audit (Sanger 0-control exclusion) and 15k-cell hyperparameter sweep | [PDF](figures/v2_supplementary/cellanova/supp_v2_cellanova_batch_audit_hyperparam.pdf) · [SVG](figures/v2_supplementary/cellanova/supp_v2_cellanova_batch_audit_hyperparam.svg) · [PNG](figures/v2_supplementary/cellanova/supp_v2_cellanova_batch_audit_hyperparam.png) | [`v2_m3_cellanova_batch_audit.tsv`](results/v2_m3_cellanova_batch_audit.tsv), [`v2_m3_cellanova_hyperparam_sensitivity.tsv`](results/v2_m3_cellanova_hyperparam_sensitivity.tsv) |
 | `cellanova/` | **Supp. Fig. S7b:** Batch-colored (COVID sites, MS pools) and clinical disease-status UMAPs across Uncorrected, Harmony, and CellANOVA | [PDF](figures/v2_supplementary/cellanova/supp_v2_cellanova_batch_disease_umaps.pdf) · [SVG](figures/v2_supplementary/cellanova/supp_v2_cellanova_batch_disease_umaps.svg) · [PNG](figures/v2_supplementary/cellanova/supp_v2_cellanova_batch_disease_umaps.png) | [`v2_m3_cellanova_eval_batch_identity.tsv`](results/v2_m3_cellanova_eval_batch_identity.tsv) |
 
 <details>
-<summary><strong>Preview V2.1 Supplementary Figures (Inline Gallery)</strong></summary>
+<summary><strong>Preview Supplementary Figures (Inline Gallery)</strong></summary>
 
 #### `GSE137143` Marker Purity, Pipeline Concordance & Neddylation (`S1a`, `S1b`)
 <p align="center">
@@ -411,33 +408,10 @@ All compact V2.1 numerical outputs are tracked directly in `results/` for full f
   <img src="figures/v2_supplementary/cellanova/supp_v2_cellanova_batch_disease_umaps.png" alt="Supplementary Figure S7b: CellANOVA batch-colored and clinical status UMAPs" width="100%" />
 </p>
 
-#### Preserved V1 Sensitivity Concordance `S1–S6` (`S6`)
+#### Cohort & Model Sensitivity Concordance `S1–S6` (`S6`)
 <p align="center">
-  <img src="figures/v2_supplementary/v1_preserved/supp_v2_v1_preserved_sensitivities_s1_s6.png" alt="Supplementary Figure S6: Preserved V1 sensitivity log2FC Spearman concordance across S1-S6" width="100%" />
+  <img src="figures/v2_supplementary/v1_preserved/supp_v2_v1_preserved_sensitivities_s1_s6.png" alt="Supplementary Figure S6: Cohort and model sensitivity log2FC Spearman concordance across S1-S6" width="100%" />
 </p>
-
-</details>
-
-<details>
-<summary><strong>Preserved V1.0 Main (5) &amp; Supplementary (8) Figure Atlas</strong> (branch <code>v1</code> · tag <code>v1.0-release</code>)</summary>
-
-Every V1.0 analytical output (`results/m0..m6_*.tsv`), figure (`figures/main/`, `figures/supplementary/`, [`figures/archive_v1/README.md`](figures/archive_v1/README.md)), and report ([`report/executive_brief.pdf`](report/executive_brief.pdf), [`report/report.pdf`](report/report.pdf)) is preserved intact:
-
-**V1 Main Figures (`figures/main/`):**
-- **V1 Fig. 1:** Study design, cohort arms, donor ages, and mean PBMC composition — [PDF](figures/main/fig1_study_design_cohorts.pdf) · [SVG](figures/main/fig1_study_design_cohorts.svg) · [PNG](figures/main/fig1_study_design_cohorts.png)
-- **V1 Fig. 2:** Whole-PBMC DE volcanoes (*ARHGEF25* audit), UMAPs, CLR composition, and lineage DE — [PDF](figures/main/fig2_global_celltype_responses.pdf) · [SVG](figures/main/fig2_global_celltype_responses.svg) · [PNG](figures/main/fig2_global_celltype_responses.png)
-- **V1 Fig. 3:** Common-universe 4-way pathway concordance (70 pathways), correlation-aware CAMERA, and sensitivities S1–S6 — [PDF](figures/main/fig3_pathways_sensitivity.pdf) · [SVG](figures/main/fig3_pathways_sensitivity.svg) · [PNG](figures/main/fig3_pathways_sensitivity.png)
-- **V1 Fig. 4:** Bidirectional Seurat v5 mapping, MetaNeighbor AUROCs, confusion matrices, and donor bootstrap CIs — [PDF](figures/main/fig4_reference_mapping_replicability.pdf) · [SVG](figures/main/fig4_reference_mapping_replicability.svg) · [PNG](figures/main/fig4_reference_mapping_replicability.png)
-- **V1 Fig. 5:** Single-cell UCell heterogeneity, donor-level shifts, adjusted signature models, and pseudobulk concordance — [PDF](figures/main/fig5_cellular_signature_heterogeneity.pdf) · [SVG](figures/main/fig5_cellular_signature_heterogeneity.svg) · [PNG](figures/main/fig5_cellular_signature_heterogeneity.png)
-
-**V1 Supplementary Figures (`figures/supplementary/<topic>/`):**
-- `qc/`: Pseudobulk UMI conservation ([PDF](figures/supplementary/qc/supp_qc_pseudobulk_conservation.pdf) · [PNG](figures/supplementary/qc/supp_qc_pseudobulk_conservation.png)) & *ARHGEF25* influence audit ([PDF](figures/supplementary/qc/supp_qc_arhgef25_audit.pdf) · [PNG](figures/supplementary/qc/supp_qc_arhgef25_audit.png))
-- `whole_pbmc/`: Donor singscore distributions ([PDF](figures/supplementary/whole_pbmc/supp_whole_pbmc_singscore_distributions.pdf) · [PNG](figures/supplementary/whole_pbmc/supp_whole_pbmc_singscore_distributions.png))
-- `single_cell/`: Lineage eligibility & canonical markers ([PDF](figures/supplementary/single_cell/supp_sc_celltype_eligibility_markers.pdf) · [PNG](figures/supplementary/single_cell/supp_sc_celltype_eligibility_markers.png))
-- `reference_mapping/`: Bidirectional M3B metrics & thresholds ([PDF](figures/supplementary/reference_mapping/supp_m3b_bidirectional_metrics_confusion.pdf) · [PNG](figures/supplementary/reference_mapping/supp_m3b_bidirectional_metrics_confusion.png))
-- `ucell/`: Donor-level M3C UCell Wilcoxon tests ([PDF](figures/supplementary/ucell/supp_m3c_ucell_donor_celltype_tests.pdf) · [PNG](figures/supplementary/ucell/supp_m3c_ucell_donor_celltype_tests.png))
-- `cross_disease/`: Cell-type cross-disease fgsea concordance ([PDF](figures/supplementary/cross_disease/supp_m4_cross_disease_celltype_fgsea.pdf) · [PNG](figures/supplementary/cross_disease/supp_m4_cross_disease_celltype_fgsea.png))
-- `robustness/`: Full-cohort LODO intervals & S1–S6 sensitivities ([PDF](figures/supplementary/robustness/supp_m4_lodo_and_sensitivities.pdf) · [PNG](figures/supplementary/robustness/supp_m4_lodo_and_sensitivities.png))
 
 </details>
 
@@ -447,28 +421,28 @@ Every V1.0 analytical output (`results/m0..m6_*.tsv`), figure (`figures/main/`, 
 
 ```mermaid
 flowchart LR
-    V1["V1 Baseline (M0–M6)<br/>E-MTAB-10026 + GSE144744<br/>Raw UMI DE · CLR · CAMERA · Seurat · UCell · MetaNeighbor"]
-    V2M0["V2-M0 · Init & Audit<br/>V2_PROTOCOL.md · V2 Envs<br/>GSE137143 427 GSMs · 9 Marker Excl."]
-    V2M1["V2-M1 · MS Sorted Bulk<br/>CD4+ / CD8+ / CD14+ edgeR + voom<br/>fgsea · CAMERA · Kim 2021 Check"]
-    V2M2["V2-M2 · Fine MS scRNA<br/>K=24 Subclusters · 19 DE-Eligible<br/>CLR · Subcluster DE · UCell"]
-    V2M3["V2-M3 · CellANOVA<br/>Independent COVID & MS Models<br/>_fast_calc_ME Equiv. · Scale-Matched IFN"]
-    V2M4["V2-M4 · Donor GSVA<br/>71 Pathways across 3 Cohorts<br/>GSVA vs fgsea / CAMERA / UCell"]
-    V2M5["V2-M5 · Regulatory Programs<br/>PROGENy · CollecTRI ULM<br/>Curated Signed TF–Target Networks"]
-    V2M6["V2-M6 · Synthesis<br/>MS Cross-Modality Replication<br/>ARHGEF25 · 2D Evidence Synthesis"]
-    V2M7["V2-M7/M8 · V2.1 Release<br/>Figs 1–7 + 13 Supp · Brief & Report<br/>Strict Tests & Checksummed Archives"]
+    SC["Single-Cell PBMC Cohorts<br/>E-MTAB-10026 + GSE144744<br/>Raw UMI DE · CLR · CAMERA · Seurat · UCell · MetaNeighbor"]
+    QC["Donor & Marker QC<br/>Reconciled 336 Donors<br/>GSE137143 427 GSMs · 9 Marker Excl."]
+    BULK["MS Sorted-Cell Bulk<br/>CD4+ / CD8+ / CD14+ edgeR + voom<br/>fgsea · CAMERA · Kim 2021 Check"]
+    FINE["Fine MS Subclusters<br/>K=24 Subclusters · 19 DE-Eligible<br/>CLR · Subcluster DE · UCell"]
+    CA["CellANOVA Evaluation<br/>Independent COVID & MS Models<br/>_fast_calc_ME Equiv. · Scale-Matched IFN"]
+    GSVA["Donor-Level GSVA<br/>71 Pathways across 3 Cohorts<br/>GSVA vs fgsea / CAMERA / UCell"]
+    REG["Regulatory Programs<br/>PROGENy · CollecTRI ULM<br/>Curated Signed TF–Target Networks"]
+    SYN["Two-Dimensional Synthesis<br/>MS Cross-Modality Replication<br/>ARHGEF25 · Within vs Cross-Cohort"]
+    PUB["Figures, Reports & Audit<br/>Figs 1–7 + 13 Supp · Brief & Report<br/>Strict Contract Verification"]
 
-    V1 --> V2M0
-    V2M0 --> V2M1
-    V2M0 --> V2M2
-    V2M0 --> V2M3
-    V2M1 --> V2M4
-    V2M2 --> V2M4
-    V2M4 --> V2M5
-    V2M1 --> V2M6
-    V2M2 --> V2M6
-    V2M3 --> V2M6
-    V2M5 --> V2M6
-    V2M6 --> V2M7
+    SC --> QC
+    QC --> BULK
+    QC --> FINE
+    QC --> CA
+    BULK --> GSVA
+    FINE --> GSVA
+    GSVA --> REG
+    BULK --> SYN
+    FINE --> SYN
+    CA --> SYN
+    REG --> SYN
+    SYN --> PUB
 
     classDef base fill:#f4f6f9,stroke:#1f2937,stroke-width:1.4px,color:#111827
     classDef infer fill:#eef3f9,stroke:#2b4c7e,stroke-width:1.4px,color:#111827
@@ -476,11 +450,11 @@ flowchart LR
     classDef robust fill:#f9eff0,stroke:#9b2c2c,stroke-width:1.4px,color:#111827
     classDef report fill:#edf5f0,stroke:#2f6f4e,stroke-width:1.4px,color:#111827
 
-    class V1,V2M0 base
-    class V2M1,V2M2,V2M4 infer
-    class V2M3,V2M5 xcohort
-    class V2M6 robust
-    class V2M7 report
+    class SC,QC base
+    class BULK,FINE,GSVA infer
+    class CA,REG xcohort
+    class SYN robust
+    class PUB report
 ```
 
 ### Pinned Computational Stack
@@ -488,36 +462,48 @@ flowchart LR
 | Environment | Manager & Lockfiles | Pinned Core Packages |
 |---|---|---|
 | **Python Primary (`py-uv`)** | `uv` ([`pyproject.toml`](pyproject.toml), [`uv.lock`](uv.lock)) | `Python 3.12`, `anndata`, `scanpy`, `h5py`, `scipy`, `pandas`, `pyarrow`, `pytest` |
-| **V1 R / Quarto (`comp-immuno`)** | `Conda` + `renv` ([`envs/environment.yml`](envs/environment.yml), [`envs/environment.explicit.txt`](envs/environment.explicit.txt), [`envs/renv.lock`](envs/renv.lock)) | `R 4.4.3`, `edgeR 4.4.0`, `limma 3.62.1`, `fgsea 1.32.2`, `singscore 1.26.0`, `Seurat 5.5.1`, `UCell 2.10.1`, `MetaNeighbor 1.26.0`, `msigdbr 26.1.1`, `testthat 3.3.2`, `Quarto 1.11.9` |
-| **V2 R / GSVA / decoupleR (`comp-immuno-v2`)** | `Conda` + `renv` ([`envs/v2_environment.yml`](envs/v2_environment.yml), [`envs/v2_environment.explicit.txt`](envs/v2_environment.explicit.txt), [`envs/v2_renv.lock`](envs/v2_renv.lock)) | V1 core stack + `GSVA 2.0.0`, `decoupleR 2.12.0`, `OmnipathR 3.14.0`, `org.Hs.eg.db 3.20.0`, `igraph 2.3.4`, `ggraph 2.2.2` ([`results/v2_environment_manifest.tsv`](results/v2_environment_manifest.tsv)) |
+| **Primary R / GSVA / decoupleR (`comp-immuno-v2`)** | `Conda` + `renv` ([`envs/v2_environment.yml`](envs/v2_environment.yml), [`envs/v2_environment.explicit.txt`](envs/v2_environment.explicit.txt), [`envs/v2_renv.lock`](envs/v2_renv.lock)) | `R 4.4.3`, `edgeR 4.4.0`, `limma 3.62.1`, `fgsea 1.32.2`, `singscore 1.26.0`, `Seurat 5.5.1`, `UCell 2.10.1`, `MetaNeighbor 1.26.0`, `GSVA 2.0.0`, `decoupleR 2.12.0`, `OmnipathR 3.14.0`, `org.Hs.eg.db 3.20.0`, `igraph 2.3.4`, `ggraph 2.2.2`, `msigdbr 26.1.1`, `testthat 3.3.2`, `Quarto 1.11.9` ([`results/v2_environment_manifest.tsv`](results/v2_environment_manifest.tsv)) |
 | **CellANOVA Isolated (`py-cellanova`)** | `Conda` + `pip` ([`envs/v2_cellanova_environment.yml`](envs/v2_cellanova_environment.yml), [`envs/v2_cellanova_pip_freeze.txt`](envs/v2_cellanova_pip_freeze.txt)) | `Python 3.11.18`, `cellanova 0.1.0`, `harmonypy 2.1.0`, `scanpy 1.11.5`, `anndata 0.12.19`, `scipy 1.17.1`, `numpy 2.4.6` |
+| **Baseline R / Quarto (`comp-immuno`)** | `Conda` + `renv` ([`envs/environment.yml`](envs/environment.yml), [`envs/environment.explicit.txt`](envs/environment.explicit.txt), [`envs/renv.lock`](envs/renv.lock)) | Preserved baseline R 4.4.3 / Seurat 5.5.1 / Quarto 1.11.9 stack |
 
 <details>
-<summary><strong>Slurm Execution Footprint &amp; Repository Layout</strong> (V1: <code>27</code> jobs · <code>3.53</code> hr · <code>14.43 GB</code> RSS | V2/V2.1: <code>29</code> jobs · <code>2.84</code> hr · <code>47.53 GB</code> RSS)</summary>
+<summary><strong>Slurm Execution Footprint &amp; Repository Layout</strong> (<code>56</code> Slurm jobs · <code>6.37</code> wall-hrs · peak <code>47.53 GB</code> RSS)</summary>
 
-- **Compute Provenance:** V1 baseline ([`logs/execution_summary.tsv`](logs/execution_summary.tsv)) ran `27` Slurm jobs in `3.53` cumulative wall-hours (`12,697 s`, peak `14.43 GB` RSS); V2/V2.1 extension ([`logs/v2_execution_summary.tsv`](logs/v2_execution_summary.tsv)) ran `29` Slurm jobs (`EXIT 0`) in `2.84` cumulative wall-hours (`10,231 s`, peak `47.529 GB` RSS on full COVID-19 CellANOVA).
-- **Strict Verification (`COMP_IMMUNO_STRICT=1 make test && COMP_IMMUNO_STRICT=1 make v2_test`):** V1 `15/15` pytest + `204,789` testthat assertions; V2+V2.1 `31/31` pytest + `111,224` testthat assertions (`0` failed/warned/skipped).
+- **Compute Provenance:** Baseline single-cell pipeline ([`logs/execution_summary.tsv`](logs/execution_summary.tsv)) ran `27` Slurm jobs in `3.53` cumulative wall-hours (`12,697 s`, peak `14.43 GB` RSS); three-cohort extension ([`logs/v2_execution_summary.tsv`](logs/v2_execution_summary.tsv)) ran `29` Slurm jobs (`EXIT 0`) in `2.84` cumulative wall-hours (`10,231 s`, peak `47.529 GB` RSS on full COVID-19 CellANOVA).
+- **Strict Verification (`COMP_IMMUNO_STRICT=1 make test && COMP_IMMUNO_STRICT=1 make v2_test`):** `46` pytest functions (`15` baseline + `31` extended) and `316,013` testthat assertions (`204,789` + `111,224`), `0` failed/warned/skipped.
 
 ```text
 comparative-immunogenomics/
-├── PROTOCOL.md & V2_PROTOCOL.md # Frozen V1 protocol & versioned exploratory V2 protocol
+├── V2_PROTOCOL.md & PROTOCOL.md # Versioned analytical protocols
 ├── AUDIT.md & PRESERVATION.md   # Independent verification guide & archive/backup manifest
-├── Makefile                     # Portable local + Slurm HPC orchestration & strict V1/V2 test targets
+├── Makefile                     # Portable local + Slurm HPC orchestration & strict test targets
 ├── pyproject.toml & uv.lock     # Locked primary Python environment specification
-├── envs/                        # V1 & V2 Conda/renv specs + isolated py-cellanova specs
-├── python/                      # V1 (m0–m6) + V2/V2.1 (GSE137143, fine MS, CellANOVA, accounting, release)
-├── R/                           # V1 (m1–m6) + V2/V2.1 (edgeR, voom, CAMERA, GSVA, decoupleR, figures)
-├── slurm/                       # Standardized Slurm HPC batch wrappers (V1 + V2/V2.1)
+├── envs/                        # Conda/renv specs + isolated py-cellanova specs
+├── python/                      # Data engineering, CellANOVA, donor reconciliation & release packagers
+├── R/                           # Statistical inference (edgeR, voom, CAMERA, GSVA, decoupleR) & figures
+├── slurm/                       # Standardized Slurm HPC batch wrappers
 ├── results/                     # Compact auditable TSV summaries (m0..m6 & v2_m1..v2_m6)
 ├── figures/
-│   ├── v2_main/                 # V2.1 Nature-family Main Figures 1–7 (.pdf, .svg, 400 DPI .png)
-│   ├── v2_supplementary/        # V2.1 13 supplementary suites across 7 topic directories
-│   ├── main/ & supplementary/   # Preserved V1 figures (Figs 1–5 + 8 Supp across 7 topics)
-│   └── archive_v1/              # Archived v1 main figures for traceability
-├── report/                      # V2.1 & preserved V1 Quarto briefs, full reports, headers & BibTeX
-├── logs/                        # Slurm execution_summary.tsv (V1) & v2_execution_summary.tsv (V2)
-└── tests/                       # Strict V1 (pytest + testthat) & V2/V2.1 (v2_pytest + v2_testthat) suites
+│   ├── v2_main/                 # Main Figures 1–7 (.pdf, .svg, 400 DPI .png)
+│   ├── v2_supplementary/        # 13 supplementary suites across 7 topic directories
+│   ├── main/ & supplementary/   # Preserved baseline figures (5 main + 8 supp)
+│   └── archive_v1/              # Archived baseline main figures
+├── report/                      # Executive brief, full report, LaTeX headers, BibTeX & preserved baseline reports
+├── logs/                        # Slurm execution logs (execution_summary.tsv & v2_execution_summary.tsv)
+└── tests/                       # Strict pytest + testthat verification suites
 ```
+
+</details>
+
+<details>
+<summary><strong>Version History, Branches &amp; Preserved Baseline Archive</strong> (<code>v2.1-release</code> · branch <code>v1</code> · tag <code>v1.0-release</code>)</summary>
+
+For collaborators and auditors tracking release provenance:
+- **`main`:** Current three-cohort release (tagged at [`v2.1-release`](https://github.com/DataCenter-NMC/comparative-immunogenomics/tree/v2.1-release), commit `8672bb95`; development branch [`research/immunogenomics-v2`](https://github.com/DataCenter-NMC/comparative-immunogenomics/tree/research/immunogenomics-v2)).
+- **[`v1`](https://github.com/DataCenter-NMC/comparative-immunogenomics/tree/v1):** Preserved initial two-cohort baseline branch (`8a068679`; scientific archival tag [`v1.0-release`](https://github.com/DataCenter-NMC/comparative-immunogenomics/tree/v1.0-release) at `a2b4f318`).
+- **Preserved Baseline Documents & Figures:** [`PROTOCOL.md`](PROTOCOL.md), [`report/executive_brief.pdf`](report/executive_brief.pdf), [`report/report.pdf`](report/report.pdf), [`figures/archive_v1/README.md`](figures/archive_v1/README.md).
+  - Baseline Main Figures (`figures/main/`): [Fig. 1](figures/main/fig1_study_design_cohorts.pdf) · [Fig. 2](figures/main/fig2_global_celltype_responses.pdf) · [Fig. 3](figures/main/fig3_pathways_sensitivity.pdf) · [Fig. 4](figures/main/fig4_reference_mapping_replicability.pdf) · [Fig. 5](figures/main/fig5_cellular_signature_heterogeneity.pdf)
+  - Baseline Supplementary Figures (`figures/supplementary/`): [UMI conservation](figures/supplementary/qc/supp_qc_pseudobulk_conservation.pdf) · [*ARHGEF25* audit](figures/supplementary/qc/supp_qc_arhgef25_audit.pdf) · [singscore distributions](figures/supplementary/whole_pbmc/supp_whole_pbmc_singscore_distributions.pdf) · [lineage eligibility](figures/supplementary/single_cell/supp_sc_celltype_eligibility_markers.pdf) · [M3B mapping metrics](figures/supplementary/reference_mapping/supp_m3b_bidirectional_metrics_confusion.pdf) · [M3C UCell tests](figures/supplementary/ucell/supp_m3c_ucell_donor_celltype_tests.pdf) · [cell-type fgsea](figures/supplementary/cross_disease/supp_m4_cross_disease_celltype_fgsea.pdf) · [LODO & sensitivities](figures/supplementary/robustness/supp_m4_lodo_and_sensitivities.pdf)
 
 </details>
 
@@ -578,11 +564,11 @@ For step-by-step independent verification instructions covering every safeguard 
 If you build upon this comparative workflow, audit structure, or reproducible analysis code, please cite this repository alongside the original COVID-19 (Stephenson *et al.*, 2021) and multiple sclerosis (Kaufmann *et al.*, 2021; Kim *et al.*, 2021) studies:
 
 ```bibtex
-@misc{comparative_immunogenomics_v2_1_2026,
+@misc{comparative_immunogenomics_2026,
   title        = {Comparative Immune Transcriptional and Regulatory Landscapes in COVID-19 and Multiple Sclerosis},
   author       = {{DataCenter-NMC}},
   year         = {2026},
   howpublished = {\url{https://github.com/DataCenter-NMC/comparative-immunogenomics}},
-  note         = {Release v2.1-release: Donor-resolved multi-cohort comparative immunogenomics synthesis across E-MTAB-10026, GSE144744, and GSE137143}
+  note         = {Donor-resolved multi-cohort comparative immunogenomics synthesis across E-MTAB-10026, GSE144744, and GSE137143}
 }
 ```
