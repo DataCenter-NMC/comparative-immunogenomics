@@ -1182,8 +1182,8 @@ build_fig6_if_ready <- function() {
   cov_u <- read_gz_tsv(cov_u_p)
   ms_u <- read_gz_tsv(ms_u_p)
   set.seed(42L)
-  if (nrow(cov_u) > 8000L) cov_u <- cov_u[sample.int(nrow(cov_u), 8000L), , drop = FALSE]
-  if (nrow(ms_u) > 8000L) ms_u <- ms_u[sample.int(nrow(ms_u), 8000L), , drop = FALSE]
+  if (nrow(cov_u) > 3500L) cov_u <- cov_u[sample.int(nrow(cov_u), 3500L), , drop = FALSE]
+  if (nrow(ms_u) > 3500L) ms_u <- ms_u[sample.int(nrow(ms_u), 3500L), , drop = FALSE]
 
   mk_umap_long <- function(df, ds_lbl) {
     ct_f <- factor(format_celltype(df$canonical_cell_type), levels = CELLTYPE_ORDER)
@@ -1201,12 +1201,12 @@ build_fig6_if_ready <- function() {
   umap_df$method <- factor(umap_df$method, levels = c("Uncorrected", "Harmony", "CellANOVA"))
 
   p_a <- ggplot(umap_df, aes(x = u1, y = u2, color = ct)) +
-    geom_point(size = 0.16, alpha = 0.42) +
+    geom_point(size = 0.22, alpha = 0.50) +
     facet_grid(ds ~ method, scales = "free") +
     scale_color_manual(values = PAL_CELLTYPE, name = NULL) +
     guides(color = guide_legend(nrow = 1, override.aes = list(size = 2.1, alpha = 1))) +
     labs(
-      title = "Cell-type embeddings across integration methods (consistent 8,000-cell subsets per cohort)",
+      title = "Cell-type embeddings across integration methods (consistent 3,500-cell subsets per cohort)",
       x = "UMAP 1", y = "UMAP 2"
     ) +
     theme_umap_pub_v2() +
@@ -2031,8 +2031,8 @@ build_supp_figures <- function() {
     cov_u <- read_gz_tsv(cov_u_p)
     ms_u <- read_gz_tsv(ms_u_p)
     set.seed(42L)
-    if (nrow(cov_u) > 8000L) cov_u <- cov_u[sample.int(nrow(cov_u), 8000L), , drop = FALSE]
-    if (nrow(ms_u) > 8000L) ms_u <- ms_u[sample.int(nrow(ms_u), 8000L), , drop = FALSE]
+    if (nrow(cov_u) > 2500L) cov_u <- cov_u[sample.int(nrow(cov_u), 2500L), , drop = FALSE]
+    if (nrow(ms_u) > 2500L) ms_u <- ms_u[sample.int(nrow(ms_u), 2500L), , drop = FALSE]
 
     mk_bd_long <- function(df, ds_lbl, batch_col) {
       rbind(
@@ -2050,20 +2050,20 @@ build_supp_figures <- function() {
     ms_bd$method <- factor(ms_bd$method, levels = c("Uncorrected", "Harmony", "CellANOVA"))
 
     p_b_cov <- ggplot(cov_bd, aes(x = u1, y = u2, color = batch)) +
-      geom_point(size = 0.16, alpha = 0.45) +
+      geom_point(size = 0.24, alpha = 0.52) +
       facet_wrap(~method, nrow = 1, scales = "free") +
       scale_color_manual(values = c("Cambridge" = "#2B6CB0", "Ncl" = "#DD6B20"), name = "COVID site") +
       guides(color = guide_legend(override.aes = list(size = 2.0, alpha = 1))) +
-      labs(title = "COVID-19 site mixing (Cambridge vs Newcastle)", x = "UMAP 1", y = "UMAP 2") +
+      labs(title = "COVID-19 site mixing (Cambridge vs Newcastle; 2,500 cells)", x = "UMAP 1", y = "UMAP 2") +
       theme_umap_pub_v2() +
       theme(plot.title = element_text(size = 9.2), legend.position = "bottom")
 
     p_b_ms <- ggplot(ms_bd, aes(x = u1, y = u2, color = batch)) +
-      geom_point(size = 0.16, alpha = 0.45) +
+      geom_point(size = 0.24, alpha = 0.52) +
       facet_wrap(~method, nrow = 1, scales = "free") +
       scale_color_brewer(palette = "Dark2", name = "MS pool") +
       guides(color = guide_legend(nrow = 1, override.aes = list(size = 2.0, alpha = 1))) +
-      labs(title = "MS primary batch mixing (6 sequencing pools)", x = "UMAP 1", y = "UMAP 2") +
+      labs(title = "MS primary batch mixing (6 sequencing pools; 2,500 cells)", x = "UMAP 1", y = "UMAP 2") +
       theme_umap_pub_v2() +
       theme(plot.title = element_text(size = 9.2), legend.position = "bottom", legend.text = element_text(size = 6.8))
 
@@ -2073,7 +2073,7 @@ build_supp_figures <- function() {
                                  ifelse(all_bd_grp$group == "CTRL", "COVID CTRL",
                                         ifelse(all_bd_grp$group == "MS", "MS Primary", "MS HI2")))
     p_d_both <- ggplot(all_bd_grp, aes(x = u1, y = u2, color = grp_lbl)) +
-      geom_point(size = 0.15, alpha = 0.38) +
+      geom_point(size = 0.22, alpha = 0.45) +
       facet_grid(ds ~ method, scales = "free") +
       scale_color_manual(values = PAL_DISEASE, name = "Clinical status") +
       guides(color = guide_legend(nrow = 1, override.aes = list(size = 2.0, alpha = 1))) +
