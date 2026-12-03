@@ -112,3 +112,26 @@ Pre-DE audit (`$SCRATCH_ROOT/intermediates/v2/m0/gse137143_pre_de_audit.json`) e
 
 - All V2 publication figures use `R/common/v2_plot_theme.R` (`theme_pub_v2()`, `save_pub_figure_v2()`): `1:1` display typography calibrated at `7.40 in` (`188 mm`) width (`9.5 pt` axis titles, `8.5 pt` ticks, `10.5 pt` titles/strips/legend titles, `12 pt bold` panel tags), colorblind-safe palettes (`PAL_GSE137143`, `PAL_CELLANOVA`, `PAL_5TIER`), and simultaneous `PDF`, `SVG`, and `400 DPI PNG` exports.
 - Every analytical output must visibly preserve data-integrity qualifiers (`Sanger 0 CTRL` restricted CellANOVA vs full Cohort, `GSE137143` 9 excluded marker-discordant/contaminated samples, `PRIMARY_FDR05` vs `EXPLORATORY_TOP50` candidate tier).
+
+---
+
+## 9. V2.1 Bounded Remediation Amendment (2026-12-03)
+
+**Status:** BOUNDED REMEDIATION ADDENDUM (V2.1 — Post-Human Review)  
+**Date Recorded:** 2026-12-03  
+**Branch:** `research/immunogenomics-v2` (continuing from V2.0 baseline `476296a01db0b3048e2271b606361984011a235b`; `main` untouched at `8a068679fdcfd44d6210b7605d8db744a25d74c5`, V1 frozen at `a2b4f3182d58f6cddba71ae96c135de4da42e57e`)  
+**Scope Guard:** Strictly human-only (`E-MTAB-10026`, `GSE144744`, `GSE137143`); zero V3 expansion, zero additional external datasets, and zero new inferential methods.
+
+1. **Reconciled Unique Donor Accounting (`results/v2_donor_accounting_reconciled.tsv`):**
+   - Reconciles `140 / 71 / 141` from earlier cohort-summed displays against true non-overlapping unique donors (`130` COVID-19 [`104` primary + `26` purely excluded, `10` primary donors with excluded repeat draws, `143` biological samples]; `62` MS scRNA-seq [`22` primary + `19` secondary-only + `21` purely excluded, `9` secondary donors with excluded post-natalizumab repeats, `71` samples, `204` lanes]; `144` MS sorted bulk [`89` primary + `55` purely excluded, `247` eligible compartment profiles across `76`/`6`/`7` donors contributing `3`/`2`/`1` compartments, `427` libraries] = **`215` primary unique donors / `336` total unique donors audited**).
+   - Existing `edgeR`, `limma-voom`, `GSVA`, `PROGENy`, `CollecTRI`, and `CellANOVA` donor models already operated on exact unique donor-level profiles and remain unchanged. Cross-study cohort independence is supported by institutional/geographic separation and identifier structure rather than cryptographic identity linkage.
+2. **Cross-Modality Replication & Exploratory Candidate Qualification (`results/v2_m6_exploratory_candidate_highlights.tsv`):**
+   - Figure 3a explicitly reports both primary (`11v11`: $\rho = 0.026, -0.025, 0.018$) and secondary (`20v21`: $\rho = 0.099, 0.136, 0.153$) comparisons with common eligible gene universes.
+   - Exploratory `exploratory_top50_p05` highlights (`BRD4` primary `CD4_T`/`CD8_T`; `TNFRSF9`, `RNF26`, `FBXO7` secondary `CD8_T`; `DAG1` secondary `Mono`) are documented with exact `n = 50` candidate-set `BH` multiplicity scope and overlapping primary/secondary and multi-compartment donor caveats.
+3. **CellANOVA Numerical Equivalence, Scale-Matched IFN & Transductive Scope (`results/v2_m3_cellanova_equivalence_check.tsv`, `results/v2_m3_cellanova_scale_matched_ifn.tsv`):**
+   - Slurm-executed equivalence verification (`_fast_calc_ME` vs official `ca.model.calc_ME`) confirmed `PASS_EQUIVALENT` across both `15,000`-cell feasibility subsets (`main_effect_pearson >= 0.9999999999`, `denoised_pearson >= 0.9999999999`, subspace `max_sin_theta <= 1.99e-4`). Existing full-cohort CellANOVA results are retained without rerunning.
+   - Scale-matched evaluation separates `log1p(CP100K)` vs `scale`-space z-score transformation (`~1.6x`) from standardized `denoised` attenuation (`~2.2x`; `75.0%–86.5%` gene direction concordance). Held-out healthy control donors were excluded from `calc_BE` `control_dict` only while remaining in HVG selection, gene z-scoring, `calc_ME`, and `calc_TE`, establishing out-of-control-pool batch-basis generalization rather than fully external donor generalization.
+4. **Two-Dimensional Evidence Framing & Reference Mapping Reconciliation:**
+   - `results/v2_m6_five_tier_evidence_synthesis.tsv` separates `within_cohort_support` from `cross_cohort_corroboration`, keeping robust within-cohort `GSE137143` sorted bulk DE (`288`/`322`/`767`) and `CD14+` monocyte `GSVA` (`22/71`) distinct from `Tier_4_Preliminary` and `Tier_3_Method_Dependent` neddylation.
+   - `ARHGEF25` explicitly distinguishes tested nonsignificant `CD4_T` (`FDR = 0.739`) and `CD8_T` (`FDR = 0.977`) from `CD14_Mono` filtered by `filterByExpr` (not formally tested). Signed Stouffer Z and LODO summaries are classified strictly as descriptive cross-context syntheses.
+   - Reference mapping (`93.5%–94.7%` matched 6-pop vs `91.4%` / `86.1%` all-qualifying) and open-set `Other_PBMC` routing (`98.5%` MS, `93.7%` COVID-19) are restored in Figure 5 and narrative reports.

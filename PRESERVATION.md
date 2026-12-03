@@ -134,3 +134,19 @@ Under [`V2_PROTOCOL.md`](V2_PROTOCOL.md), all V1.0 baseline inputs, intermediate
 COMP_IMMUNO_STRICT=1 make test
 COMP_IMMUNO_STRICT=1 make v2_test
 ```
+
+---
+
+## 7. V2.1 Remediation Release & Persistent Archive (`v2.1`)
+
+Preserving both `v1.0-collaborator-release` and `v2.0-collaborator-release` untouched, V2.1 adds reconciled donor accounting, exploratory candidate qualification, Slurm-verified `CellANOVA` equivalence & scale-matched IFN tables, redesigned Figures 1–7 + 13 supplementary suites, rewritten collaborator reports, and the `v2.1` release bundle:
+
+| Artifact / Directory | Contents | Storage Location | Retention & Notes |
+|---|---|---|---|
+| **V2.1 Collaborator Release (`v2.1`)** | `comparative-immunogenomics_collaborator_release_v2.1.zip`, `comparative-immunogenomics_figures_bundle_v2.1.zip`, `RELEASE_GUIDE.md`, `SHA256SUMS.txt` | `$SCRATCH_ROOT/releases/v2.1-collaborator-release/` | Primary collaborator release bundle (~22–26 MB combined) |
+| **Persistent Archive Backup (`v2.1`)** | Verified low-footprint mirror of V2.1 collaborator ZIPs, `RELEASE_GUIDE.md`, and `SHA256SUMS.txt` | `/dartfs-hpc/rc/home/c/f008hzc/archives/comparative-immunogenomics-v2.1/` | Persistent `/dartfs-hpc/rc` backup fitting safely within remaining home quota |
+
+```bash
+# Rebuild V2.1 release ZIPs + persistent home backup (without overwriting V1 or V2.0)
+/dartfs-hpc/scratch/f008hzc/comparative-immunogenomics/envs/py-uv/bin/python python/v2_1_build_release.py
+```

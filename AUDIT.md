@@ -152,3 +152,31 @@ COMP_IMMUNO_STRICT=1 make test
 COMP_IMMUNO_STRICT=1 make v2_test
 column -t -s $'\t' logs/v2_execution_summary.tsv
 ```
+
+---
+
+## 8. V2.1 Bounded Remediation Audit (`V2.1-M1`–`V2.1-M4`)
+
+1. **Git Chronology & Baseline Protection**:
+   - `v1.0-release` (`a2b4f3182d58f6cddba71ae96c135de4da42e57e`, `2026-12-02 15:34:43 -0500`) is the frozen V1 baseline and ancestor of `research/immunogenomics-v2`.
+   - `main` / `origin/main` (`8a068679fdcfd44d6210b7605d8db744a25d74c5`, `2026-12-02 16:19:36 -0500`, `"Editorial: Refine brief and report prose to focus on methodology without coding jargon"`) modifies **only** 8 V1 editorial/log files (`README.md`, `logs/execution_summary.tsv`, `report/executive_brief.*`, `report/report.*`) with zero V2 files or analytical changes; `main` remains untouched.
+   - `research/immunogenomics-v2` advances chronologically from V2.0 (`476296a01db0b3048e2271b606361984011a235b`) through V2.1 remediation commits.
+2. **Reconciled Unique Donor Accounting (`results/v2_donor_accounting_reconciled.tsv`)**:
+   - Confirm `primary_unique_donors + secondary_only_unique_donors + purely_excluded_unique_donors == total_unique_donors_audited`: `104 + 0 + 26 = 130` (`E-MTAB-10026`, `143` samples, `10` repeat draws), `22 + 19 + 21 = 62` (`GSE144744`, `71` samples, `204` lanes, `9` repeat draws), `89 + 0 + 55 = 144` (`GSE137143`, `427` libraries, `247` eligible profiles across `76`/`6`/`7` donors contributing `3`/`2`/`1` compartments) = `215` primary / `336` total unique donors audited.
+3. **Cross-Modality Replication & Two-Dimensional Synthesis (`results/v2_m6_*.tsv`)**:
+   - Confirm `results/v2_m6_exploratory_candidate_highlights.tsv` matches `intermediates/v2/m6/v2_m6_candidate_replication_detail.tsv` (`BRD4` primary CD4/CD8; `TNFRSF9`, `RNF26`, `FBXO7` secondary CD8; `DAG1` secondary Mono; `ARHGEF25` nonsignificant in tested `CD4` `FDR = 0.739` and `CD8` `FDR = 0.977` vs `filterByExpr`-excluded/untested `CD14`).
+   - Confirm `results/v2_m6_five_tier_evidence_synthesis.tsv` includes non-empty `within_cohort_support` and `cross_cohort_corroboration` columns across all 12 rows (`F01`–`F12`), keeping robust within-cohort `GSE137143` DE and `CD14+` GSVA separate from `Tier_4_Preliminary` and `Tier_3_Method_Dependent` neddylation.
+4. **CellANOVA Equivalence & Scale-Matched IFN (`results/v2_m3_cellanova_equivalence_check.tsv`, `results/v2_m3_cellanova_scale_matched_ifn.tsv`)**:
+   - Confirm Slurm job `V2.1-M2` (`v2_m3_verify_equivalence.sbatch`) completed with `EXIT 0` in `logs/v2_execution_summary.tsv` and `equivalence_verdict = PASS_EQUIVALENT` (`main_effect_pearson >= 0.9999999`, `denoised_pearson >= 0.9999999`, subspace `max_sin_theta <= 1.99e-4`).
+   - Confirm scale-matched IFN evaluation distinguishes `lognorm` vs `scale` (`~1.6x`) from standardized `denoised` attenuation (`~2.2x`; `75.0%–86.5%` gene direction concordance) and documents transductive held-out donor participation.
+5. **Reference Mapping Reconciliation & V2.1 Release Checksums**:
+   - Confirm `results/m3b_mapping_metrics.tsv`, `results/m6_m3b_donor_uncertainty.tsv`, and `results/m6_m3b_other_pbmc_routing.tsv` reconcile `93.5%–94.7%` matched vs `91.4%`/`86.1%` all-qualifying (`98.5%` MS / `93.7%` COVID `Other_PBMC` open-set routing).
+   - Verify V1, V2.0, and V2.1 release checksums:
+
+```bash
+git rev-parse main origin/main v1.0-release HEAD
+git show --stat 8a068679fdcfd44d6210b7605d8db744a25d74c5
+(cd /dartfs-hpc/scratch/f008hzc/comparative-immunogenomics/releases/v1.0-collaborator-release && sha256sum -c SHA256SUMS.txt)
+(cd /dartfs-hpc/scratch/f008hzc/comparative-immunogenomics/releases/v2.0-collaborator-release && sha256sum -c SHA256SUMS.txt)
+(cd /dartfs-hpc/scratch/f008hzc/comparative-immunogenomics/releases/v2.1-collaborator-release && sha256sum -c SHA256SUMS.txt)
+```
