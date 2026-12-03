@@ -1,0 +1,10 @@
+cell_type	model_id	quantification_source	design_formula	n_cases	n_controls	n_coef	matrix_rank	is_full_rank	residual_df	disease_contrast_estimable	true_biological_pairing	covariate_notes
+CD4_T	ncbi_primary	NCBI_GRCh38.p13_raw_counts	~ 0 + group + gender	63	18	3	3	TRUE	78	TRUE	FALSE	Primary NCBI counts; 1 profile/donor; *rep sole profiles retained; all planned terms retained
+CD4_T	ncbi_age_adjusted	NCBI_GRCh38.p13_raw_counts	~ 0 + group + gender + age_z	62	17	4	4	TRUE	75	TRUE	FALSE	Complete-case age-adjusted sensitivity; all planned terms retained
+CD4_T	rsem_expected_count	RSEM_round_expected_count	~ 0 + group + gender	64	20	3	3	TRUE	81	TRUE	FALSE	RSEM round(expected_count) sensitivity; all planned terms retained
+CD8_T	ncbi_primary	NCBI_GRCh38.p13_raw_counts	~ 0 + group + gender	62	20	3	3	TRUE	79	TRUE	FALSE	Primary NCBI counts; 1 profile/donor; *rep sole profiles retained; all planned terms retained
+CD8_T	ncbi_age_adjusted	NCBI_GRCh38.p13_raw_counts	~ 0 + group + gender + age_z	61	19	4	4	TRUE	76	TRUE	FALSE	Complete-case age-adjusted sensitivity; all planned terms retained
+CD8_T	rsem_expected_count	RSEM_round_expected_count	~ 0 + group + gender	64	20	3	3	TRUE	81	TRUE	FALSE	RSEM round(expected_count) sensitivity; all planned terms retained
+CD14_Mono	ncbi_primary	NCBI_GRCh38.p13_raw_counts	~ 0 + group + gender	64	20	3	3	TRUE	81	TRUE	FALSE	Primary NCBI counts; 1 profile/donor; *rep sole profiles retained; all planned terms retained
+CD14_Mono	ncbi_age_adjusted	NCBI_GRCh38.p13_raw_counts	~ 0 + group + gender + age_z	63	18	4	4	TRUE	77	TRUE	FALSE	Complete-case age-adjusted sensitivity; all planned terms retained
+CD14_Mono	rsem_expected_count	RSEM_round_expected_count	~ 0 + group + gender	65	20	3	3	TRUE	82	TRUE	FALSE	RSEM round(expected_count) sensitivity; all planned terms retained

@@ -42,6 +42,7 @@ _freeze/
 *_files/
 report/*.tex
 !report/header.tex
+!report/v2_header.tex
 report/*.aux
 report/*.log
 report/*.out
