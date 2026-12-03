@@ -1,6 +1,6 @@
 # Independent Scientific Audit Instructions (`AUDIT.md`)
 
-This document provides step-by-step, reproducible verification commands for an independent reviewer to audit **M0 through M6**, including **M3B (Seurat v5 Reference Mapping)**, **M3C (`UCell` Cellular Scoring)**, **M3D (`MetaNeighbor`)**, and the **M6 Scientific Remediation & Presentation** deliverables against `PROTOCOL.md`.
+This document provides step-by-step, reproducible verification commands for an independent reviewer to audit both the preserved **V1.0 baseline (M0 through M6)** against `PROTOCOL.md` and the **V2.0 Three-Cohort Comparative Synthesis (V2-M0 through V2-M8)** against `V2_PROTOCOL.md`, including **M3B (Seurat v5 Reference Mapping)**, **M3C (`UCell` Cellular Scoring)**, **M3D (`MetaNeighbor`)**, `CAMERA`, `GSE137143` sorted bulk MS validation, fine `K=24` MS subclusters, control-pool `CellANOVA`, `GSVA`, `PROGENy`/`CollecTRI`, and the 5-tier synthesis.
 
 All audit commands below are lightweight, portable (configurable via `REPO_ROOT` and `SCRATCH_ROOT`), and safe to run locally or on an HPC login node using tracked `results/*.tsv`, Git history, source scripts, and `make test`.
 
@@ -125,4 +125,30 @@ pdftoppm -png -r 150 report/executive_brief.pdf /tmp/brief_page
 pdftoppm -png -r 150 report/report.pdf /tmp/report_page
 COMP_IMMUNO_STRICT=1 make test
 column -t -s $'\t' logs/execution_summary.tsv
+```
+
+---
+
+## 7. V2.0 Three-Cohort Extensions, Multi-Method Synthesis & Release Verification (`V2-M0`–`V2-M8`)
+
+1. **V1 Preservation & Git Discipline**: Confirm V1 artifacts (`results/m0..m6_*.tsv`, `PROTOCOL.md`, `figures/main/`, `figures/supplementary/`, `report/executive_brief.*`, `report/report.*`, `logs/execution_summary.tsv`) remain bit-identical to `v1.0-release`, with `V2_PROTOCOL.md` and `V2-M0..V2-M8` tracked cleanly under `research/immunogenomics-v2`.
+2. **`GSE137143` Human Sorted Bulk MS Audit (`results/v2_m1_*.tsv`)**:
+   - Confirm strictly human scope (`144` unique donors across `CD4_T` `63v18`, `CD8_T` `62v20`, `CD14_Mono` `64v20`), exclusion of `9` marker-discordant/contaminated GSMs and `8` missing-NCBI samples (`results/v2_m1_gse137143_eligibility_qc.tsv`), pipeline concordance (`edgeR` vs `limma-voom` $\rho = 0.94\text{--}0.96$; `NCBI` vs `RSEM` $\rho = 0.81\text{--}0.85$), and `Kim et al. 2021` neddylation/`NAE1` comparison (`results/v2_m1_gse137143_kim2021_comparison.tsv`).
+3. **Fine MS Subclusters (`results/v2_m2_*.tsv`)**:
+   - Verify `K=24` clusters, `19` DE-eligible (`>=30` median cells/donor and `>=5` donors/group), whole-PBMC and within-parent-lineage CLR composition (`0/24` `FDR < 0.05`), and donor-level `UCell` (`0` shifts `FDR < 0.05`).
+4. **Control-Pool `CellANOVA` (`results/v2_m3_*.tsv`)**:
+   - Verify Sanger (`11 COVID / 0 CTRL`) is excluded from primary `CellANOVA` control pools (`results/v2_m3_cellanova_batch_audit.tsv`), `Harmony` gene-level recovery is explicitly `NA`, continuous expression concordance vs raw pseudobulks is evaluated alongside IFN amplitude attenuation (`results/v2_m3_cellanova_eval_expression_signatures.tsv`), and `GSE137143` was never used for tuning (`used_for_tuning = FALSE` in `results/v2_m3_cellanova_ms_gse137143_corroboration.tsv`).
+5. **Donor `GSVA` (`2.0.0`) & Regulatory Inference (`results/v2_m4_*.tsv`, `results/v2_m5_*.tsv`)**:
+   - Verify `71` pathways (`minSize=10, maxSize=500`, Gaussian kernel), raw-count inputs only, and explicit prior-knowledge footprint caveats on `PROGENy` (`top 500`) and `CollecTRI` (`1,186` TFs).
+6. **Cross-Modality Replication, 5-Tier Synthesis & Presentation (`results/v2_m6_*.tsv`, `figures/v2_*`, `report/v2_*`)**:
+   - Verify zero `COVID_Specific` or `MS_Specific` labels (`results/v2_m6_five_tier_evidence_synthesis.tsv`), `ARHGEF25` non-replication across `GSE144744` + `GSE137143` (`results/v2_m6_arhgef25_replication_check.tsv`), `figures/v2_main/fig{1..7}_*.{pdf,svg,png}` (`7.40 in` / `188 mm`), hierarchical `figures/v2_supplementary/<topic>/` (`7` topic folders, zero flat files), `2–4` page `report/v2_executive_brief.pdf`, clean scientific prose in `report/v2_{executive_brief,report}.{qmd,pdf,html}`, and `standard`-partition runs across `V2-M0`..`V2-M7` in `logs/v2_execution_summary.tsv`.
+
+```bash
+ls -lh figures/v2_main/
+find figures/v2_supplementary -type f | sort
+pdfinfo report/v2_executive_brief.pdf | grep Pages
+pdfinfo report/v2_report.pdf | grep Pages
+COMP_IMMUNO_STRICT=1 make test
+COMP_IMMUNO_STRICT=1 make v2_test
+column -t -s $'\t' logs/v2_execution_summary.tsv
 ```

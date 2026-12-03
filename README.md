@@ -2,14 +2,14 @@
 
 <h1>Comparative Immunogenomics of Acute COVID-19 and Treatment-Naive Multiple Sclerosis</h1>
 
-<p><em>A donor-resolved single-cell transcriptomic comparison of human peripheral blood mononuclear cells across acute symptomatic COVID-19 (E-MTAB-10026) and treatment-naive relapsing-remitting multiple sclerosis (GSE144744), conducted under a protocol frozen in Git before differential expression.</em></p>
+<p><em>A donor-resolved multi-cohort comparative immunogenomics synthesis spanning acute symptomatic COVID-19 (E-MTAB-10026 scRNA-seq) and treatment-naive relapsing-remitting multiple sclerosis across independent European scRNA-seq (GSE144744) and UCSF sorted bulk RNA-seq (GSE137143) cohorts, governed by pre-specified frozen protocols (V1 and V2).</em></p>
 
 <p>
-  <img src="https://img.shields.io/badge/Datasets-E--MTAB--10026%20%C2%B7%20GSE144744-2b4c7e?style=flat-square" alt="Datasets: E-MTAB-10026 and GSE144744" />
-  <img src="https://img.shields.io/badge/Protocol-Git--Frozen%20Pre--DE-1f2937?style=flat-square" alt="Protocol: Git-Frozen Pre-DE" />
-  <img src="https://img.shields.io/badge/Stack-Python%203.12%20%C2%B7%20R%204.4%20%C2%B7%20Seurat%20v5-6b3fa0?style=flat-square" alt="Stack: Python 3.12, R 4.4, Seurat v5" />
+  <img src="https://img.shields.io/badge/Datasets-E--MTAB--10026%20%C2%B7%20GSE144744%20%C2%B7%20GSE137143-2b4c7e?style=flat-square" alt="Datasets: E-MTAB-10026, GSE144744, and GSE137143" />
+  <img src="https://img.shields.io/badge/Protocol-Git--Frozen%20V1%20%2B%20V2-1f2937?style=flat-square" alt="Protocol: Git-Frozen V1 and V2" />
+  <img src="https://img.shields.io/badge/Stack-Python%203.12%20%C2%B7%20R%204.4%20%C2%B7%20Seurat%20v5%20%C2%B7%20CellANOVA-6b3fa0?style=flat-square" alt="Stack: Python 3.12, R 4.4, Seurat v5, CellANOVA" />
   <img src="https://img.shields.io/badge/Compute-Slurm%20HPC%20%C2%B7%20Dual--Locked%20Envs-2f6f4e?style=flat-square" alt="Compute: Slurm HPC, Dual-Locked Envs" />
-  <img src="https://img.shields.io/badge/Verification-Automated%20Tests%20%C2%B7%20Audit%20Trail-9b2c2c?style=flat-square" alt="Verification: Automated Tests and Audit Trail" />
+  <img src="https://img.shields.io/badge/Verification-V1%20%2B%20V2%20Strict%20Tests-9b2c2c?style=flat-square" alt="Verification: V1 and V2 Strict Tests" />
 </p>
 
 <p>
@@ -17,13 +17,12 @@
   <a href="#why-this-study-exists">Motivation</a> &middot;
   <a href="#study-design-and-cohorts">Study Design</a> &middot;
   <a href="#principal-findings">Findings</a> &middot;
-  <a href="#setup--quick-start-guide">Quick Start</a> &middot;
+  <a href="#v20-three-cohort-human-comparative-synthesis">V2.0 Synthesis</a> &middot;
   <a href="#figure--report-atlas">Figure Atlas</a> &middot;
-  <a href="#workflow-architecture--reproducibility">Architecture</a> &middot;
-  <a href="#methodological-rigor--non-overclaiming-guardrails">Guardrails</a> &middot;
-  <a href="report/executive_brief.pdf">Executive Brief (PDF)</a> &middot;
-  <a href="report/report.pdf">Full Report (PDF)</a> &middot;
-  <a href="PROTOCOL.md">Protocol</a> &middot;
+  <a href="report/v2_executive_brief.pdf">V2 Brief (PDF)</a> &middot;
+  <a href="report/v2_report.pdf">V2 Report (PDF)</a> &middot;
+  <a href="V2_PROTOCOL.md">V2 Protocol</a> &middot;
+  <a href="PROTOCOL.md">V1 Protocol</a> &middot;
   <a href="AUDIT.md">Audit Guide</a>
 </p>
 
@@ -320,10 +319,22 @@ All figures are rendered programmatically from tracked `results/*.tsv` tables in
 
 </details>
 
-**Compiled Scientific Deliverables (3-Level Hierarchy):**
-- **Level 1 (Collaborator Brief, 3 pages):** [`report/executive_brief.pdf`](report/executive_brief.pdf) · [`report/executive_brief.html`](report/executive_brief.html) · source [`report/executive_brief.qmd`](report/executive_brief.qmd)
-- **Level 2 (Full Scientific Manuscript):** [`report/report.pdf`](report/report.pdf) · [`report/report.html`](report/report.html) · source [`report/report.qmd`](report/report.qmd) & [`report/references.bib`](report/references.bib)
-- **Archived v1 Figures:** Prior main figures preserved in [`figures/archive_v1/`](figures/archive_v1/README.md) for historical traceability.
+**Compiled Scientific Deliverables (V2.0 & Preserved V1.0):**
+- **V2.0 Executive Brief (3–4 pages):** [`report/v2_executive_brief.pdf`](report/v2_executive_brief.pdf) · [`report/v2_executive_brief.html`](report/v2_executive_brief.html) · source [`report/v2_executive_brief.qmd`](report/v2_executive_brief.qmd)
+- **V2.0 Full Comparative Manuscript:** [`report/v2_report.pdf`](report/v2_report.pdf) · [`report/v2_report.html`](report/v2_report.html) · source [`report/v2_report.qmd`](report/v2_report.qmd) & [`report/v2_references.bib`](report/v2_references.bib)
+- **Preserved V1.0 Brief & Manuscript:** [`report/executive_brief.pdf`](report/executive_brief.pdf) · [`report/report.pdf`](report/report.pdf) · Archived v1 figures preserved in [`figures/archive_v1/`](figures/archive_v1/README.md).
+
+---
+
+## V2.0 Three-Cohort Human Comparative Synthesis
+
+Under [`V2_PROTOCOL.md`](V2_PROTOCOL.md), **V2.0** preserves every V1.0 baseline result (`M0–M6`, [`PROTOCOL.md`](PROTOCOL.md)) untouched while expanding the study across **eight modular analytical layers (`V2-M0`–`V2-M8`)**:
+
+1. **Independent Sorted Bulk MS Validation (`GSE137143`, strictly human):** `144` unique UCSF RRMS and healthy control donors (`CD4+` T `63` vs `18`, `CD8+` T `62` vs `20`, `CD14+` monocytes `64` vs `20`) after excluding `9` marker-discordant GSMs (~1,000-fold lineage mismatch) and `8` samples absent from unified NCBI counts; high pipeline agreement (`edgeR` vs `limma-voom` $\rho = 0.94\text{--}0.96$; NCBI vs RSEM $\rho = 0.81\text{--}0.85$); `NAE1` elevated in sorted `CD8+` T cells (`logFC = +0.118, FDR = 0.039`, nominal in `CD4+` T cells `FDR = 0.123`).
+2. **Fine-Grained MS PBMC Subclusters (`GSE144744`, `K=24`):** `19` DE-eligible subclusters resolve `0–5` DEGs each and `0/24` compositional shifts (`FDR < 0.05`) under both whole-PBMC and within-parent-lineage CLR tests and donor-level `UCell` scoring.
+3. **Control-Pool `CellANOVA` Batch Integration (`E-MTAB-10026`, `GSE144744`):** Sanger (`11 COVID / 0 CTRL`) excluded from COVID control pools (`Cambridge + Ncl` `70` vs `23`); benchmarked strictly separately from DE against Uncorrected and `Harmony` (`PCA-only`, gene recovery `NA`). `CellANOVA` preserves batch mixing and cell identity with moderate continuous-expression concordance (median $\rho = 0.450$ vs Uncorrected $0.753$), attenuates acute COVID-19 IFN-$\alpha$ amplitude (`beta = +0.020` vs Uncorrected `+0.142`), and does not rescue MS corroboration against `GSE137143` ($\rho = 0.024$).
+4. **Donor-Level `GSVA` (`2.0.0`), `PROGENy`, `CollecTRI` & 5-Tier Synthesis:** `GSVA` (`71` pathways) and `PROGENy`/`CollecTRI` reinforce pan-lineage Type I/II IFN, JAK-STAT, STAT1/STAT2/IRF9, and E2F activation in acute COVID-19 and highlight `22` `GSVA` pathways (including TNF/NF-$\kappa$B, IL-6/JAK/STAT3, TLR1/2) in sorted `CD14+` MS monocytes alongside secondary MS scRNA–bulk monocyte concordance (`GSVA` $\rho = 0.429$, `74.6%` directional agreement). Cross-modality MS `ARHGEF25` replication fails definitively (`CD4 FDR = 0.739`, `CD8 FDR = 0.977`, `CD14` filtered), and all 10 principal findings are graded strictly under the 5-tier hierarchy (`results/v2_m6_five_tier_evidence_synthesis.tsv`) with zero disease-specific overclaiming.
+5. **Redesigned Nature-Family Figure Suite (`figures/v2_main/fig1..7`, `figures/v2_supplementary/`):** Seven 188 mm (`7.40 in`) main figures (`PDF`, `SVG`, `400 DPI PNG`) plus 8 diagnostic supplementary figures organized across 7 topic subdirectories (`gse137143_qc/`, `ms_fine/`, `cellanova/`, `gsva_multimethod/`, `decoupler/`, `replication/`, `v1_preserved/`).
 
 ---
 
@@ -390,23 +401,24 @@ flowchart LR
 
 ```text
 comparative-immunogenomics/
-├── PROTOCOL.md                  # Protocol frozen in Git before DE + M3B/M3C/M3D & M6 amendments
-├── AUDIT.md                     # Step-by-step independent reviewer audit guide
-├── PRESERVATION.md              # Input checksums, scratch intermediate inventory & backup plan
-├── Makefile                     # Portable local + Slurm HPC orchestration & strict test target
+├── PROTOCOL.md & V2_PROTOCOL.md # Pre-specified V1 & V2 protocols frozen before DE
+├── AUDIT.md                     # Step-by-step independent reviewer audit guide (V1 + V2)
+├── PRESERVATION.md              # Input checksums, scratch intermediate inventory & archive manifest
+├── Makefile                     # Portable local + Slurm HPC orchestration & strict V1/V2 test targets
 ├── pyproject.toml & uv.lock     # Locked Python environment specification
-├── envs/                        # Conda environment.yml, explicit spec, and renv.lock
-├── python/                      # M0 download/integrity, M1 pseudobulk, M2/M3B/M3C prep, M6 SDRF audit
-├── R/                           # edgeR QL, limma/CAMERA, fgsea, singscore, Seurat v5, UCell, MetaNeighbor, M4–M6
-├── slurm/                       # Standardized Slurm HPC sbatch scripts + submit_common.sh
-├── results/                     # Compact auditable TSV summaries (M0–M6) & provenance manifest
+├── envs/                        # Conda environment.yml, explicit spec, renv.lock & V2 env specs
+├── python/                      # V1 M0–M6 + V2 CellANOVA & collaborator release packager
+├── R/                           # V1 M1–M6 + V2 M1–M7 (edgeR, voom, CAMERA, fgsea, GSVA, decoupleR, MetaNeighbor, figures)
+├── slurm/                       # Standardized Slurm HPC sbatch scripts (V1 + V2)
+├── results/                     # Compact auditable TSV summaries (m0..m6 & v2_m1..v2_m6)
 ├── figures/
-│   ├── main/                    # Redesigned Figures 1–5 (.pdf, .svg, 300 DPI .png)
-│   ├── supplementary/           # 8 supplementary figures across 7 topics (zero flat files)
+│   ├── main/ & supplementary/   # Preserved V1 figures (Figs 1–5 + 8 Supp across 7 topics)
+│   ├── v2_main/                 # V2 Nature-family Main Figures 1–7 (.pdf, .svg, 400 DPI .png)
+│   ├── v2_supplementary/        # V2 supplementary figures across 7 topic directories (zero flat files)
 │   └── archive_v1/              # Archived v1 main figures for traceability
-├── report/                      # executive_brief.{qmd,html,pdf}, report.{qmd,html,pdf}, header.tex, references.bib
-├── logs/execution_summary.tsv   # Tracked Slurm resource utilization across M0–M6
-└── tests/                       # 15 pytest + 18 testthat independent test cases (strict verification)
+├── report/                      # V1 & V2 Quarto executive briefs, full reports, LaTeX headers & BibTeX
+├── logs/                        # Slurm execution_summary.tsv (V1) & v2_execution_summary.tsv (V2)
+└── tests/                       # V1 (pytest + testthat) & V2 (tests/v2_pytest + tests/v2_testthat) strict suites
 ```
 
 </details>
