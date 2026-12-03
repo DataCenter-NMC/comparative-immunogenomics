@@ -859,7 +859,10 @@ main <- function() {
       evidence_tier = "Tier_3_Method_Dependent",
       supporting_cohorts = "GSE144744 (11 vs 11 primary; 20 vs 21 secondary) + GSE137143 (62-64 RR vs 18-20 HC)",
       supporting_methods = "GSE144744_secondary_vs_GSE137143_CD14_GSVA (rho=+0.429, 74.6% dir agreement); GSE137143_within_cohort_edgeR_vs_voom (rho=0.94-0.96) & NCBI_vs_RSEM (rho=0.81-0.85)",
-      discordant_or_null_methods = "Primary_gene_level_DE_replication (CD4 rho=-0.017, CD8 rho=-0.014, Mono rho=+0.008; 0 BH<0.05 genes replicated from GSE137143->GSE144744); Primary_GSVA_T_cells (CD4 rho=-0.339, CD8 rho=-0.140)",
+      discordant_or_null_methods = sprintf(
+        "Primary_gene_level_DE_replication (CD4 rho=%.3f, CD8 rho=%.3f, Mono rho=%.3f; 0 BH<0.05 genes replicated from GSE137143->GSE144744); Primary_GSVA_T_cells (CD4 rho=-0.339, CD8 rho=-0.140)",
+        g_cd4_rev$spearman_logfc_all[1L], g_cd8_rev$spearman_logfc_all[1L], g_mo_rev$spearman_logfc_all[1L]
+      ),
       effect_summary = sprintf("Whole-transcriptome MS logFC ranks show near-zero global correlation between 10x scRNA-seq and sorted bulk RNA-seq (CD4 rho=%.3f, CD8 rho=%.3f, Mono rho=%.3f; BH05 replicated=%d/%d CD4, %d/%d CD8, %d/%d Mono from GSE137143; secondary Mono GSVA rho=%.3f).",
                                g_cd4_rev$spearman_logfc_all[1L], g_cd8_rev$spearman_logfc_all[1L], g_mo_rev$spearman_logfc_all[1L],
                                g_cd4_rev$n_replicated_same_dir_bh05[1L], g_cd4_rev$n_candidates_tested[1L],
@@ -875,7 +878,12 @@ main <- function() {
       disease_context = "MS_GSE144744_vs_GSE137143",
       evidence_tier = "Tier_3_Method_Dependent",
       supporting_cohorts = "GSE144744 (fgsea only)",
-      supporting_methods = "GSE144744_fgsea (17 pathways padj<0.05 negative); fixed_r0.01_CAMERA (20/70 sets)",
+      supporting_methods = sprintf(
+        "GSE144744_fgsea (%d pathways padj<0.05 negative in Whole PBMC, 17 opposite to COVID-19); fixed_r0.01_CAMERA (20/70 sets)",
+        nrow(read_tsv_strict(file.path(res_dir, "m1_fgsea_ms_primary.tsv"))[
+          read_tsv_strict(file.path(res_dir, "m1_fgsea_ms_primary.tsv"))$padj < 0.05 &
+            read_tsv_strict(file.path(res_dir, "m1_fgsea_ms_primary.tsv"))$NES < 0, ])
+      ),
       discordant_or_null_methods = "CAMERA_empirical_correlation (0/70 FDR<0.05); GSE144744_GSVA (0/71 FDR<0.05); GSE144744_PROGENy/CollecTRI (0 FDR<0.05); GSE144744_UCell/singscore (0 FDR<0.05); GSE137143_bulk_GSEA_and_GSVA (positive NES/beta in IFN/NF-kB/JAK-STAT)",
       effect_summary = "Negative pathway enrichment in primary MS scRNA-seq is strictly method-dependent (rank-based fgsea vs correlation-aware empirical CAMERA and donor-level GSVA/ULM) and reverses sign in independent sorted bulk RNA-seq (GSE137143).",
       uncertainty_and_caveats = "Demonstrates why rank-based fgsea without inter-gene correlation or independent bulk replication cannot establish broad peripheral transcriptional suppression in MS.",
@@ -888,7 +896,11 @@ main <- function() {
       evidence_tier = "Tier_3_Method_Dependent",
       supporting_cohorts = "GSE137143 (CD4_T, CD8_T, CD14_Mono)",
       supporting_methods = "GSE137143_fgsea (NES +2.25 to +2.31, padj<=7.9e-11 across all 3 compartments); GSE137143_CD8_NAE1 (logFC=+0.118, FDR=0.039); GSE137143_CD4_NAE1 (nominal P=0.0052, FDR=0.123)",
-      discordant_or_null_methods = "GSE137143_CAMERA_empirical (FDR=0.33-0.65); GSE137143_GSVA_REACTOME_NEDDYLATION (FDR>0.30); GSE144744_scRNA_NAE1_and_GSVA (null/filtered)",
+      discordant_or_null_methods = sprintf(
+        "GSE137143_CAMERA_empirical (FDR=0.33-0.65); GSE137143_GSVA_REACTOME_NEDDYLATION (FDR=%.3f-%.3f, null at FDR<0.05); GSE144744_scRNA_NAE1_and_GSVA (null/filtered)",
+        min(as.numeric(gsva_eff$lm_fdr[gsva_eff$dataset == "MS_GSE137143" & gsva_eff$pathway_id == "REACTOME_NEDDYLATION"])),
+        max(as.numeric(gsva_eff$lm_fdr[gsva_eff$dataset == "MS_GSE137143" & gsva_eff$pathway_id == "REACTOME_NEDDYLATION"]))
+      ),
       effect_summary = "Partially reproduces Kim et al. (Brain 2021) directional signal for NAE1 (+0.12 logFC across sorted T cells, FDR=0.039 in CD8+ T) and rank-based REACTOME_NEDDYLATION enrichment, but attenuates under correlation-aware empirical CAMERA and donor-level GSVA.",
       uncertainty_and_caveats = "Kim et al. 2021 pooled CIS+RR (n=106) with RSEM+DESeq2; V2 restricts strictly to treatment-naive RRMS (excluding 39 CIS) using NCBI GRCh38.p13 counts.",
       stringsAsFactors = FALSE
