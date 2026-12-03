@@ -24,4 +24,7 @@ job_id	milestone	dataset	script	partition	cpus	req_mem_gb	max_rss_gb	elapsed	wal
 11283623	V2-M2	GSE144744	v2_m2_ms_fine.sbatch	standard	8	64.00	7.226	00:07:53	472	0	COMPLETED	2026-12-03T01:47:04Z
 11283795	V2-M7	ALL_3_COHORTS	v2_m7_figures_report.sbatch	standard	2	8.00	0.237	00:01:56	115	0	COMPLETED	2026-12-03T01:50:21Z
 11283958	V2-M6	ALL_3_COHORTS	v2_m6_synthesis.sbatch	standard	4	16.00	0.737	00:01:58	117	0	COMPLETED	2026-12-03T02:13:33Z
-11283966	V2-M7	ALL_3_COHORTS	v2_m7_figures_report.sbatch	standard	2	8.00	NA	00:01:39	97	0	COMPLETED	2026-12-03T02:15:35Z
+11283966	V2-M7	ALL_3_COHORTS	v2_m7_figures_report.sbatch	standard	2	8.00	0.229	00:01:39	97	0	COMPLETED	2026-12-03T02:15:35Z
+11284603	V2.1-M2	BOTH	v2_m3_verify_equivalence.sbatch	standard	8	64.00	2.212	00:10:34	634	0	COMPLETED	2026-12-03T04:25:07Z
+11284672	V2.1-M2	BOTH	v2_m3_verify_equivalence.sbatch	standard	8	64.00	8.462	00:21:56	1315	0	COMPLETED	2026-12-03T04:47:39Z
+11284775	V2.1-M2	BOTH	v2_m3_verify_equivalence.sbatch	standard	8	64.00	8.340	00:22:48	1367	0	COMPLETED	2026-12-03T05:12:35Z
