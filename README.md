@@ -539,6 +539,9 @@ For step-by-step independent verification instructions covering every safeguard 
 
 ## Data and Software Licensing and Redistribution
 
+- **Project software:** [MIT License](LICENSE), limited to original project software and subject to the scope stated in that file.
+- **Selected figures:** [CC BY 4.0 figure reuse terms](FIGURE-LICENSE.md) for the three specifically identified figures, subject to the stated scope and effective date. The remaining research materials are not covered by this grant. Third-party data and resources retain their original terms.
+
 - **Public Primary Datasets (Not Redistributed in Git):** Raw expression archives remain subject to the terms of their originating repositories: **ArrayExpress / BioStudies E-MTAB-10026** (Stephenson *et al.*, 2021), **NCBI GEO GSE144744** (Kaufmann *et al.*, 2021), and **NCBI GEO GSE137143** (Kim *et al.*, 2021). Raw matrices and heavy intermediates are retrieved reproducibly with SHA-256 verification into external storage.
 - **Curated Pathway & Prior-Knowledge Resources:** MSigDB Hallmark and Reactome gene sets (`msigdbr 26.1.1`) are used under **CC-BY 4.0** terms. PROGENy signaling footprints and CollecTRI transcription-factor regulons are accessed via `decoupleR` and `OmnipathR` with exact snapshot provenance archived in `results/`.
 - **Third-Party Software Stack:** All dependencies are open-source scientific packages pinned in [`pyproject.toml`](pyproject.toml), [`uv.lock`](uv.lock), and [`envs/`](envs/).
